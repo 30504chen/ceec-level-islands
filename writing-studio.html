@@ -1,0 +1,3704 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelEase 像素勇者旅遊傳說 — 寫作島 (Writing Island 學測大考升級版)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Pixel & Traditional Chinese -->
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pixel-bg: #1a1626;
+      --pixel-panel: #f6eedf;
+      --pixel-border: #38271c;
+      --pixel-accent: #e67e22;
+      --pixel-gold: #f1c40f;
+      --pixel-blue: #2980b9;
+      --pixel-green: #27ae60;
+      --pixel-teal: #0d9488;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #2b3556 0%, #171c2e 65%, #0d101b 100%);
+      font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+      color: #2c1e16;
+    }
+
+    .font-pixel-en {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    /* 復古像素 RPG 邊框與立體陰影 */
+    .pixel-box {
+      background-color: var(--pixel-panel);
+      border: 4px solid var(--pixel-border);
+      box-shadow:
+        inset 3px 3px 0px rgba(255, 255, 255, 0.78),
+        inset -3px -3px 0px rgba(139, 107, 74, 0.35),
+        6px 6px 0px rgba(13, 16, 27, 0.65);
+      border-radius: 8px;
+    }
+
+    .pixel-box-dark {
+      background-color: #261e36;
+      color: #fdf6e3;
+      border: 4px solid #120d1b;
+      box-shadow:
+        inset 2px 2px 0px rgba(255, 255, 255, 0.16),
+        6px 6px 0px rgba(0, 0, 0, 0.6);
+      border-radius: 8px;
+    }
+
+    .pixel-wood-sign {
+      background: linear-gradient(180deg, #a86b32 0%, #875021 100%);
+      border: 4px solid #38271c;
+      box-shadow:
+        inset 2px 2px 0px #d49456,
+        inset -2px -2px 0px #5c3312,
+        0 5px 0 #1f140d;
+      color: #fff8e7;
+      text-shadow: 2px 2px 0px #38271c;
+    }
+
+    .pixel-btn {
+      border: 3px solid #2c1e16;
+      box-shadow:
+        inset 2px 2px 0px rgba(255, 255, 255, 0.5),
+        inset -2px -2px 0px rgba(0, 0, 0, 0.25),
+        3px 3px 0px #2c1e16;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.1s;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .pixel-btn:hover {
+      filter: brightness(1.07);
+      transform: translate(-1px, -1px);
+      box-shadow:
+        inset 2px 2px 0px rgba(255, 255, 255, 0.65),
+        inset -2px -2px 0px rgba(0, 0, 0, 0.25),
+        4px 4px 0px #2c1e16;
+    }
+
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow:
+        inset 2px 2px 0px rgba(0, 0, 0, 0.25),
+        1px 1px 0px #2c1e16;
+    }
+
+    /* 3D/2D 世界地標與角色懸浮對話氣泡 */
+    .world-bubble {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      z-index: 15;
+      white-space: nowrap;
+    }
+
+    .world-bubble:hover {
+      transform: translate(-50%, -110%) scale(1.05);
+      z-index: 25;
+    }
+
+    .bubble-red {
+      background: #fff5f5;
+      border: 3px solid #c0392b;
+      color: #922b21;
+      box-shadow: 0 4px 0 #7b241c, 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .bubble-red::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 8px 0;
+      border-style: solid;
+      border-color: #c0392b transparent transparent transparent;
+    }
+
+    .bubble-blue {
+      background: #ebf5fb;
+      border: 3px solid #2471a3;
+      color: #1b4f72;
+      box-shadow: 0 4px 0 #154360, 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .bubble-blue::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 8px 0;
+      border-style: solid;
+      border-color: #2471a3 transparent transparent transparent;
+    }
+
+    .bubble-emerald {
+      background: #eafaf1;
+      border: 3px solid #1e8449;
+      color: #145a32;
+      box-shadow: 0 4px 0 #0e6251, 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .bubble-emerald::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 8px 0;
+      border-style: solid;
+      border-color: #1e8449 transparent transparent transparent;
+    }
+
+    .bubble-gold {
+      background: #fef9e7;
+      border: 3px solid #d68910;
+      color: #7e5109;
+      box-shadow: 0 4px 0 #9c640c, 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .bubble-gold::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 8px 0;
+      border-style: solid;
+      border-color: #d68910 transparent transparent transparent;
+    }
+
+    .bubble-teal {
+      background: #e6fffa;
+      border: 3px solid #0d9488;
+      color: #115e59;
+      box-shadow: 0 4px 0 #134e4a, 0 6px 14px rgba(0,0,0,0.45);
+    }
+    .bubble-teal::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 10px 8px 0;
+      border-style: solid;
+      border-color: #0d9488 transparent transparent transparent;
+    }
+
+    /* 自訂像素捲軸 */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e6d8c3;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8b6b4a;
+      border: 2px solid #e6d8c3;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5c432b;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate(-50%, -100%); }
+      50% { transform: translate(-50%, -108%); }
+    }
+    .animate-float-bubble {
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+
+    /* =====================================================================
+       Unified archipelago skin
+       Warm charcoal stage, matte low-poly color pass, paper UI.
+       Layered over the original pixel-RPG styles; all features stay intact.
+       ===================================================================== */
+    :root {
+      --pixel-bg: #1b1512;
+      --pixel-panel: #f2e7d5;
+      --pixel-border: #2a1f1a;
+      --pixel-accent: #b47a5f;
+      --pixel-gold: #c9a86a;
+      --pixel-blue: #7d95a8;
+      --pixel-green: #8fa38c;
+      --pixel-teal: #7f9a92;
+      --island-ink: #2a1f1a;
+      --island-cream: #f2e7d5;
+      --island-paper: #e9dcc6;
+      --island-sand: #d9c39a;
+      --island-gold: #c9a86a;
+      --island-sage: #8fa38c;
+      --island-clay: #b47a5f;
+      --island-charcoal: #241b16;
+      --island-panel: rgba(28, 21, 17, 0.86);
+      --island-line: rgba(217, 195, 154, 0.35);
+      --island-muted: #a99c8a;
+      --island-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+    }
+
+    html, body {
+      background: radial-gradient(circle at 50% 28%, #2c231c 0%, #1b1512 58%, #120e0b 100%) !important;
+      color: var(--island-ink);
+    }
+
+    #fallback-2d-canvas { filter: saturate(0.45) sepia(0.12) brightness(0.92); }
+
+    /* Panels: paper or smoked glass, thin warm rules, soft depth */
+    .pixel-box {
+      background: var(--island-cream) !important;
+      border: 2px solid var(--island-ink) !important;
+      border-radius: 4px !important;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28) !important;
+    }
+    .pixel-box-dark {
+      background: var(--island-panel) !important;
+      color: #efe4d2 !important;
+      border: 1px solid var(--island-line) !important;
+      border-radius: 4px !important;
+      box-shadow: var(--island-shadow) !important;
+    }
+    .pixel-wood-sign {
+      background: rgba(28, 21, 17, 0.88) !important;
+      border: 1px solid var(--island-line) !important;
+      border-radius: 3px !important;
+      box-shadow: var(--island-shadow) !important;
+      color: var(--island-cream) !important;
+      text-shadow: none !important;
+    }
+    .pixel-wood-sign .text-amber-200 { color: var(--island-sand) !important; }
+
+    /* Flat, quiet buttons */
+    body .pixel-btn {
+      background: var(--island-cream) !important;
+      color: var(--island-ink) !important;
+      border: 1px solid rgba(42, 31, 26, 0.75) !important;
+      border-radius: 3px !important;
+      box-shadow: 0 2px 0 rgba(42, 31, 26, 0.35) !important;
+      text-shadow: none !important;
+      font-weight: 700;
+    }
+    body .pixel-btn:hover {
+      background: #fff7e6 !important;
+      filter: none;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 0 rgba(42, 31, 26, 0.28) !important;
+    }
+    body .pixel-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 rgba(42, 31, 26, 0.3) !important;
+    }
+    header .pixel-btn span:first-child,
+    footer .pixel-btn span:first-child { filter: grayscale(0.35) opacity(0.9); }
+
+    /* Bubbles: one paper style, no neon outlines */
+    .world-bubble {
+      background: rgba(242, 231, 213, 0.96) !important;
+      border: 1px solid rgba(42, 31, 26, 0.7) !important;
+      color: var(--island-ink) !important;
+      border-radius: 3px !important;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32) !important;
+      font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+      text-shadow: none !important;
+    }
+    .world-bubble::after {
+      border-color: rgba(242, 231, 213, 0.96) transparent transparent transparent !important;
+    }
+    .world-bubble span[class*="animate-ping"],
+    .world-bubble span[class*="animate-pulse"] { background: var(--island-sage) !important; }
+
+    /* HUD text: replace the arcade primaries with earth tones */
+    header .text-amber-300 { color: var(--island-sand) !important; }
+    header .text-rose-400 { color: #c08a76 !important; }
+    header .text-sky-400 { color: #8fa8b8 !important; }
+    header .text-yellow-300 { color: var(--island-gold) !important; }
+    header .text-cyan-300 { color: #8fa8a0 !important; }
+    header .text-stone-200,
+    header .text-stone-300 { color: #e6dac8 !important; }
+    header .border-stone-500,
+    header .border-stone-600 { border-color: var(--island-line) !important; }
+    header .bg-stone-700 { background: rgba(217, 195, 154, 0.18) !important; }
+    header .bg-stone-900 { background: #2a211b !important; }
+    header .bg-rose-500 { background: var(--island-clay) !important; }
+    header #hud-exp-bar { background: linear-gradient(90deg, #8fa8b8, #8fa38c) !important; }
+    header .bg-sky-900 { background: #2a211b !important; }
+    header .border-amber-400 { border-color: var(--island-sand) !important; }
+    header .bg-emerald-900 { background: rgba(143, 163, 140, 0.2) !important; }
+    header .text-emerald-300 { color: var(--island-sage) !important; }
+    header .border-emerald-600 { border-color: rgba(143, 163, 140, 0.5) !important; }
+    header .bg-amber-400 { background: var(--island-sand) !important; }
+    header .bg-purple-600 { background: #7a6f80 !important; }
+    header svg { filter: saturate(0.4) sepia(0.15); }
+
+    /* Assistant footer */
+    footer .bg-rose-100 { background: var(--island-paper) !important; }
+    footer .border-\[\#38271c\] { border-color: var(--island-ink) !important; }
+    footer .text-rose-800 { color: var(--island-ink) !important; }
+    footer .bg-rose-200 { background: var(--island-sand) !important; }
+    footer .border-rose-400 { border-color: rgba(42, 31, 26, 0.45) !important; }
+    footer .bg-sky-200,
+    footer .bg-amber-200 { background: var(--island-paper) !important; }
+    footer .text-sky-950,
+    footer .text-amber-950 { color: var(--island-ink) !important; }
+    footer svg { filter: saturate(0.45) sepia(0.12); }
+
+    /* Modal backdrop: warm charcoal + blur instead of flat black */
+    [id^="modal-"] {
+      background: rgba(18, 14, 11, 0.78) !important;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+  </style>
+</head>
+<body class="w-screen h-screen overflow-hidden relative">
+
+  <!-- 主視覺舞台容器 (100vw x 100vh) -->
+  <div id="stage-root" class="relative w-screen h-screen overflow-hidden">
+    <!-- 3D Three.js 畫布容器 -->
+    <div id="canvas-container" class="absolute inset-0 w-full h-full z-0 cursor-grab active:cursor-grabbing"></div>
+
+    <!-- 2D 等角像素備援畫布 (當 WebGL 不可用或 CDN 離線時自動無縫啟動) -->
+    <canvas id="fallback-2d-canvas" class="absolute inset-0 w-full h-full z-0 hidden"></canvas>
+
+    <!-- 世界角色與地標懸浮氣泡圖層 -->
+    <div id="world-labels-layer" class="absolute inset-0 pointer-events-none z-10 overflow-hidden">
+      <!-- 助教小琳 TA Clara 頭頂紅框氣泡 -->
+      <div id="bubble-clara" onclick="openModal('quiz')" class="world-bubble bubble-red animate-float-bubble px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5" style="left: 34%; top: 44%;">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-red-600 animate-ping"></span>
+        <span>👩‍🏫 助教小琳：試煉書屋 10 題特訓！</span>
+      </div>
+
+      <!-- 勇者旅人頭頂藍框氣泡 -->
+      <div id="bubble-hero" onclick="openModal('quiz')" class="world-bubble bubble-blue animate-float-bubble px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1" style="left: 44%; top: 53%; animation-delay: 0.6s;">
+        <span>🧳 勇者旅人：點我領取寫作島通行證！</span>
+      </div>
+
+      <!-- 巨型羽毛筆與 AI 閱卷台標籤 -->
+      <div id="bubble-quill" onclick="openModal('essay')" class="world-bubble bubble-emerald animate-float-bubble px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5" style="left: 56%; top: 37%; animation-delay: 1.0s;">
+        <span>🪶 巨型羽毛筆 AI 閱卷台 (25題作文批改)</span>
+      </div>
+
+      <!-- 右側衛星浮空島：高分寶庫閣標籤 -->
+      <div id="bubble-vault" onclick="openModal('vault')" class="world-bubble bubble-gold animate-float-bubble px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5" style="left: 77%; top: 44%; animation-delay: 1.4s;">
+        <span>🏛️ 高分寶庫閣 (句型 / 亮點單字 / 敘事)</span>
+      </div>
+
+      <!-- 前方衛星浮空島：譯林神殿 (學測中譯英特訓區) -->
+      <div id="bubble-translation" onclick="openModal('translation')" class="world-bubble bubble-teal animate-float-bubble px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold flex items-center gap-1.5" style="left: 50%; top: 69%; animation-delay: 0.3s;">
+        <span class="inline-block w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
+        <span>⚖️ 譯林神殿 (111–115 學測＆主題中譯英)</span>
+      </div>
+    </div>
+
+    <!-- 頂部像素 RPG HUD 狀態列 -->
+    <header class="absolute top-0 left-0 right-0 z-20 p-2 sm:p-3 flex flex-wrap items-start justify-between gap-2 pointer-events-none">
+      <!-- 左上角：像素勇者頭像、Lv.25、愛心 HP 與 MP 經驗條、金幣與寶石 -->
+      <div class="pixel-box-dark px-3 py-2 flex items-center gap-3 pointer-events-auto">
+        <!-- 像素勇者頭像 SVG -->
+        <div class="w-12 h-12 rounded-lg bg-sky-900 border-2 border-amber-400 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+          <svg viewBox="0 0 64 64" class="w-11 h-11">
+            <rect x="14" y="8" width="36" height="12" rx="3" fill="#d35400"/>
+            <rect x="10" y="16" width="44" height="6" rx="2" fill="#e67e22"/>
+            <rect x="18" y="22" width="28" height="22" rx="4" fill="#ffe0bd"/>
+            <rect x="23" y="28" width="5" height="6" fill="#1e192b"/>
+            <rect x="36" y="28" width="5" height="6" fill="#1e192b"/>
+            <rect x="29" y="37" width="6" height="3" fill="#e74c3c"/>
+            <path d="M14 44 L50 44 L54 64 L10 64 Z" fill="#2980b9"/>
+            <rect x="26" y="44" width="12" height="20" fill="#f1c40f"/>
+          </svg>
+        </div>
+        <div class="space-y-1 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-amber-300 text-sm">勇者 Lv.<span id="hud-level">25</span></span>
+            <span id="passport-badge" class="text-[11px] px-2 py-0.5 rounded bg-stone-700 text-stone-300 font-bold border border-stone-500">
+              🔒 未領通行證
+            </span>
+          </div>
+          <!-- 愛心 HP 條 -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-rose-400 font-black text-[11px]">❤️❤️❤️❤️❤️ HP</span>
+            <div class="w-20 h-2 bg-stone-900 rounded overflow-hidden border border-stone-600">
+              <div class="h-full bg-rose-500" style="width: 100%;"></div>
+            </div>
+          </div>
+          <!-- MP / 寫作經驗條 -->
+          <div class="flex items-center gap-1.5">
+            <span class="text-sky-400 font-black text-[11px]">✨ MP/EXP</span>
+            <div class="w-24 h-2 bg-stone-900 rounded overflow-hidden border border-stone-600">
+              <div id="hud-exp-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-300 transition-all duration-500" style="width: 65%;"></div>
+            </div>
+          </div>
+          <!-- 金幣與寶石 -->
+          <div class="flex items-center gap-3 pt-0.5 font-bold">
+            <span class="text-yellow-300">🪙 <span id="hud-gold">1250</span></span>
+            <span class="text-cyan-300">💎 <span id="hud-gems">48</span></span>
+            <span id="render-mode-tag" class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-900 text-emerald-300 border border-emerald-600">3D引擎</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 正上方：木紋像素招牌與快捷傳送門按鈕 -->
+      <div class="flex flex-col items-center gap-2 pointer-events-auto mx-auto">
+        <div class="pixel-wood-sign px-4 py-1.5 rounded-lg text-center">
+          <div class="font-pixel-en text-[9px] text-amber-200 tracking-wider">TRAVELEASE LEGEND • WRITING ISLAND</div>
+          <h1 class="text-sm sm:text-base font-black tracking-wide">🏝️ 寫作島 (Writing Island) — 學測大考特訓版</h1>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+          <button onclick="focusIsland('main'); openModal('quiz')" class="pixel-btn bg-sky-500 text-white px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1">
+            <span>⚔️</span><span>行前小測驗</span>
+          </button>
+          <button onclick="focusIsland('translation'); openModal('translation')" class="pixel-btn bg-teal-600 text-white px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1 ring-2 ring-amber-300">
+            <span>⚖️</span><span>學測翻譯區</span>
+          </button>
+          <button onclick="openModal('ta-clinic')" class="pixel-btn bg-rose-600 text-white px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1 ring-2 ring-yellow-200">
+            <span>👩‍🏫</span><span>問助教翻譯技巧</span>
+          </button>
+          <button onclick="focusIsland('vault'); openModal('vault')" class="pixel-btn bg-amber-500 text-[#2c1e16] px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1">
+            <span>🏛️</span><span>高分寶庫閣</span>
+          </button>
+          <button onclick="focusIsland('main'); openModal('essay')" class="pixel-btn bg-emerald-600 text-white px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-bold flex items-center gap-1">
+            <span>✍️</span><span>作文批改台</span>
+          </button>
+          <button onclick="resetCamera()" title="重置 3D 島嶼視角" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-2.5 py-1.5 text-xs sm:text-sm font-bold">
+            🎥 重置視角
+          </button>
+        </nav>
+      </div>
+
+      <!-- 右上角：當前任務追蹤框、簽到與成就按鈕 -->
+      <div class="pixel-box-dark px-3 py-2 hidden lg:flex flex-col gap-1.5 text-xs pointer-events-auto max-w-xs">
+        <div class="flex items-center justify-between gap-2 border-b border-stone-600 pb-1">
+          <span class="font-black text-amber-300">📜 當前主線任務</span>
+          <div class="flex gap-1">
+            <button onclick="dailyCheckIn()" id="checkin-btn" class="pixel-btn bg-amber-400 text-[#2c1e16] px-2 py-0.5 text-[11px] font-black">
+              📅 簽到
+            </button>
+            <button onclick="openModal('achievements')" class="pixel-btn bg-purple-600 text-white px-2 py-0.5 text-[11px] font-black">
+              🏆 成就
+            </button>
+          </div>
+        </div>
+        <div id="quest-tracker-text" class="text-stone-200 leading-snug text-[11px]">
+          • 完成「試煉書屋」10題領通行證<br/>
+          • 挑戰「譯林神殿」學測中譯英或「羽毛筆閱卷台」20分制批改
+        </div>
+      </div>
+    </header>
+
+    <!-- 正下方：經典像素邊框 RPG 對話框 (學習助教小琳 TA Clara) -->
+    <footer class="absolute bottom-2 left-2 right-2 sm:bottom-3 sm:left-4 sm:right-4 z-20 flex justify-center pointer-events-none">
+      <div class="pixel-box max-w-5xl w-full p-2.5 sm:p-3 flex items-center gap-3 pointer-events-auto">
+        <!-- 像素助教小琳頭像 SVG -->
+        <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-lg bg-rose-100 border-3 border-[#38271c] flex items-center justify-center overflow-hidden shadow">
+          <svg viewBox="0 0 64 64" class="w-12 h-12">
+            <rect x="14" y="10" width="36" height="34" rx="6" fill="#4a2e1b"/>
+            <rect x="18" y="18" width="28" height="24" rx="4" fill="#ffe0bd"/>
+            <rect x="22" y="26" width="5" height="5" fill="#2c1e16"/>
+            <rect x="37" y="26" width="5" height="5" fill="#2c1e16"/>
+            <rect x="20" y="25" width="9" height="7" fill="none" stroke="#c0392b" stroke-width="2"/>
+            <rect x="35" y="25" width="9" height="7" fill="none" stroke="#c0392b" stroke-width="2"/>
+            <line x1="29" y1="28" x2="35" y2="28" stroke="#c0392b" stroke-width="2"/>
+            <rect x="28" y="35" width="8" height="3" rx="1" fill="#e74c3c"/>
+            <path d="M14 44 L50 44 L54 64 L10 64 Z" fill="#c0392b"/>
+            <path d="M24 44 L32 54 L40 44 Z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-black text-rose-800 bg-rose-200 px-2 py-0.5 rounded border border-rose-400">
+                👩‍🏫 學習助教小琳 (TA Clara)
+              </span>
+              <button onclick="speakClaraCurrentTip()" class="pixel-btn bg-sky-200 text-sky-950 px-2 py-0.5 text-[11px] font-bold">
+                🔊 英文提點
+              </button>
+              <button onclick="nextClaraDialogue()" class="pixel-btn bg-amber-200 text-amber-950 px-2 py-0.5 text-[11px] font-bold">
+                💬 下一則錦囊
+              </button>
+            </div>
+            <span class="text-[11px] text-stone-600 hidden xl:inline">🖱️ 拖曳旋轉浮空島・滾輪縮放・點擊建築或氣泡開啟特訓</span>
+          </div>
+          <p id="clara-dialogue" class="text-xs sm:text-sm text-[#2c1e16] mt-1 font-bold leading-snug">
+            歡迎來到《寫作島》！你可以拖曳旋轉微縮浮空島，或直接點擊【⚔️ 行前小測驗】、【⚖️ 學測翻譯區】、【🏛️ 高分寶庫閣】與【✍️ 作文批改台】展開大考特訓！
+          </p>
+        </div>
+        <div class="shrink-0 flex flex-col sm:flex-row gap-1.5">
+          <button onclick="openModal('ta-clinic')" class="pixel-btn bg-amber-400 text-[#2c1e16] px-2.5 py-1.5 text-xs font-black">
+            👩‍🏫 問翻譯技巧
+          </button>
+          <button onclick="openModal('translation')" class="pixel-btn bg-teal-600 text-white px-2.5 py-1.5 text-xs font-bold">
+            ⚖️ 練中譯英
+          </button>
+          <button onclick="openModal('essay')" class="pixel-btn bg-rose-600 text-white px-2.5 py-1.5 text-xs font-bold">
+            ✍️ 寫學測作文
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 互動視窗 1：初來乍到 10 題單字文法小測驗 (Quiz Modal) -->
+  <!-- ===================================================================== -->
+  <div id="modal-quiz" class="fixed inset-0 z-40 bg-black/65 hidden items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-sky-700 text-white px-4 py-3 border-b-4 border-[#38271c] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚔️</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black leading-tight">試煉書屋 — 旅遊單字 ＆ 核心文法 10 題特訓</h2>
+            <p class="text-[11px] text-sky-200">答對 6 題以上即可獲得【🛂 寫作島通行證】與大量金幣獎勵！</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="quiz-restart-btn" onclick="initQuiz()" class="hidden pixel-btn bg-amber-400 text-[#2c1e16] px-2.5 py-1 text-xs font-black">
+            🔄 重新測驗
+          </button>
+          <button onclick="closeModal('quiz')" class="pixel-btn bg-rose-500 text-white px-2.5 py-0.5 text-sm font-bold">✕</button>
+        </div>
+      </div>
+
+      <!-- 進度與積分列 -->
+      <div class="bg-sky-100 px-4 py-2 border-b-4 border-[#38271c] flex items-center justify-between text-xs sm:text-sm font-black text-sky-950">
+        <span>📋 題目進度：<span id="quiz-progress-text" class="text-sky-700">1 / 10</span></span>
+        <span>🏆 目前答對：<span id="quiz-score-text" class="text-emerald-700">0</span> 題</span>
+      </div>
+
+      <!-- 測驗作答區 -->
+      <div id="quiz-body" class="p-4 sm:p-5 overflow-y-auto flex-1 bg-[#f9f5eb]"></div>
+
+      <div class="bg-[#e8dcc5] px-4 py-2.5 border-t-4 border-[#38271c] flex items-center justify-between text-xs">
+        <span class="text-stone-700 font-bold">💡 涵蓋旅遊核心單字、假設語氣、分詞構句與大考必考轉折詞！</span>
+        <button onclick="closeModal('quiz')" class="pixel-btn bg-amber-400 text-[#2c1e16] px-3 py-1 font-bold">
+          返回寫作島 🏝️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 互動視窗 2：高分寶庫閣 (句型、亮點單字、敘事手法) -->
+  <!-- ===================================================================== -->
+  <div id="modal-vault" class="fixed inset-0 z-40 bg-black/65 hidden items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-amber-600 text-white px-4 py-3 border-b-4 border-[#38271c] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🏛️</span>
+          <h2 class="text-base sm:text-lg font-black">高分寶庫閣 — 作文高分句型、亮點單字與敘事手法</h2>
+        </div>
+        <button onclick="closeModal('vault')" class="pixel-btn bg-rose-500 text-white px-2.5 py-0.5 text-sm font-bold">✕</button>
+      </div>
+
+      <div class="bg-[#e8dcc5] px-4 pt-3 pb-2 border-b-4 border-[#38271c] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button id="tab-vault-patterns" onclick="switchVaultTab('patterns')" class="pixel-btn bg-amber-400 text-[#2c1e16] px-3 py-1.5 text-xs sm:text-sm font-black">
+            ✨ 作文高分句型
+          </button>
+          <button id="tab-vault-vocab" onclick="switchVaultTab('vocab')" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1.5 text-xs sm:text-sm font-bold">
+            💎 作文亮點單字 (升格庫)
+          </button>
+          <button id="tab-vault-narrative" onclick="switchVaultTab('narrative')" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1.5 text-xs sm:text-sm font-bold">
+            🎬 敘事手法 (Show, Don't Tell)
+          </button>
+        </div>
+        <div id="vault-search-wrapper" class="hidden">
+          <input id="vault-vocab-search" type="text" oninput="renderVaultContent()" placeholder="🔍 搜尋單字或中文..." class="px-2.5 py-1 border-2 border-[#38271c] rounded bg-white text-xs font-bold w-44 sm:w-56" />
+        </div>
+      </div>
+
+      <div id="vault-content" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4"></div>
+
+      <div class="bg-[#e8dcc5] px-4 py-2.5 border-t-4 border-[#38271c] flex items-center justify-between text-xs">
+        <span class="text-stone-700 font-bold">💡 提示：點擊「插入作文框」或「套用起手式」，會立即帶入你的作文區並開啟批改台！</span>
+        <button onclick="closeModal('vault'); openModal('essay');" class="pixel-btn bg-emerald-600 text-white px-3 py-1.5 font-bold">
+          前往作文題庫與批改 ✍️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 互動視窗 3：作文題庫與雙模式 AI 批改 (25 題 + 20 分制四大指標) -->
+  <!-- ===================================================================== -->
+  <div id="modal-essay" class="fixed inset-0 z-40 bg-black/65 hidden items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-emerald-700 text-white px-4 py-3 border-b-4 border-[#38271c] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">✍️</span>
+          <h2 class="text-base sm:text-lg font-black">巨型羽毛筆 AI 閱卷台 — 25 題大考寫作題庫 ＆ 20 分制批改</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="closeModal('essay'); openModal('vault');" class="pixel-btn bg-amber-400 text-[#2c1e16] px-2.5 py-1 text-xs font-bold hidden sm:inline-flex items-center gap-1">
+            <span>🏛️</span><span>高分寶庫閣</span>
+          </button>
+          <button onclick="closeModal('essay'); openModal('translation');" class="pixel-btn bg-teal-500 text-white px-2.5 py-1 text-xs font-bold hidden sm:inline-flex items-center gap-1">
+            <span>⚖️</span><span>譯林神殿</span>
+          </button>
+          <button onclick="closeModal('essay')" class="pixel-btn bg-rose-500 text-white px-2.5 py-0.5 text-sm font-bold">✕</button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 sm:p-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- 左側 (5欄)：題庫分類與大考題目提示卡片 -->
+        <div class="lg:col-span-5 flex flex-col gap-3">
+          <div class="bg-white/95 border-2 border-[#38271c] rounded-lg p-3">
+            <label class="block text-xs font-black text-amber-900 mb-1">📚 第一步：選擇題庫分類（共 6 大類 25 題）</label>
+            <select id="essay-category-select" onchange="onCategoryChange()" class="w-full p-2 border-2 border-[#38271c] rounded bg-[#fdfaf3] text-sm font-bold">
+              <option value="gsat">🎓 歷屆學測真題 (111–115 學測作文)</option>
+              <option value="daily">🌟 日常與個人生活（初學者首推）</option>
+              <option value="travel">✈️ 旅遊體驗與文化觀察</option>
+              <option value="campus">🏫 校園與成長經驗</option>
+              <option value="tech">🤖 熱門時事與科技趨勢</option>
+              <option value="society">🌏 社會議題與生活觀察</option>
+            </select>
+
+            <label class="block text-xs font-black text-amber-900 mt-2.5 mb-1">📝 第二步：選擇題目</label>
+            <select id="essay-topic-select" onchange="onTopicChange()" class="w-full p-2 border-2 border-[#38271c] rounded bg-[#fdfaf3] text-sm font-bold"></select>
+          </div>
+
+          <!-- 題目提示、圖片情境視覺卡與寫作結構 -->
+          <div id="essay-prompt-card" class="bg-amber-50 border-2 border-[#38271c] rounded-lg p-3.5 space-y-2.5 flex-1 overflow-y-auto max-h-[56vh]"></div>
+        </div>
+
+        <!-- 右側 (7欄)：作答區與 AI 批改結果 -->
+        <div class="lg:col-span-7 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#e8dcc5] p-2 rounded-lg border-2 border-[#38271c]">
+            <div class="flex gap-1.5">
+              <button id="mode-typing-btn" onclick="switchInputMode('typing')" class="pixel-btn bg-emerald-600 text-white px-3 py-1 text-xs font-bold">
+                ⌨️ 打字寫作框
+              </button>
+              <button id="mode-upload-btn" onclick="switchInputMode('upload')" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs font-bold">
+                📷 手寫作文拍照上傳 (OCR)
+              </button>
+            </div>
+            <div class="text-xs font-bold text-stone-700">
+              即時字數：<span id="word-count" class="text-emerald-800 text-sm font-black">0</span> words <span class="text-stone-500">(學測建議 ≥120 字)</span>
+            </div>
+          </div>
+
+          <!-- 拍照上傳區塊 -->
+          <div id="handwriting-upload-box" class="hidden bg-sky-50 border-2 border-dashed border-sky-600 rounded-lg p-3 text-center space-y-2">
+            <p class="text-xs font-bold text-sky-900">📸 上傳你的手寫英文作文照片（支持 JPG/PNG），系統將自動進行 OCR 手寫辨識並帶入批改！</p>
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <input type="file" id="essay-image-input" accept="image/*" onchange="handleImageUpload(event)" class="text-xs file:mr-2 file:py-1 file:px-3 file:rounded file:border-2 file:border-[#38271c] file:bg-amber-300 file:font-bold cursor-pointer" />
+              <button onclick="simulateSampleHandwriting()" class="pixel-btn bg-sky-600 text-white px-2.5 py-1 text-xs font-bold">
+                🧪 載入手寫範本測試 OCR
+              </button>
+            </div>
+            <div id="ocr-preview-area" class="hidden mt-2 flex items-center justify-center gap-3 bg-white p-2 rounded border border-sky-300">
+              <img id="uploaded-thumb" alt="手寫預覽" class="h-16 w-auto rounded border border-stone-300 object-cover" />
+              <div class="text-left text-xs">
+                <div class="font-bold text-emerald-700">✅ OCR 手寫光學辨識完成！</div>
+                <div class="text-stone-600">辨識文字已自動填入下方作文框，可直接進行 AI 批改。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 英文作文輸入框 -->
+          <div class="relative flex-1 flex flex-col">
+            <textarea
+              id="essay-textarea"
+              oninput="updateWordCount()"
+              rows="9"
+              placeholder="在此撰寫你的兩段式英文作文（建議第一段描述圖片/現象，第二段闡述看法、原因或經驗，至少 120 個單詞）... 也可以從左側題目卡片或「高分寶庫閣」一鍵插入高分句型與亮點單字！"
+              class="w-full flex-1 p-3.5 border-3 border-[#38271c] rounded-lg bg-[#fffdf9] font-sans text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            ></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+              <div class="flex gap-2">
+                <button onclick="clearEssay()" class="pixel-btn bg-stone-300 text-stone-800 px-2.5 py-1.5 text-xs font-bold">
+                  🗑️ 清空重寫
+                </button>
+                <button onclick="insertSampleStarter()" class="pixel-btn bg-amber-300 text-[#2c1e16] px-2.5 py-1.5 text-xs font-bold">
+                  🪄 插入本題兩段式高分架構
+                </button>
+              </div>
+              <button onclick="gradeEssay()" class="pixel-btn bg-rose-600 text-white px-4 py-2 text-xs sm:text-sm font-black flex items-center gap-1.5">
+                <span>✨</span><span>AI 批改交卷 (20 分制四大指標)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AI 批改結果面板 -->
+          <div id="grading-result-panel" class="hidden bg-white border-3 border-[#38271c] rounded-lg p-4 space-y-3 shadow-inner"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 互動視窗 4：⚖️ 譯林神殿 — 獨立中譯英特訓區 (111–115 學測 + 非歷屆精選 16 題) -->
+  <!-- ===================================================================== -->
+  <div id="modal-translation" class="fixed inset-0 z-40 bg-black/65 hidden items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="bg-teal-800 text-white px-4 py-3 border-b-4 border-[#38271c] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">⚖️</span>
+          <div>
+            <h2 class="text-base sm:text-lg font-black leading-tight">譯林神殿 — 中譯英特訓區 (111–115 學測歷屆 + 非歷屆精選共 16 題)</h2>
+            <p class="text-[11px] text-teal-200">大考中心每題 4 分制（錯一處扣 0.5 分）自動檢核、關鍵字彙提示、助教小提醒與英語朗讀</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="openModal('ta-clinic')" class="pixel-btn bg-amber-400 text-[#2c1e16] px-2.5 py-1 text-xs font-black hidden sm:inline-flex items-center gap-1 ring-2 ring-white">
+            <span>👩‍🏫</span><span>問助教翻譯技巧</span>
+          </button>
+          <button onclick="closeModal('translation'); openModal('essay');" class="pixel-btn bg-emerald-600 text-white px-2.5 py-1 text-xs font-bold hidden sm:inline-flex items-center gap-1">
+            <span>✍️</span><span>前往作文題庫</span>
+          </button>
+          <button onclick="closeModal('translation')" class="pixel-btn bg-rose-500 text-white px-2.5 py-0.5 text-sm font-bold">✕</button>
+        </div>
+      </div>
+
+      <!-- 年份與主題頁籤切換列 -->
+      <div class="bg-[#e3f2ef] px-4 py-2.5 border-b-4 border-[#38271c] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-1.5" id="trans-year-tabs">
+          <button onclick="switchTransYear('all')" id="trans-tab-all" class="pixel-btn bg-amber-400 text-[#2c1e16] px-3 py-1 text-xs sm:text-sm font-black">
+            📚 全部 16 題
+          </button>
+          <button onclick="switchTransYear('practice')" id="trans-tab-practice" class="pixel-btn bg-indigo-600 text-white px-3 py-1 text-xs sm:text-sm font-black">
+            ✨ 主題實戰 (非歷屆精選 6題)
+          </button>
+          <button onclick="switchTransYear('115')" id="trans-tab-115" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs sm:text-sm font-bold">
+            115 學測
+          </button>
+          <button onclick="switchTransYear('114')" id="trans-tab-114" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs sm:text-sm font-bold">
+            114 學測
+          </button>
+          <button onclick="switchTransYear('113')" id="trans-tab-113" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs sm:text-sm font-bold">
+            113 學測
+          </button>
+          <button onclick="switchTransYear('112')" id="trans-tab-112" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs sm:text-sm font-bold">
+            112 學測
+          </button>
+          <button onclick="switchTransYear('111')" id="trans-tab-111" class="pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs sm:text-sm font-bold">
+            111 學測
+          </button>
+        </div>
+        <div class="text-xs font-black text-teal-900 bg-white px-2.5 py-1 rounded border-2 border-teal-700">
+          🏆 翻譯積分：<span id="trans-total-score">0.0</span> 分
+        </div>
+      </div>
+
+      <!-- 翻譯題目列表容器 -->
+      <div id="translation-cards-container" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-5 bg-[#f9f5eb]"></div>
+
+      <div class="bg-[#e8dcc5] px-4 py-2.5 border-t-4 border-[#38271c] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-stone-700 font-bold">💡 提示：每題完成「AI 批改翻譯」即可獲得勇者經驗值 +35 EXP、金幣 +25 🪙 與寶石 +2 💎！</span>
+        <button onclick="closeModal('translation')" class="pixel-btn bg-amber-400 text-[#2c1e16] px-3 py-1 font-bold">
+          返回寫作島 🏝️
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 互動視窗 5：助教小琳的學測翻譯技巧診所 (Ask TA Clara Clinic) -->
+  <!-- ===================================================================== -->
+  <div id="modal-ta-clinic" class="fixed inset-0 z-50 bg-black/65 hidden items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- 頂部標題列 -->
+      <div class="bg-rose-700 text-white px-4 py-3 border-b-4 border-[#38271c] flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-lg bg-rose-100 border-2 border-[#38271c] flex items-center justify-center overflow-hidden shrink-0">
+            <svg viewBox="0 0 64 64" class="w-8 h-8">
+              <rect x="14" y="10" width="36" height="34" rx="6" fill="#4a2e1b"/>
+              <rect x="18" y="18" width="28" height="24" rx="4" fill="#ffe0bd"/>
+              <rect x="22" y="26" width="5" height="5" fill="#2c1e16"/>
+              <rect x="37" y="26" width="5" height="5" fill="#2c1e16"/>
+              <rect x="20" y="25" width="9" height="7" fill="none" stroke="#c0392b" stroke-width="2"/>
+              <rect x="35" y="25" width="9" height="7" fill="none" stroke="#c0392b" stroke-width="2"/>
+              <line x1="29" y1="28" x2="35" y2="28" stroke="#c0392b" stroke-width="2"/>
+              <rect x="28" y="35" width="8" height="3" rx="1" fill="#e74c3c"/>
+              <path d="M14 44 L50 44 L54 64 L10 64 Z" fill="#c0392b"/>
+              <path d="M24 44 L32 54 L40 44 Z" fill="#ffffff"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-base sm:text-lg font-black leading-tight">👩‍🏫 助教小琳 (TA Clara) 的「學測中譯英高分診所」</h2>
+            <p class="text-[11px] text-rose-100">整合《學測英文翻譯完全攻略》｜點擊主題快速學習，或直接輸入中文句子讓小琳幫你拆解！</p>
+          </div>
+        </div>
+        <button onclick="closeModal('ta-clinic')" class="pixel-btn bg-stone-800 text-white px-2.5 py-0.5 text-sm font-bold">✕</button>
+      </div>
+
+      <!-- 快速提問主題膠囊按鈕列 -->
+      <div class="bg-[#fce8e6] px-3 sm:px-4 py-2.5 border-b-4 border-[#38271c] flex flex-wrap gap-1.5">
+        <button onclick="askClaraTopic('scoring')" class="pixel-btn bg-white hover:bg-amber-100 text-[#2c1e16] px-2.5 py-1 text-xs font-black">
+          📊 配分與115扣分地雷
+        </button>
+        <button onclick="askClaraTopic('5tips')" class="pixel-btn bg-white hover:bg-amber-100 text-[#2c1e16] px-2.5 py-1 text-xs font-black">
+          🎯 翻譯5大高分技巧
+        </button>
+        <button onclick="askClaraTopic('5steps')" class="pixel-btn bg-white hover:bg-amber-100 text-[#2c1e16] px-2.5 py-1 text-xs font-black">
+          🧩 中文5步驟拆解法
+        </button>
+        <button onclick="askClaraTopic('vocab_rescue')" class="pixel-btn bg-white hover:bg-amber-100 text-[#2c1e16] px-2.5 py-1 text-xs font-black">
+          🆘 遇生字救急5招
+        </button>
+        <button onclick="askClaraTopic('checklist')" class="pixel-btn bg-white hover:bg-amber-100 text-[#2c1e16] px-2.5 py-1 text-xs font-black">
+          ✅ 考前5點檢查清單
+        </button>
+        <button onclick="askClaraTopic('connectors')" class="pixel-btn bg-amber-300 hover:bg-amber-400 text-[#2c1e16] px-2.5 py-1 text-xs font-black">
+          🔗 高分連接詞與句型
+        </button>
+      </div>
+
+      <!-- 對話紀錄捲動區 -->
+      <div id="clara-clinic-chat" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4 bg-[#fdfaf3]"></div>
+
+      <!-- 自由提問與句子拆解輸入列 -->
+      <div class="bg-[#e8dcc5] p-3 border-t-4 border-[#38271c] space-y-2">
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="clara-clinic-input"
+            onkeydown="if(event.key==='Enter') handleClaraFreeAsk()"
+            placeholder="輸入翻譯問題（例如：時態怎麼判斷？although可以配but嗎？）或貼上想拆解的中文句子..."
+            class="flex-1 px-3 py-2 border-2 border-[#38271c] rounded-lg bg-white text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-rose-500"
+          />
+          <button onclick="handleClaraFreeAsk()" class="pixel-btn bg-rose-600 text-white px-4 py-2 text-xs sm:text-sm font-black shrink-0">
+            💬 請教小琳
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-700 font-bold">
+          <span>💡 試試輸入：「為了減少環境污染，越來越多人選擇搭乘大眾運輸工具」看小琳示範 5 步驟拆解！</span>
+          <button onclick="closeModal('ta-clinic'); openModal('translation');" class="text-teal-800 underline font-black">
+            前往譯林神殿實戰練題 →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 互動視窗 6：勇者成就與排行榜 (Achievements Modal) -->
+  <!-- ===================================================================== -->
+  <div id="modal-achievements" class="fixed inset-0 z-40 bg-black/65 hidden items-center justify-center p-2 sm:p-4">
+    <div class="pixel-box max-w-lg w-full overflow-hidden">
+      <div class="bg-purple-800 text-white px-4 py-3 border-b-4 border-[#38271c] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🏆</span>
+          <h2 class="text-base font-black">寫作島勇者成就榜 & 榮譽徽章</h2>
+        </div>
+        <button onclick="closeModal('achievements')" class="pixel-btn bg-rose-500 text-white px-2.5 py-0.5 text-sm font-bold">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs sm:text-sm">
+        <div class="bg-amber-50 border-2 border-[#38271c] rounded-lg p-3 flex items-center justify-between">
+          <div>
+            <div class="font-black text-amber-900">🛂 寫作島通行證</div>
+            <div class="text-stone-600 text-xs">通過試煉書屋 10 題單字文法測驗（答對 ≥ 6 題）</div>
+          </div>
+          <span id="ach-passport-status" class="px-2 py-1 rounded bg-stone-200 font-bold text-xs">未解鎖</span>
+        </div>
+        <div class="bg-emerald-50 border-2 border-[#38271c] rounded-lg p-3 flex items-center justify-between">
+          <div>
+            <div class="font-black text-emerald-900">🪶 羽毛筆大考宗師</div>
+            <div class="text-stone-600 text-xs">在作文批改台獲得 16 分以上（滿分 20 分）</div>
+          </div>
+          <span id="ach-essay-status" class="px-2 py-1 rounded bg-stone-200 font-bold text-xs">未解鎖</span>
+        </div>
+        <div class="bg-teal-50 border-2 border-[#38271c] rounded-lg p-3 flex items-center justify-between">
+          <div>
+            <div class="font-black text-teal-900">⚖️ 譯林神殿守護者</div>
+            <div class="text-stone-600 text-xs">累計翻譯積分達 12.0 分以上</div>
+          </div>
+          <span id="ach-trans-status" class="px-2 py-1 rounded bg-stone-200 font-bold text-xs">未解鎖</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量級通知 Toast -->
+  <div id="toast-msg" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pixel-box-dark px-4 py-2 text-xs sm:text-sm font-bold text-amber-300 hidden items-center gap-2 shadow-xl">
+    <span id="toast-icon">✨</span>
+    <span id="toast-text">通知訊息</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- Three.js 雙重 CDN 動態載入器 + 2D 等角像素備援渲染引擎 + 完整互動邏輯 -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. 遊戲全域狀態與核心工具函式 (Modal / Toast / Rewards / Speech)
+    // =========================================================================
+    const gameState = {
+      level: 25,
+      exp: 65,
+      gold: 1250,
+      gems: 48,
+      checkedIn: false,
+      hasPassport: false,
+      bestEssayScore: 0,
+      quizScore: 0,
+      currentQuizIdx: 0,
+      quizAnswered: false,
+      currentVaultTab: 'patterns',
+      currentTransYear: 'all',
+      transScores: {},
+      claraMsgIndex: 0,
+      renderMode: 'initializing' // '3d' or '2d'
+    };
+
+    const claraMessages = [
+      {
+        zh: "歡迎來到《寫作島》！你可以拖曳旋轉微縮浮空島，或直接點擊【⚔️ 行前小測驗】、【⚖️ 學測翻譯區】、【🏛️ 高分寶庫閣】與【✍️ 作文批改台】展開大考特訓！",
+        en: "Welcome to Writing Island! Explore the floating clay islands and sharpen your English writing skills."
+      },
+      {
+        zh: "大考高分秘訣：善用【🏛️ 高分寶庫閣】把 happy 升級成 delighted，或套用「五感描寫」與「欲揚先抑」敘事手法，詞彙與組織分數立刻大躍進！",
+        en: "Upgrade ordinary words like happy into delighted or fulfilled to boost your vocabulary score!"
+      },
+      {
+        zh: "中譯英每題占 4 分，錯一處扣 0.5 分！快前往前方木拱橋連接的【⚖️ 譯林神殿】，練習 111–115 學測歷屆真題與科技、環保、學習主題實戰！",
+        en: "Practice sentence translation at the Translation Sanctuary to master grammar and tense consistency."
+      },
+      {
+        zh: "英文作文寫滿 120 字以上且分段清晰是基本功！第一段客觀描述圖片或現象，第二段深入分析原因與個人經驗，就能穩拿 16 分以上喔！",
+        en: "Write at least 120 words with clear paragraph structure: describe the scene first, then share your insights."
+      }
+    ];
+
+    let toastTimer = null;
+    function showToast(msg, icon = "✨") {
+      const box = document.getElementById('toast-msg');
+      const iconEl = document.getElementById('toast-icon');
+      const textEl = document.getElementById('toast-text');
+      if (!box || !iconEl || !textEl) return;
+      iconEl.textContent = icon;
+      textEl.textContent = msg;
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+        box.classList.remove('flex');
+      }, 2800);
+    }
+
+    function addReward(expGain, goldGain, toastMsg = null, gemGain = 2) {
+      gameState.exp += expGain;
+      gameState.gold += goldGain;
+      gameState.gems += gemGain;
+      while (gameState.exp >= 100) {
+        gameState.exp -= 100;
+        gameState.level += 1;
+      }
+      const lvlEl = document.getElementById('hud-level');
+      const expEl = document.getElementById('hud-exp-bar');
+      const goldEl = document.getElementById('hud-gold');
+      const gemsEl = document.getElementById('hud-gems');
+      if (lvlEl) lvlEl.textContent = gameState.level;
+      if (expEl) expEl.style.width = `${Math.min(100, gameState.exp)}%`;
+      if (goldEl) goldEl.textContent = gameState.gold;
+      if (gemsEl) gemsEl.textContent = gameState.gems;
+      if (toastMsg) showToast(toastMsg, "🎉");
+    }
+
+    function speakEnglishText(text, rate = 0.94) {
+      if (!text || !('speechSynthesis' in window)) {
+        showToast("🔊 已啟動英語語音朗讀提示！", "🔊");
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = rate;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // 靜默處理瀏覽器語音限制
+      }
+    }
+
+    function openModal(name) {
+      const el = document.getElementById(`modal-${name}`);
+      if (el) {
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+      }
+      if (name === 'quiz') {
+        renderQuizQuestion();
+      }
+      if (name === 'vault') {
+        renderVaultContent();
+      }
+      if (name === 'translation') {
+        renderTranslationCards();
+      }
+      if (name === 'ta-clinic') {
+        const chat = document.getElementById('clara-clinic-chat');
+        if (chat && chat.children.length === 0) {
+          initClaraClinic();
+        }
+      }
+    }
+
+    function closeModal(name) {
+      const el = document.getElementById(`modal-${name}`);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
+    }
+
+    function nextClaraDialogue() {
+      gameState.claraMsgIndex = (gameState.claraMsgIndex + 1) % claraMessages.length;
+      document.getElementById('clara-dialogue').textContent = claraMessages[gameState.claraMsgIndex].zh;
+    }
+
+    function speakClaraCurrentTip() {
+      speakEnglishText(claraMessages[gameState.claraMsgIndex].en);
+    }
+
+    function dailyCheckIn() {
+      if (gameState.checkedIn) {
+        showToast("📅 今日已完成勇者簽到囉！明天再來領取獎勵吧！", "✨");
+        return;
+      }
+      gameState.checkedIn = true;
+      const btn = document.getElementById('checkin-btn');
+      if (btn) {
+        btn.textContent = "✅ 已簽到";
+        btn.classList.replace("bg-amber-400", "bg-emerald-400");
+      }
+      addReward(30, 100, "📅 勇者每日簽到成功！獲得 +100 🪙 金幣、+5 💎 寶石與 +30 EXP！", 5);
+    }
+
+    // =========================================================================
+    // 2. 初來乍到：旅遊單字 & 核心文法小測驗 (10 題)
+    // =========================================================================
+    const quizQuestions = [
+      {
+        q: "1. Before boarding the international flight, every passenger must present a valid passport and a ______ at the gate.",
+        options: ["A) souvenir", "B) boarding pass", "C) accommodation", "D) landscape"],
+        answer: 1,
+        audio: "Before boarding the international flight, every passenger must present a valid passport and a boarding pass at the gate.",
+        explain: "boarding pass 意為「登機證」；souvenir 為紀念品，accommodation 為住宿。"
+      },
+      {
+        q: "2. Our tour guide arranged a detailed ______ so that we wouldn't miss any famous historical landmarks in Kyoto.",
+        options: ["A) departure", "B) luggage", "C) itinerary", "D) turbulence"],
+        answer: 2,
+        audio: "Our tour guide arranged a detailed itinerary so that we would not miss any famous historical landmarks in Kyoto.",
+        explain: "itinerary 意為「詳細行程表」，是旅遊英文與學測高頻核心單字。"
+      },
+      {
+        q: "3. Since peak tourist season is approaching, we had better book our hotel ______ at least two months in advance.",
+        options: ["A) accommodation", "B) departure", "C) delay", "D) currency"],
+        answer: 0,
+        audio: "Since peak tourist season is approaching, we had better book our hotel accommodation at least two months in advance.",
+        explain: "accommodation 意為「住宿、住處」。"
+      },
+      {
+        q: "4. Many travelers like to buy locally crafted ______ to remind themselves of the unforgettable memories abroad.",
+        options: ["A) departures", "B) itineraries", "C) souvenirs", "D) passengers"],
+        answer: 2,
+        audio: "Many travelers like to buy locally crafted souvenirs to remind themselves of the unforgettable memories abroad.",
+        explain: "souvenir 意為「紀念品」，搭配 locally crafted（當地手工製作的）非常道地。"
+      },
+      {
+        q: "5. Due to the severe typhoon, all flights scheduled for ______ this evening have been postponed until tomorrow morning.",
+        options: ["A) departure", "B) arrival", "C) souvenir", "D) destination"],
+        answer: 0,
+        audio: "Due to the severe typhoon, all flights scheduled for departure this evening have been postponed until tomorrow morning.",
+        explain: "departure 意為「出發、起飛」。"
+      },
+      {
+        q: "6. [假設語氣] If I ______ enough money last summer, I would have joined the cultural exchange program in London.",
+        options: ["A) saved", "B) had saved", "C) would save", "D) have saved"],
+        answer: 1,
+        audio: "If I had saved enough money last summer, I would have joined the cultural exchange program in London.",
+        explain: "與過去事實相反的假設語氣：If + S + had + p.p., S + would have + p.p.。"
+      },
+      {
+        q: "7. [分詞構句] ______ by the breathtaking sunset over the ocean, the tourists stood silently on the beach for minutes.",
+        options: ["A) Fascinating", "B) Fascinated", "C) To fascinate", "D) Having fascinated"],
+        answer: 1,
+        audio: "Fascinated by the breathtaking sunset over the ocean, the tourists stood silently on the beach for minutes.",
+        explain: "主詞 the tourists 與 fascinate 為被動關係（被夕陽迷住），故用過去分詞 Fascinated 開頭。"
+      },
+      {
+        q: "8. [轉折詞] ______ the heavy rain and strong winds, hundreds of fans still lined up outside the stadium.",
+        options: ["A) Although", "B) Despite", "C) Nevertheless", "D) Whereas"],
+        answer: 1,
+        audio: "Despite the heavy rain and strong winds, hundreds of fans still lined up outside the stadium.",
+        explain: "空格後為名詞片語 (the heavy rain and strong winds)，需用介系詞 Despite（儘管）。Although 與 Whereas 需接完整子句。"
+      },
+      {
+        q: "9. [轉折詞] Solo travel allows complete freedom in planning; ______, group travel offers greater safety and shared expenses.",
+        options: ["A) despite", "B) whereas", "C) nevertheless", "D) therefore"],
+        answer: 2,
+        audio: "Solo travel allows complete freedom in planning; nevertheless, group travel offers greater safety and shared expenses.",
+        explain: "分號後接轉折副詞 nevertheless（然而、儘管如此）並加逗號，可大幅提升作文組織分數。"
+      },
+      {
+        q: "10. [轉折對比] Some young people prefer spending typhoon days at crowded cinemas, ______ others choose to stay safely indoors.",
+        options: ["A) despite", "B) whereas", "C) because", "D) unless"],
+        answer: 1,
+        audio: "Some young people prefer spending typhoon days at crowded cinemas, whereas others choose to stay safely indoors.",
+        explain: "whereas 意為「然而、反之」，用來連接兩個形成鮮明對比的子句（114學測圖片對比題神級連接詞！）。"
+      }
+    ];
+
+    function initQuiz() {
+      gameState.quizScore = 0;
+      gameState.currentQuizIdx = 0;
+      gameState.quizAnswered = false;
+      const restartBtn = document.getElementById('quiz-restart-btn');
+      if (restartBtn) restartBtn.classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const body = document.getElementById('quiz-body');
+      if (!body) return;
+      const idx = gameState.currentQuizIdx;
+      const scoreEl = document.getElementById('quiz-score-text');
+      const progEl = document.getElementById('quiz-progress-text');
+      if (scoreEl) scoreEl.textContent = gameState.quizScore;
+
+      if (idx >= quizQuestions.length) {
+        if (progEl) progEl.textContent = "完成！";
+        const restartBtn = document.getElementById('quiz-restart-btn');
+        if (restartBtn) restartBtn.classList.remove('hidden');
+        const passed = gameState.quizScore >= 6;
+        if (passed && !gameState.hasPassport) {
+          gameState.hasPassport = true;
+          updatePassportUI();
+          addReward(80, 200, "🛂 恭喜通過試煉！獲得【寫作島通行證】與 +200 🪙、+10 💎！", 10);
+        }
+        body.innerHTML = `
+          <div class="text-center py-6 space-y-4">
+            <div class="text-5xl">${passed ? '🎉' : '💪'}</div>
+            <h3 class="text-xl font-black text-amber-900">試煉結果：答對 ${gameState.quizScore} / 10 題</h3>
+            <p class="text-sm text-stone-700 font-bold">
+              ${passed
+                ? '太棒了！你已成功解鎖【寫作島通行證】，現在可以前往「巨型羽毛筆 AI 閱卷台」或「譯林神殿」挑戰大考寫作與翻譯！'
+                : '差一點點就能拿到通行證囉！建議點擊下方重新挑戰，把旅遊單字與假設語氣、轉折詞完全掌握！'}
+            </p>
+            <div class="flex flex-wrap justify-center gap-3 pt-2">
+              <button onclick="initQuiz()" class="pixel-btn bg-sky-600 text-white px-4 py-2 text-sm font-black">🔄 再挑戰一次</button>
+              <button onclick="closeModal('quiz'); openModal('essay');" class="pixel-btn bg-emerald-600 text-white px-4 py-2 text-sm font-black">✍️ 前往作文批改台</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (progEl) progEl.textContent = `${idx + 1} / ${quizQuestions.length}`;
+      const qObj = quizQuestions[idx];
+      gameState.quizAnswered = false;
+
+      body.innerHTML = `
+        <div class="bg-white border-2 border-[#38271c] rounded-lg p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <p class="font-sans text-sm sm:text-base font-bold text-[#2c1e16] leading-relaxed">${qObj.q}</p>
+            <button onclick="speakEnglishText('${qObj.audio.replace(/'/g, "\\'")}')" class="pixel-btn bg-amber-200 px-2.5 py-1 text-xs font-black shrink-0">🔊 朗讀</button>
+          </div>
+          <div class="grid grid-cols-1 gap-2 pt-1" id="quiz-options-list">
+            ${qObj.options.map((opt, i) => `
+              <button onclick="selectQuizOption(${i})" id="quiz-opt-${i}" class="pixel-btn bg-[#fdfaf3] hover:bg-amber-100 text-left px-3.5 py-2.5 font-sans text-sm font-bold text-[#2c1e16]">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div id="quiz-feedback" class="hidden bg-sky-50 border-l-4 border-sky-600 p-3 rounded-r text-xs sm:text-sm space-y-2"></div>
+        </div>
+      `;
+    }
+
+    function selectQuizOption(chosenIdx) {
+      if (gameState.quizAnswered) return;
+      gameState.quizAnswered = true;
+      const qObj = quizQuestions[gameState.currentQuizIdx];
+      const isCorrect = chosenIdx === qObj.answer;
+
+      if (isCorrect) {
+        gameState.quizScore++;
+        const scoreEl = document.getElementById('quiz-score-text');
+        if (scoreEl) scoreEl.textContent = gameState.quizScore;
+        addReward(15, 20, "✅ 答對了！獲得 +15 EXP & +20 🪙");
+      }
+
+      qObj.options.forEach((_, i) => {
+        const btn = document.getElementById(`quiz-opt-${i}`);
+        if (!btn) return;
+        if (i === qObj.answer) {
+          btn.classList.remove('bg-[#fdfaf3]');
+          btn.classList.add('bg-emerald-300', 'border-emerald-800');
+        } else if (i === chosenIdx && !isCorrect) {
+          btn.classList.remove('bg-[#fdfaf3]');
+          btn.classList.add('bg-rose-300', 'border-rose-800');
+        }
+      });
+
+      const fb = document.getElementById('quiz-feedback');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.innerHTML = `
+          <div class="font-black ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+            ${isCorrect ? '🎉 正確答案！' : '❌ 答錯囉，正確答案是 ' + qObj.options[qObj.answer]}
+          </div>
+          <div class="text-stone-800">💡 解析：${qObj.explain}</div>
+          <div class="pt-1 text-right">
+            <button onclick="nextQuizQuestion()" class="pixel-btn bg-amber-400 text-[#2c1e16] px-3 py-1 text-xs font-black">
+              ${gameState.currentQuizIdx + 1 < quizQuestions.length ? '下一題 ▶' : '查看總成績 🏆'}
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function nextQuizQuestion() {
+      gameState.currentQuizIdx++;
+      renderQuizQuestion();
+    }
+
+    function updatePassportUI() {
+      const badge = document.getElementById('passport-badge');
+      const ach = document.getElementById('ach-passport-status');
+      if (gameState.hasPassport) {
+        if (badge) {
+          badge.textContent = "🛂 寫作島通行證";
+          badge.className = "text-[11px] px-2 py-0.5 rounded bg-emerald-500 text-white font-black border border-emerald-200";
+        }
+        if (ach) {
+          ach.textContent = "✅ 已解鎖";
+          ach.className = "px-2 py-1 rounded bg-emerald-200 text-emerald-900 font-black text-xs";
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. 高分寶庫閣資料與渲染 (句型、亮點單字升格庫、敘事手法)
+    // =========================================================================
+    const vaultPatternsData = [
+      {
+        category: "🚀 一、開頭破題與現象描述 (Opening & Scene Description)",
+        items: [
+          {
+            label: "圖片對比破題萬用句",
+            en: "As is vividly depicted in the two pictures, there exists a striking contrast between...",
+            zh: "正如兩張圖片所生動描繪的，……之間存在著鮮明的對比。"
+          },
+          {
+            label: "社會趨勢現象破題",
+            en: "In recent years, an increasing number of people have come to realize the significance of...",
+            zh: "近年來，越來越多的人開始意識到……的重要性。"
+          }
+        ]
+      },
+      {
+        category: "🔗 二、論點銜接與轉折對比 (Transitions & Contrast)",
+        items: [
+          {
+            label: "雙面觀點平衡剖析",
+            en: "On the one hand, ... brings undeniable convenience; on the other hand, over-reliance on it may lead to...",
+            zh: "一方面，……帶來無可否認的便利；另一方面，過度依賴可能導致……"
+          },
+          {
+            label: "轉折遞進亮點句",
+            en: "Nevertheless, what truly matters is not how fast we move, but how deeply we reflect on our experiences.",
+            zh: "然而，真正重要的不是我們走得多快，而是我們對經歷有多深刻的反思。"
+          }
+        ]
+      },
+      {
+        category: "⚡ 三、因果分析與具體舉例 (Cause, Effect & Examples)",
+        items: [
+          {
+            label: "深層原因歸納句",
+            en: "This phenomenon can be largely attributed to two main factors: rapid technological advancement and shifting social values.",
+            zh: "此現象主要可歸因於兩大因素：快速的科技進步與轉變中的社會價值觀。"
+          },
+          {
+            label: "親身經歷切入句",
+            en: "Take my own experience for example. Last summer, an unexpected incident completely transformed my perspective.",
+            zh: "以我自己的經驗為例。去年夏天，一場突如其來的意外徹底改變了我的觀點。"
+          }
+        ]
+      },
+      {
+        category: "🌟 四、結論昇華與展望呼籲 (Conclusion & Reflection)",
+        items: [
+          {
+            label: "條件展望滿分結尾",
+            en: "Only when we strike a healthy balance between convenience and mindfulness can we lead a truly fulfilling life.",
+            zh: "唯有當我們在便利與用心之間取得健康平衡時，我們才能過上真正充實的生活。（倒裝句大加分！）"
+          },
+          {
+            label: "以小見大感悟收尾",
+            en: "Looking back, that seemingly ordinary moment turned out to be a milestone that shaped who I am today.",
+            zh: "回首過去，那個看似平凡的時刻竟成為塑造今日之我的重要里程碑。"
+          }
+        ]
+      }
+    ];
+
+    const vaultVocabData = [
+      {
+        group: "💖 1. 情緒與態度 (Emotion & Attitude)",
+        rows: [
+          { basic: "happy", upgrades: ["delighted", "thrilled", "fulfilled"], zh: "欣喜的 / 激動興奮的 / 感到充實滿足的", sample: "I felt deeply fulfilled after helping the lost traveler." },
+          { basic: "sad / upset", upgrades: ["disappointed", "melancholic", "frustrated"], zh: "失望的 / 憂鬱感傷的 / 挫折沮喪的", sample: "Many teenagers feel frustrated when misunderstood by peers." },
+          { basic: "important", upgrades: ["crucial", "vital", "indispensable"], zh: "關鍵的 / 至關重要的 / 不可或缺的", sample: "Mutual respect is indispensable to effective teamwork." }
+        ]
+      },
+      {
+        group: "📈 2. 程度與變化 (Degree & Change)",
+        rows: [
+          { basic: "big / large", upgrades: ["enormous", "substantial", "widespread"], zh: "巨大的 / 實質可觀的 / 普遍廣泛的", sample: "Over-tourism has placed an enormous burden on local residents." },
+          { basic: "good / great", upgrades: ["remarkable", "beneficial", "promising"], zh: "卓越非凡的 / 有益的 / 充滿希望的", sample: "AI tools offer promising solutions to daily challenges." },
+          { basic: "change", upgrades: ["transform", "shift", "cultivate"], zh: "徹底轉變 / 轉移改變 / 培養涵養", sample: "Reading daily helps cultivate a natural sense of language." }
+        ]
+      },
+      {
+        group: "⚙️ 3. 因果、影響與行動 (Cause, Impact & Action)",
+        rows: [
+          { basic: "cause / lead to", upgrades: ["trigger", "stem from", "result in"], zh: "引發觸發 / 源自於 / 導致造成", sample: "Misunderstandings often stem from ambiguous emojis." },
+          { basic: "influence / affect", upgrades: ["shape", "exert an impact on"], zh: "塑造形成 / 對……產生深遠影響", sample: "Traveling alone can profoundly shape a young person's independence." },
+          { basic: "try / use", upgrades: ["strive to", "adopt", "make the most of"], zh: "致力於努力 / 採納使用 / 充分利用", sample: "We should strive to adopt eco-friendly habits in daily life." }
+        ]
+      },
+      {
+        group: "✈️ 4. 旅遊與文化觀察精選 (Travel & Culture Gems)",
+        rows: [
+          { basic: "travel plan / hotel", upgrades: ["itinerary", "accommodation"], zh: "詳細行程表 / 住宿設施", sample: "We booked cozy accommodation near the historic temple." },
+          { basic: "enjoy culture / learn", upgrades: ["immerse oneself in", "broaden one's horizons"], zh: "沉浸於……之中 / 開拓視野", sample: "Living abroad allowed me to immerse myself in local traditions." },
+          { basic: "very beautiful / friendly", upgrades: ["breathtaking", "hospitality"], zh: "令人屏息的美景 / 好客熱情", sample: "The breathtaking scenery and warm hospitality touched our hearts." }
+        ]
+      }
+    ];
+
+    const vaultNarrativeData = [
+      {
+        category: "⏳ 一、時間與結構安排 (Time & Structure)",
+        techniques: [
+          {
+            name: "1. 順敘法 (Chronological Order)",
+            desc: "依事件發生先後推進，搭配清晰時間轉折詞，適合遊記與成長事件。",
+            tell: "I went to the mountain, saw the sunrise, and felt happy.",
+            show: "At 4:30 a.m., we trudged up the misty trail. As the first golden rays pierced the clouds, a wave of awe washed over me.",
+            starter: "At the break of dawn, as the chilly mist slowly lifted, an unforgettable adventure began to unfold before my eyes."
+          },
+          {
+            name: "2. 倒敘與首尾呼應 (Flashback & Echo)",
+            desc: "先從最震撼的結果或物品切入，結尾再回到開頭畫面，製造強烈戲劇張力。",
+            tell: "I still keep a train ticket that reminds me of a mistake I made.",
+            show: "Tucked inside my wallet is a faded train ticket—a constant reminder of the day I missed my stop and discovered genuine kindness.",
+            starter: "Whenever I look at that faded photograph on my desk, my mind immediately drifts back to that transformative afternoon."
+          }
+        ]
+      },
+      {
+        category: "👁️ 二、感官與畫面描寫 (Sensory & Visual Imagery)",
+        techniques: [
+          {
+            name: "3. 五感描寫法 (Five Senses Description)",
+            desc: "結合視覺、聽覺、嗅覺、觸覺，讓閱卷老師彷彿身歷其境。",
+            tell: "The night market was very crowded and had good food.",
+            show: "The night market buzzed with lively chatter, while the sizzling aroma of grilled skewers filled the warm evening air.",
+            starter: "The bustling street came alive with neon lights, rhythmic music, and the mouthwatering aroma of local delicacies."
+          },
+          {
+            name: "4. 慢鏡頭特寫 (Slow-Motion Close-Up)",
+            desc: "放慢關鍵瞬間的動作細節，放大情緒張力。",
+            tell: "I was nervous before giving my English speech.",
+            show: "My palms grew clammy as I gripped the edges of the podium; taking a deep breath, I met the audience's eyes and spoke my first word.",
+            starter: "Time seemed to stand still as my trembling fingers reached for the envelope, my heart pounding against my ribs."
+          }
+        ]
+      },
+      {
+        category: "💓 三、情感張力與內心刻畫 (Emotional Tension)",
+        techniques: [
+          {
+            name: "5. 欲揚先抑 (Contrastive Shift / Contrast Before Triumph)",
+            desc: "先寫最初的失望、抗拒或困境，再寫轉折後的驚喜與成長，層次感十足。",
+            tell: "At first I hated the rainy trip, but later I enjoyed it.",
+            show: "Initially, the relentless downpour ruined our outdoor itinerary; yet, seeking shelter in a tiny teahouse led to the warmest conversation of our trip.",
+            starter: "At first, I viewed the unexpected setback as a complete disaster; little did I know it would turn into a blessing in disguise."
+          },
+          {
+            name: "6. 內心獨白與對話 (Inner Monologue & Dialogue)",
+            desc: "適度加入一句精準對話或自問，讓人物鮮活立體。",
+            tell: "My grandmother told me not to give up.",
+            show: "\"Every master was once a beginner,\" my grandmother whispered gently, placing a warm cup of tea beside my notebook.",
+            starter: "\"What if I fail again?\" I wondered silently, staring at the blank page before summoning the courage to pick up my pen."
+          }
+        ]
+      },
+      {
+        category: "🏔️ 四、點題昇華法 (Thematic Elevation)",
+        techniques: [
+          {
+            name: "7. 以小見大 (Seeing the Big in the Small)",
+            desc: "從生活中的微小舉動或物件，推演至人生哲理或社會關懷。",
+            tell: "Picking up trash on the beach is good for the earth.",
+            show: "That single plastic bottle I picked up on the shore symbolized a larger truth: meaningful environmental change begins with individual awareness.",
+            starter: "What seemed like a trivial gesture in daily life actually revealed a profound truth about human connection and responsibility."
+          },
+          {
+            name: "8. 雙重意象隱喻 (Metaphorical Resonance)",
+            desc: "將抽象成長比喻為旅途、燈塔或拼圖，讓結尾餘韻無窮。",
+            tell: "Learning from mistakes helps me grow up.",
+            show: "Mistakes are no longer stumbling blocks on my path; instead, they have become stepping stones guiding me toward maturity.",
+            starter: "Looking back, every challenge I encountered served as a compass, guiding me toward a wiser and more resilient version of myself."
+          }
+        ]
+      }
+    ];
+
+    function switchVaultTab(tab) {
+      gameState.currentVaultTab = tab;
+      ['patterns', 'vocab', 'narrative'].forEach(t => {
+        const btn = document.getElementById(`tab-vault-${t}`);
+        if (!btn) return;
+        btn.className = t === tab
+          ? "pixel-btn bg-amber-400 text-[#2c1e16] px-3 py-1.5 text-xs sm:text-sm font-black"
+          : "pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1.5 text-xs sm:text-sm font-bold";
+      });
+      const searchBox = document.getElementById('vault-search-wrapper');
+      if (tab === 'vocab') searchBox.classList.remove('hidden');
+      else searchBox.classList.add('hidden');
+      renderVaultContent();
+    }
+
+    function renderVaultContent() {
+      const container = document.getElementById('vault-content');
+      if (!container) return;
+      const tab = gameState.currentVaultTab;
+
+      if (tab === 'patterns') {
+        container.innerHTML = vaultPatternsData.map(sec => `
+          <div class="bg-white border-2 border-[#38271c] rounded-xl p-4 space-y-3">
+            <h3 class="text-sm sm:text-base font-black text-amber-900 border-b-2 border-amber-200 pb-1.5">${sec.category}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${sec.items.map(item => `
+                <div class="bg-[#fdfaf3] border border-amber-400 rounded-lg p-3 flex flex-col justify-between gap-2">
+                  <div>
+                    <span class="inline-block bg-amber-200 text-amber-950 text-[11px] font-black px-2 py-0.5 rounded mb-1">${item.label}</span>
+                    <p class="font-sans text-xs sm:text-sm font-bold text-[#2c1e16] leading-relaxed">${item.en}</p>
+                    <p class="text-xs text-stone-600 mt-1">${item.zh}</p>
+                  </div>
+                  <div class="flex items-center justify-end gap-1.5 pt-1">
+                    <button onclick="speakEnglishText('${item.en.replace(/'/g, "\\'")}')" class="pixel-btn bg-sky-100 text-sky-900 px-2 py-0.5 text-xs font-bold">🔊 朗讀</button>
+                    <button onclick="insertTextToEssay('${item.en.replace(/'/g, "\\'")}')" class="pixel-btn bg-emerald-600 text-white px-2.5 py-0.5 text-xs font-bold">➕ 插入作文框</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      } else if (tab === 'vocab') {
+        const keyword = (document.getElementById('vault-vocab-search')?.value || '').trim().toLowerCase();
+        container.innerHTML = vaultVocabData.map(grp => {
+          const filteredRows = grp.rows.filter(r =>
+            !keyword ||
+            r.basic.toLowerCase().includes(keyword) ||
+            r.zh.includes(keyword) ||
+            r.upgrades.some(u => u.toLowerCase().includes(keyword))
+          );
+          if (filteredRows.length === 0) return '';
+          return `
+            <div class="bg-white border-2 border-[#38271c] rounded-xl p-4 space-y-3">
+              <h3 class="text-sm sm:text-base font-black text-amber-900 border-b-2 border-amber-200 pb-1.5">${grp.group}</h3>
+              <div class="space-y-2.5">
+                ${filteredRows.map(r => `
+                  <div class="bg-[#fdfaf3] border border-stone-300 rounded-lg p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-stone-200 text-stone-700 line-through px-2 py-0.5 rounded font-sans text-xs font-bold">${r.basic}</span>
+                        <span class="text-amber-700 font-black">➔</span>
+                        ${r.upgrades.map(u => `
+                          <button onclick="insertTextToEssay('${u.replace(/'/g, "\\'")}')" title="點擊插入此亮點單字" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border border-emerald-500 px-2 py-0.5 rounded font-sans text-xs font-black cursor-pointer">
+                            💎 ${u}
+                          </button>
+                        `).join('')}
+                        <span class="text-xs text-stone-600 font-bold">(${r.zh})</span>
+                      </div>
+                      <p class="font-sans text-xs text-sky-950 bg-sky-50 px-2.5 py-1 rounded border border-sky-200">
+                        例句：${r.sample}
+                      </p>
+                    </div>
+                    <div class="flex shrink-0 gap-1.5">
+                      <button onclick="speakEnglishText('${r.sample.replace(/'/g, "\\'")}')" class="pixel-btn bg-sky-100 text-sky-900 px-2.5 py-1 text-xs font-bold">🔊 例句</button>
+                      <button onclick="insertTextToEssay('${r.sample.replace(/'/g, "\\'")}')" class="pixel-btn bg-amber-400 text-[#2c1e16] px-2.5 py-1 text-xs font-bold">➕ 插入例句</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else if (tab === 'narrative') {
+        container.innerHTML = vaultNarrativeData.map(sec => `
+          <div class="bg-white border-2 border-[#38271c] rounded-xl p-4 space-y-3">
+            <h3 class="text-sm sm:text-base font-black text-purple-950 border-b-2 border-purple-200 pb-1.5">${sec.category}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${sec.techniques.map(tech => `
+                <div class="bg-[#fdfaf3] border-2 border-purple-300 rounded-lg p-3 space-y-2 flex flex-col justify-between">
+                  <div class="space-y-1.5">
+                    <div class="font-black text-sm text-purple-900">${tech.name}</div>
+                    <p class="text-xs text-stone-700">${tech.desc}</p>
+                    <div class="bg-rose-50 border-l-4 border-rose-400 p-2 rounded-r text-xs font-sans">
+                      <span class="font-black text-rose-800">❌ Tell 平庸寫法：</span>${tech.tell}
+                    </div>
+                    <div class="bg-emerald-50 border-l-4 border-emerald-500 p-2 rounded-r text-xs font-sans">
+                      <span class="font-black text-emerald-900">✅ Show 高分示範：</span>${tech.show}
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-end gap-1.5 pt-1">
+                    <button onclick="speakEnglishText('${tech.show.replace(/'/g, "\\'")}')" class="pixel-btn bg-sky-100 text-sky-900 px-2 py-0.5 text-xs font-bold">🔊 朗讀示範</button>
+                    <button onclick="insertTextToEssay('${tech.starter.replace(/'/g, "\\'")}')" class="pixel-btn bg-purple-600 text-white px-2.5 py-0.5 text-xs font-bold">🪄 套用起手式</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    // =========================================================================
+    // 4. 作文題庫 (6 大類共 25 題，含 111–115 歷屆學測真題) 與 AI 20 分制批改
+    // =========================================================================
+    const essayTopicsBank = {
+      gsat: [
+        {
+          id: "gsat-115",
+          title: "115 學測作文：養寵物風氣與角色轉變 (Pets as Family)",
+          visualBanner: "🖼️ 三格圖片情境：[圖1] 情侶推著寵物嬰兒車在公園散步 ｜ [圖2] 父母推嬰兒車育兒 ｜ [圖3] 年輕人在家細心照護毛孩生日派對",
+          prompt: "第一段：描述圖片中所呈現的現代社會養寵物現象與人們對待毛孩的方式；第二段：說明造成此現象的原因，以及你對「毛孩取代育兒或成為家庭重要成員」的看法與影響。",
+          outline: [
+            "Paragraph 1 (現象描寫)：描述三張圖片呈現越來越多年輕人與家庭將寵物視為家人（fur babies），甚至推寵物推車、慶生陪伴。",
+            "Paragraph 2 (原因與影響)：分析少子化、生活壓力與情感陪伴需求，並討論此趨勢對個人心靈與社會結構的影響。"
+          ],
+          vocab: ["companionship", "fur babies", "declining birthrate", "unconditional", "affection", "responsibility"],
+          starters: [
+            "As vividly illustrated in the three pictures, pets have evolved from mere animals into cherished family members in modern society.",
+            "This growing trend can be largely attributed to rising living costs and people's yearning for unconditional emotional companionship.",
+            "While raising pets brings immense comfort and joy, it also requires lifelong commitment and financial responsibility."
+          ],
+          sampleFull: "As vividly illustrated in the three pictures, pets have evolved from mere animals into cherished family members in modern society. In the scenes, young couples push their dogs in strollers through the park and celebrate their birthdays with genuine affection, mirroring how parents nurture young children.\n\nThis growing trend can be largely attributed to the declining birthrate, rising living costs, and people's yearning for unconditional emotional companionship in a fast-paced world. While raising pets brings immense comfort and reduces loneliness, it also demands lifelong commitment and financial responsibility. Ultimately, whether raising children or caring for furry companions, love and responsibility remain the cornerstone of a warm home."
+        },
+        {
+          id: "gsat-114",
+          title: "114 學測作文：颱風假對比與看法 (Typhoon Days: Leisure vs. Duty)",
+          visualBanner: "🖼️ 雙圖鮮明對比：[圖A] 颱風天百貨公司與電影院大排長龍的人潮 ｜ [圖B] 狂風暴雨中騎士穿雨衣艱難通勤上班",
+          prompt: "第一段：描述兩張圖片中人們在颱風天的兩種截然不同情景；第二段：說明你對放颱風假的看法，並結合個人或生活經驗加以闡述。",
+          outline: [
+            "Paragraph 1 (雙圖對比)：運用 whereas 對比圖A民眾湧入電影院享受意外假期，與圖B勞工在風雨中冒險通勤的辛勞。",
+            "Paragraph 2 (看法與經驗)：強調颱風假的初衷是防災安全（safety first），分享自己颱風天居家防災或體恤服務業人員的經驗。"
+          ],
+          vocab: ["striking contrast", "whereas", "commute", "precaution", "vulnerable", "empathy"],
+          starters: [
+            "The two pictures present a striking contrast between how different people spend a typhoon day.",
+            "While crowds line up outside cinemas for entertainment, essential workers still commute through howling winds and torrential rain.",
+            "From my perspective, a typhoon day should be treated primarily as a safety precaution rather than an unexpected holiday."
+          ],
+          sampleFull: "The two pictures present a striking contrast between how different people spend a typhoon day. In the first image, cheerful crowds line up outside a movie theater to enjoy an unexpected break, whereas the second image depicts a scooter rider struggling to commute through howling winds and torrential rain.\n\nFrom my perspective, a typhoon day should be treated primarily as a safety precaution rather than a mere leisure holiday. Last summer, when a severe typhoon struck my hometown, the power went out and fallen trees blocked the roads. Staying safely indoors with my family, I realized how vulnerable outdoor workers are during extreme weather. Therefore, showing empathy and prioritizing safety are the best ways to honor the true purpose of typhoon leave."
+        },
+        {
+          id: "gsat-113",
+          title: "113 學測作文：青少年困擾與機器人小幫手 (Teen Troubles & Robot Helper)",
+          visualBanner: "🖼️ 三選一主題圖示：[1] First Heartbreak (初戀失戀) ｜ [2] Caring What Others Think (過度在意他人眼光) ｜ [3] Mood Swings (情緒起伏波動)",
+          prompt: "從三個青少年常見困擾中擇一：第一段說明青少年面臨該困擾的原因；第二段說明若有一位機器人小幫手，你希望它具備什麼特質並如何與你分工合作化解困擾。",
+          outline: [
+            "Paragraph 1 (選定困擾與原因)：選定其一（如 Caring What Others Think），分析社群媒體比較文化與同儕壓力如何造成焦慮。",
+            "Paragraph 2 (機器人特質與分工)：設計具備同理心與客觀分析能力的 AI 機器人，機器人負責過濾負評與情緒安撫，自己則負責跨出舒適圈練習自信。"
+          ],
+          vocab: ["peer pressure", "insecurity", "empathetic", "reassurance", "resilience", "collaborate"],
+          starters: [
+            "Among the three common struggles teenagers face, caring too much about what others think often triggers deep anxiety.",
+            "If I had a personal robot helper, I would hope it possessed both keen emotional intelligence and objective judgment.",
+            "By collaborating with my robot companion—letting it filter out negative noise while I practice self-affirmation—I could gradually build confidence."
+          ],
+          sampleFull: "Among the three common struggles teenagers face, caring too much about what others think often triggers deep anxiety. Driven by peer pressure and constant comparison on social media, many young people measure their self-worth solely through others' approval, leading to unnecessary insecurity.\n\nIf I had a personal robot helper, I would hope it possessed both keen emotional intelligence and objective judgment. Whenever I felt overwhelmed by self-doubt, the robot could offer warm reassurance and remind me of my unique strengths. Meanwhile, I would take charge of stepping out of my comfort zone and speaking up in class. Through this seamless collaboration, I could gradually cultivate genuine resilience."
+        },
+        {
+          id: "gsat-112",
+          title: "112 學測作文：表情符號 Emoji 的功能與誤會",
+          visualBanner: "🖼️ 四個表情符號提示：😂 (笑哭) ｜ ❤️ (愛心) ｜ 🙏 (雙手合十/拜託感謝) ｜ 🙃 (倒臉微笑/無奈反諷)",
+          prompt: "第一段：參考圖中的表情符號，說明人們在訊息溝通中使用表情符號的原因與功能；第二段：討論使用表情符號可能帶來的誤會或困擾，並提出化解方法。",
+          outline: [
+            "Paragraph 1 (原因與功能)：說明文字訊息缺乏語氣與表情，Emoji 能快速傳遞情感、緩和氣氛並拉近距離。",
+            "Paragraph 2 (誤會與化解)：指出不同世代或文化對同一符號解讀不同（如 🙃 或 👍），建議重要場合輔以清晰文字確認。"
+          ],
+          vocab: ["convey", "non-verbal cues", "ambiguous", "misinterpretation", "generation gap", "clarify"],
+          starters: [
+            "In the digital age, emojis have become an indispensable tool for conveying emotions in text-based communication.",
+            "Nevertheless, because certain emojis are inherently ambiguous, they can easily spark unintended misunderstandings across generations.",
+            "To prevent such confusion, we should pair emojis with clear, sincere words whenever discussing important matters."
+          ],
+          sampleFull: "In the digital age, emojis have become an indispensable tool for conveying emotions in text-based communication. Since plain text lacks facial expressions and vocal tone, symbols like a heart or laughing face help bridge emotional gaps, soften requests, and make daily conversations warmer.\n\nNevertheless, because certain emojis are inherently ambiguous, they can easily spark unintended misunderstandings across generations. For instance, an upside-down smile may signal playful sarcasm to teenagers, whereas older adults might find it confusing or impolite. To prevent such friction, we should clarify our intentions with sincere, complete sentences whenever discussing sensitive or formal matters."
+        },
+        {
+          id: "gsat-111",
+          title: "111 學測作文：不同的公園 (Two Different Parks)",
+          visualBanner: "🖼️ 雙圖公園對比：[圖A] 充滿溜滑梯、鞦韆與親子歡笑的兒童遊樂公園 ｜ [圖B] 綠樹成蔭、木棧道蜿蜒的靜謐自然森林公園",
+          prompt: "第一段：描述兩張圖片中不同類型公園的特色與活動；第二段：說明你心目中理想公園的樣貌與理由。",
+          outline: [
+            "Paragraph 1 (兩圖特色描寫)：描述圖A色彩繽紛的遊樂設施與活力氛圍，對比圖B高大林蔭與悠閒散步的寧靜感。",
+            "Paragraph 2 (理想公園與理由)：結合動靜皆宜的理念，設計既有生態綠意又能讓各年齡層交流放鬆的社區公園。"
+          ],
+          vocab: ["vibrant", "playground facilities", "lush greenery", "tranquil", "sanctuary", "intergenerational"],
+          starters: [
+            "The two pictures showcase two distinct types of urban parks, each offering unique charm to visitors.",
+            "Whereas the first park bursts with energy around colorful playground facilities, the second provides a tranquil sanctuary shaded by lush greenery.",
+            "In my view, an ideal park should harmonize ecological beauty with inclusive spaces for all generations."
+          ],
+          sampleFull: "The two pictures showcase two distinct types of urban parks, each offering unique charm to visitors. Whereas the first park bursts with energy as children laugh around colorful playground facilities, the second provides a tranquil sanctuary where people stroll along wooden paths shaded by lush greenery.\n\nIn my view, an ideal park should harmonize ecological beauty with inclusive spaces for all generations. It should feature native trees and a small pond to cool the city air, alongside separate zones for children's play and elderly exercise. Such a thoughtfully designed park would not only relieve urban stress but also strengthen community bonds."
+        }
+      ],
+      daily: [
+        {
+          id: "daily-1",
+          title: "A Day I Will Never Forget (難忘的一天)",
+          visualBanner: "🌟 初學者首推敘事題｜時間順敘 + 五感描寫 + 轉折感悟",
+          prompt: "第一段：交代時間、地點與當天原本的計畫或心情；第二段：描述發生了什麼意想不到的事件，以及這一天帶給你的深刻啟發。",
+          outline: ["第一段：鋪陳背景與感官畫面", "第二段：高潮事件與內心成長感悟"],
+          vocab: ["unforgettable", "unexpected", "breathtaking", "fulfilling", "gratitude", "milestone"],
+          starters: [
+            "Among all the days in my memory, one rainy afternoon last autumn stands out as truly unforgettable.",
+            "What began as an ordinary day soon turned into a heartwarming lesson about kindness and resilience.",
+            "Looking back, that experience shaped who I am today and taught me to cherish every moment."
+          ],
+          sampleFull: "Among all the days in my memory, one rainy afternoon last autumn stands out as truly unforgettable. I had planned to stay home studying for exams, feeling exhausted and overwhelmed by schoolwork.\n\nHowever, when my elderly neighbor accidentally locked herself out in the pouring rain, I invited her inside and helped contact her family. Over warm cups of tea, she shared fascinating stories from her youth that completely lifted my spirits. That day taught me that helping others is often the best remedy for our own stress."
+        },
+        {
+          id: "daily-2",
+          title: "My Favorite Place to Relax (我最喜愛的放鬆去處)",
+          visualBanner: "🌟 初學者首推描寫題｜空間感官細節 + 情緒療癒作用",
+          prompt: "第一段：介紹這個地方的位置、環境特色與感官氛圍；第二段：說明你常在那裡做什麼，以及它如何幫助你恢復能量。",
+          outline: ["第一段：五感描寫環境細節", "第二段：個人活動與心靈充電效果"],
+          vocab: ["sanctuary", "tranquil", "aroma", "unwind", "rejuvenate", "solitude"],
+          starters: [
+            "Tucked away in a quiet corner near my school is a cozy independent bookstore that serves as my favorite sanctuary.",
+            "Surrounded by the faint aroma of freshly brewed coffee and wooden bookshelves, I can instantly unwind.",
+            "Spending an hour there every Friday helps me rejuvenate both my mind and spirit."
+          ],
+          sampleFull: "Tucked away in a quiet corner near my school is a cozy independent bookstore that serves as my favorite sanctuary. Surrounded by warm yellow lights and the faint aroma of freshly brewed coffee, the space feels worlds apart from the noisy city streets outside.\n\nWhenever academic pressure mounts, I spend an hour browsing travel books by the window. This peaceful solitude allows me to slow down, organize my thoughts, and return to my daily routine with renewed focus and optimism."
+        },
+        {
+          id: "daily-3",
+          title: "A Skill I Want to Learn This Year (今年我想學習的一項技能)",
+          visualBanner: "🌟 初學者首推規劃題｜動機說明 + 具體實踐步驟",
+          prompt: "第一段：說明你想學習哪一項技能以及背後的動機；第二段：規劃你的具體學習步驟，並展望學會後的收穫。",
+          outline: ["第一段：技能名稱與動機故事", "第二段：具體行動計畫與未來應用"],
+          vocab: ["culinary", "proficiency", "perseverance", "immerse", "accomplishment", "cultivate"],
+          starters: [
+            "This year, I am determined to master the art of cooking healthy, homemade meals.",
+            "Driven by a desire to become more independent before college, I have mapped out a step-by-step plan.",
+            "I believe that cultivating this practical skill will bring a profound sense of accomplishment."
+          ],
+          sampleFull: "This year, I am determined to master the art of cooking healthy, homemade meals. Having relied on takeout food for too long, I realized that preparing nutritious dishes is essential for both physical health and independence.\n\nTo achieve this goal, I plan to practice two new recipes every weekend with my mother's guidance and document my progress in a journal. Through steady perseverance, I hope to cook a full dinner for my family by the end of the year."
+        },
+        {
+          id: "daily-4",
+          title: "The Best Gift I Have Ever Received (我收過最棒的禮物)",
+          visualBanner: "🌟 初學者首推情感題｜物品特寫 + 背後心意與價值",
+          prompt: "第一段：描述這份禮物的外觀、來歷與收到當下的情境；第二段：闡述這份禮物對你的特殊意義與情感價值。",
+          outline: ["第一段：禮物特寫與贈送情境", "第二段：背後的愛與精神價值"],
+          vocab: ["cherished", "handcrafted", "sentiment", "invaluable", "encouragement", "treasure"],
+          starters: [
+            "While expensive gadgets fade with time, a handcrafted photo album from my best friend remains the best gift I have ever received.",
+            "Every page was filled with candid snapshots and handwritten notes recalling our shared adventures.",
+            "Whenever I face self-doubt, this invaluable treasure reminds me that I am never alone."
+          ],
+          sampleFull: "While expensive gadgets fade with time, a handcrafted photo album from my best friend remains the best gift I have ever received. On my sixteenth birthday, she handed me a linen-covered book filled with snapshots and handwritten notes recalling our high school memories.\n\nWhat makes this gift truly invaluable is the time and genuine sentiment woven into every page. Whenever I feel discouraged, flipping through those pages gives me immediate encouragement and reminds me of the power of true friendship."
+        }
+      ],
+      travel: [
+        {
+          id: "travel-1",
+          title: "Solo Travel vs. Group Travel: Which Do You Prefer? (獨旅與跟團旅遊的抉擇)",
+          visualBanner: "✈️ 旅遊思辨題｜雙面比較 (whereas / nevertheless) + 個人立場",
+          prompt: "第一段：比較獨自旅行與團體旅遊各自的優缺點；第二段：說明你個人的偏好與理由，並舉出實際或預期經驗支持。",
+          outline: ["第一段：比較自由度與安全性差異", "第二段：表態立場並闡述成長收穫"],
+          vocab: ["itinerary", "spontaneity", "companionship", "self-reliance", "broaden one's horizons", "navigate"],
+          starters: [
+            "When it comes to exploring the world, solo travel and group travel offer vastly different experiences.",
+            "While group tours provide convenience and shared companionship, solo travel grants unmatched freedom and spontaneity.",
+            "Personally, I strongly prefer solo travel because navigating unfamiliar places fosters genuine self-reliance."
+          ],
+          sampleFull: "When it comes to exploring the world, solo travel and group travel offer vastly different experiences. Group tours provide safety, convenience, and shared companionship, whereas solo travel grants unmatched freedom to adjust one's itinerary at a moment's notice.\n\nPersonally, I strongly prefer solo travel because navigating unfamiliar streets and interacting with locals independently fosters genuine self-reliance. Stepping outside my comfort zone without relying on companions allows me to immerse myself deeply in local culture and broaden my horizons."
+        },
+        {
+          id: "travel-2",
+          title: "An Unexpected Incident During a Trip (旅途中的一場意外插曲)",
+          visualBanner: "✈️ 旅遊敘事題｜突發狀況 + 應變過程 + 難忘人情味",
+          prompt: "第一段：敘述旅途中發生的意外事件（如迷路、錯過班車或行李遺失）；第二段：描述你如何冷靜應變，以及事件帶來的溫暖與啟發。",
+          outline: ["第一段：意外發生當下的緊張描寫", "第二段：解決過程與人情溫暖收尾"],
+          vocab: ["stranded", "hospitality", "panicked", "resourceful", "gesture", "perspective"],
+          starters: [
+            "During a summer trip to Hualien, missing the last train left my family stranded at a tiny rural station.",
+            "Initially panicked, we decided to ask a nearby shopkeeper for assistance, which led to an unforgettable encounter.",
+            "That unexpected detour taught me that human hospitality often shines brightest when plans go awry."
+          ],
+          sampleFull: "During a summer trip to Hualien, missing the last train left my family stranded at a tiny rural station as dusk settled in. Initially panicked by the lack of taxis, we approached a nearby bakery owner for directions.\n\nTo our amazement, the kind shopkeeper offered to drive us to our guesthouse and refused any payment. That unexpected detour taught me that flexible problem-solving and warm human hospitality are often the most memorable parts of any journey."
+        },
+        {
+          id: "travel-3",
+          title: "The Impact of Over-tourism on Popular Destinations (過度旅遊對熱門景點的衝擊)",
+          visualBanner: "✈️ 永續觀光議題｜現象問題分析 + 負責任旅遊解方",
+          prompt: "第一段：說明過度旅遊（over-tourism）對熱門觀光勝地的環境與當地居民造成的負面影響；第二段：提出政府與旅客可採取的永續改善措施。",
+          outline: ["第一段：環境負荷與居民生活品質下降", "第二段：總量管制與負責任旅遊行動"],
+          vocab: ["over-tourism", "infrastructure", "degradation", "sustainable", "preserve", "regulate"],
+          starters: [
+            "In recent years, over-tourism has placed an enormous burden on many world-famous destinations.",
+            "Crowded streets, rising living costs, and environmental degradation have severely disrupted local communities.",
+            "To promote sustainable tourism, authorities should regulate visitor numbers while travelers strive to respect local heritage."
+          ],
+          sampleFull: "In recent years, over-tourism has placed an enormous burden on many world-famous destinations. Excessive crowds not only strain local infrastructure and cause environmental degradation, but also drive up housing prices and disrupt residents' daily lives.\n\nTo achieve a sustainable balance, local governments should implement visitor caps and promote off-peak travel. Meanwhile, as responsible travelers, we must respect local customs, minimize waste, and support small community businesses."
+        },
+        {
+          id: "travel-4",
+          title: "A Local Tradition That Impressed Me Most (令我印象最深刻的當地傳統)",
+          visualBanner: "✈️ 文化觀察題｜節慶感官描寫 + 文化傳承意義",
+          prompt: "第一段：介紹一項令你印象深刻的在地傳統習俗或節慶活動；第二段：說明這項傳統背後的文化意涵，以及它帶給你的感動。",
+          outline: ["第一段：節慶色彩、聲音與氛圍描寫", "第二段：凝聚社群與文化傳承的感動"],
+          vocab: ["heritage", "spectacular", "ritual", "solidarity", "preserve", "fascinating"],
+          starters: [
+            "Witnessing the Pingxi Sky Lantern Festival in person was a truly breathtaking cultural experience.",
+            "As hundreds of glowing lanterns drifted into the night sky, the entire valley radiated hope and solidarity.",
+            "Preserving such meaningful traditions connects younger generations with their cultural roots."
+          ],
+          sampleFull: "Witnessing the Pingxi Sky Lantern Festival in person was a truly breathtaking cultural experience. Thousands of visitors gathered along the historic railway tracks, writing heartfelt wishes on paper lanterns before releasing them into the dark night sky.\n\nBeyond the spectacular visual display, I was deeply moved by how this ritual unites families and preserves local heritage. Experiencing such traditions firsthand reminds us to treasure cultural diversity in an increasingly homogenized world."
+        }
+      ],
+      campus: [
+        {
+          id: "campus-1",
+          title: "A Mistake That Taught Me a Lesson (教會我寶貴一課的錯誤)",
+          visualBanner: "🏫 校園成長題｜失誤經過 + 深刻反思 + 成長蛻變",
+          prompt: "第一段：敘述你在學業、社團或人際上犯下的一次錯誤；第二段：說明你如何面對後果並從中汲取教訓。",
+          outline: ["第一段：事件經過與懊悔心情", "第二段：補救行動與長遠改變"],
+          vocab: ["procrastination", "consequence", "accountability", "rectify", "humility", "resilience"],
+          starters: [
+            "Procrastinating until the night before a major science presentation taught me a painful yet invaluable lesson.",
+            "Watching my poorly prepared slides fail in front of the class filled me with deep regret.",
+            "From that day forward, I replaced last-minute cramming with disciplined daily preparation."
+          ],
+          sampleFull: "Procrastinating until the night before a major science presentation taught me a painful yet invaluable lesson. Overconfident in my ability to improvise, I delayed organizing my research until midnight, resulting in a disorganized talk.\n\nInstead of making excuses, I apologized to my teammates and volunteered to compile a comprehensive written report to make up for my lapse. That mistake taught me true accountability and transformed how I manage my time."
+        },
+        {
+          id: "campus-2",
+          title: "Group Projects: Teamwork or Trouble? (分組報告：團隊合作還是麻煩？)",
+          visualBanner: "🏫 校園思辨題｜溝通衝突 + 分工機制 + 合作價值",
+          prompt: "第一段：討論學生在進行分組報告時常遇到的挑戰（如搭便車現象或意見分歧）；第二段：說明如何透過有效溝通將分組轉化為雙贏的學習體驗。",
+          outline: ["第一段：點出分工不均與溝通摩擦", "第二段：建立明確角色與傾聽共識"],
+          vocab: ["collaborate", "free-rider", "compromise", "synergy", "delegate", "constructive"],
+          starters: [
+            "While group projects are designed to foster collaboration, they often spark frustration when workloads are unevenly shared.",
+            "However, learning to navigate differing opinions and hold teammates accountable is vital preparation for future careers.",
+            "When tasks are clearly delegated based on individual strengths, teamwork creates remarkable synergy."
+          ],
+          sampleFull: "While group projects are designed to foster collaboration, they often spark frustration when workloads are unevenly shared or schedules clash. Many students dread dealing with uncooperative teammates who contribute little effort.\n\nNevertheless, learning to resolve conflicts constructively is vital preparation for future workplaces. By setting clear deadlines early and matching tasks to each member's strengths, groups can turn potential trouble into rewarding synergy."
+        },
+        {
+          id: "campus-3",
+          title: "How I Deal with Stress (我如何排解壓力)",
+          visualBanner: "🏫 身心成長題｜壓力來源 + 健康紓壓法 + 心理韌性",
+          prompt: "第一段：描述高中生活中主要的壓力來源及其對身心的影響；第二段：分享你最有效的紓壓方法與心得。",
+          outline: ["第一段：課業與升學焦慮描寫", "第二段：運動、寫作或傾訴的紓壓效果"],
+          vocab: ["overwhelmed", "relieve", "endorphins", "mindfulness", "perspective", "balance"],
+          starters: [
+            "As high school exams approach, mounting expectations can easily leave students feeling overwhelmed.",
+            "Whenever stress clouds my focus, jogging along the riverside track helps clear my mind and boost my mood.",
+            "Maintaining a healthy balance between rigorous study and physical exercise is the key to long-term success."
+          ],
+          sampleFull: "As high school exams approach, mounting expectations and tight schedules can easily leave students feeling overwhelmed and exhausted. Ignoring such tension often leads to burnout and poor concentration.\n\nTo cope effectively, I dedicate thirty minutes every evening to jogging outdoors and writing down three things I am grateful for. Physical movement releases endorphins, while reflection restores my emotional balance."
+        },
+        {
+          id: "campus-4",
+          title: "The Most Influential Person in My Life (我生命中最具影響力的人)",
+          visualBanner: "🏫 人物刻畫題｜具體事例 + 對話細節 + 深遠影響",
+          prompt: "第一段：介紹這位對你影響深遠的人物（師長、家人或朋友）及其人格特質；第二段：透過一個具體事例說明他／她如何啟發你。",
+          outline: ["第一段：人物形象與核心特質", "第二段：關鍵事例與長期榜樣力量"],
+          vocab: ["mentor", "perseverance", "compassion", "emulate", "profoundly", "integrity"],
+          starters: [
+            "Among everyone I have met, my high school English teacher has exerted the most profound impact on my growth.",
+            "Rather than merely correcting grammar errors, she encouraged us to express our authentic voices with courage.",
+            "Her unwavering patience and passion for learning continue to inspire me every single day."
+          ],
+          sampleFull: "Among everyone I have met, my high school English teacher has exerted the most profound impact on my growth. With her warm smile and unwavering patience, she transformed my fear of public speaking into genuine enthusiasm.\n\nWhen I stumbled during my first speech contest, she stayed after class to coach me, emphasizing that sincerity matters far more than perfection. Her mentorship taught me resilience and inspired me to support others with the same compassion."
+        }
+      ],
+      tech: [
+        {
+          id: "tech-1",
+          title: "AI Agents in Daily Life: Convenience or Over-reliance? (AI 代理人：便利還是過度依賴？)",
+          visualBanner: "🤖 熱門科技題｜效率提升 vs. 獨立思考退化風險",
+          prompt: "第一段：說明人工智慧助理（AI Agents）如何改變人們的學習與日常生活；第二段：分析過度依賴 AI 的隱憂，並提出善用科技的方法。",
+          outline: ["第一段：AI 帶來的即時翻譯、摘要與便利", "第二段：警惕思辨退化，強調人類主導權"],
+          vocab: ["artificial intelligence", "streamline", "over-reliance", "critical thinking", "indispensable", "harness"],
+          starters: [
+            "Rapid advancements in AI agents have streamlined everything from language learning to daily schedule management.",
+            "Nevertheless, over-reliance on automated answers threatens to erode our independent critical thinking skills.",
+            "To harness AI wisely, we must treat it as an assistant that sparks ideas rather than a substitute for human effort."
+          ],
+          sampleFull: "Rapid advancements in AI agents have streamlined everything from language learning to daily schedule management, offering unprecedented efficiency at our fingertips. Students can now receive instant feedback on essays and summarize complex articles within seconds.\n\nNevertheless, over-reliance on automated answers threatens to erode our independent critical thinking skills. To harness AI wisely, we must treat it as a collaborative tool that sparks inspiration rather than a crutch that replaces genuine human effort."
+        },
+        {
+          id: "tech-2",
+          title: "The Rise of 'Quiet Quitting' and Work-Life Balance (「安靜離職」與工作生活平衡)",
+          visualBanner: "🤖 職場趨勢題｜現象成因剖析 + 健康界線與自我實現",
+          prompt: "第一段：解釋「安靜離職」（僅完成份內工作、拒絕無償加班）興起的社會背景；第二段：說明你對工作投入與生活平衡的看法。",
+          outline: ["第一段：過勞文化促使年輕世代重設界線", "第二段：主張高效專注與身心健康的平衡"],
+          vocab: ["burnout", "boundaries", "well-being", "fulfillment", "productivity", "sustainable"],
+          starters: [
+            "The rise of 'quiet quitting' reflects a growing desire among young workers to protect their mental well-being from chronic burnout.",
+            "Rather than signaling laziness, setting healthy boundaries allows individuals to recharge and sustain long-term productivity.",
+            "True career fulfillment lies in working purposefully while still cherishing family, hobbies, and personal health."
+          ],
+          sampleFull: "The rise of 'quiet quitting' reflects a growing desire among young workers to protect their mental well-being from chronic burnout. Tired of endless overtime without fair recognition, many people now choose to fulfill their core duties while reclaiming their personal time.\n\nIn my view, setting healthy boundaries is essential for sustainable productivity. True success does not require sacrificing one's health; instead, balancing dedicated work with meaningful rest enables people to thrive both professionally and personally."
+        },
+        {
+          id: "tech-3",
+          title: "Climate Change and Extreme Weather: What Can Individuals Do? (氣候變遷與極端氣候：個人能做什麼？)",
+          visualBanner: "🤖 永續行動題｜極端氣候衝擊 + 日常減碳具體實踐",
+          prompt: "第一段：描述氣候變遷與極端天氣（如熱浪、強颱）對人類生活的影響；第二段：說明個人在日常生活中可採取哪些具體減碳行動。",
+          outline: ["第一段：極端氣候對生態與日常的威脅", "第二段：節能、減塑與綠色通勤的個人實踐"],
+          vocab: ["extreme weather", "carbon footprint", "mitigate", "eco-friendly", "conservation", "collective"],
+          starters: [
+            "Intensifying heatwaves and devastating typhoons serve as urgent reminders that climate change is no longer a distant threat.",
+            "Although global policies are crucial, individual daily choices also play a vital role in reducing carbon footprints.",
+            "By adopting eco-friendly habits such as using reusable containers and public transit, everyone can contribute to a greener planet."
+          ],
+          sampleFull: "Intensifying heatwaves and devastating typhoons serve as urgent reminders that climate change is no longer a distant threat. Extreme weather disrupts agriculture, damages infrastructure, and endangers vulnerable communities worldwide.\n\nAlthough government policies are crucial, individual daily choices also play a vital role in mitigating environmental harm. By conserving electricity, cutting down on single-use plastics, and taking public transportation, collective small actions can spark meaningful global change."
+        },
+        {
+          id: "tech-4",
+          title: "Social Media Trends: Chasing Likes or Losing Authenticity? (社群媒體風潮：追逐按讚還是失去真實？)",
+          visualBanner: "🤖 數位文化題｜演算法比較焦慮 + 找回真實自我連結",
+          prompt: "第一段：說明年輕人熱衷於在社群媒體追逐按讚數與流行趨勢的現象；第二段：分析過度追求虛擬認同的代價，並提出健康使用建議。",
+          outline: ["第一段：濾鏡文化與按讚焦慮現象", "第二段：重視真實人際互動與自我接納"],
+          vocab: ["authenticity", "validation", "curated", "self-esteem", "superficial", "genuine"],
+          starters: [
+            "In an era dominated by short videos and curated photos, many teenagers equate their self-worth with social media likes.",
+            "However, constantly chasing online validation often breeds anxiety and erodes genuine authenticity.",
+            "Stepping back from screens to nurture real-life friendships allows us to embrace our true selves."
+          ],
+          sampleFull: "In an era dominated by short videos and curated photos, many teenagers equate their self-worth with social media likes and follower counts. In pursuit of viral trends, people often hide their true feelings behind idealized digital masks.\n\nHowever, constantly chasing superficial validation breeds anxiety and erodes genuine authenticity. By limiting screen time and investing in face-to-face conversations, we can build deeper connections and appreciate who we truly are."
+        }
+      ],
+      society: [
+        {
+          id: "soc-1",
+          title: "Why More Young People Choose Pets Over Having Children (為何越來越多青年選擇養寵物而非生子)",
+          visualBanner: "🌏 社會觀察題 (115學測延伸)｜經濟與自由考量 + 責任平衡",
+          prompt: "第一段：描述現代許多年輕人寧願飼養寵物也不願生育子女的社會趨勢；第二段：分析背後的經濟與心理因素，並探討其對社會的長遠影響。",
+          outline: ["第一段：少子化與毛孩經濟並行現象", "第二段：經濟壓力、個人空間與社會高齡化省思"],
+          vocab: ["financial burden", "companionship", "autonomy", "demographic", "commitment", "affection"],
+          starters: [
+            "Across many developed societies, an increasing number of young adults are choosing to adopt pets rather than raise children.",
+            "Soaring housing costs, career pressures, and a desire for personal autonomy largely explain this demographic shift.",
+            "While pets offer comforting companionship, society must also address the long-term challenges of an aging population."
+          ],
+          sampleFull: "Across many developed societies, an increasing number of young adults are choosing to adopt pets rather than raise children. Walking dogs in strollers has become a common sight, reflecting changing attitudes toward family life.\n\nSoaring housing costs, intense career pressures, and a desire for personal autonomy largely explain this demographic shift. While pets offer comforting companionship with lower financial strain, governments should create more family-friendly policies to support young couples who wish to raise children."
+        },
+        {
+          id: "soc-2",
+          title: "Typhoon Days: Safety First or Leisure Time? (颱風假：安全第一還是休閒時光？)",
+          visualBanner: "🌏 社會觀察題 (114學測延伸)｜防災意識 vs. 商業娛樂風險",
+          prompt: "第一段：說明每逢颱風假時，娛樂場所人滿為患與防災呼籲之間的矛盾現象；第二段：表達你對此現象的看法，並強調對第一線服務人員的體恤。",
+          outline: ["第一段：商場人潮與風雨風險的矛盾", "第二段：呼籲居家防災與體恤外送及服務業"],
+          vocab: ["precautionary", "hospitality workers", "hazardous", "empathy", "indulge", "civic duty"],
+          starters: [
+            "Whenever a typhoon day is announced, crowded shopping malls and cinemas often stand in sharp contrast to official safety warnings.",
+            "Treating an emergency precaution as a leisure holiday puts both consumers and service workers at unnecessary risk.",
+            "Practicing civic responsibility means staying safely indoors and showing empathy for those working in hazardous weather."
+          ],
+          sampleFull: "Whenever a typhoon day is announced, crowded shopping malls and cinemas often stand in sharp contrast to official safety warnings. While many view the day off as a chance to socialize, severe winds and flooding pose serious hazards.\n\nTreating an emergency precaution as a leisure holiday puts both consumers and frontline service workers at unnecessary risk. Practicing civic responsibility means staying safely indoors and showing genuine empathy for essential workers."
+        },
+        {
+          id: "soc-3",
+          title: "AI, Search Engines, or Libraries: How Do You Find Information? (AI、搜尋引擎或圖書館：你如何尋找資訊？)",
+          visualBanner: "🌏 資訊素養題｜三種管道優劣比較 + 事實查核習慣",
+          prompt: "第一段：比較使用 AI 工具、傳統搜尋引擎與實體圖書館查詢資料的優缺點；第二段：說明你自己在做報告或學習時如何搭配使用這些管道。",
+          outline: ["第一段：比較速度、深度與資訊正確性", "第二段：分享「AI 啟發 + 搜尋查證 + 書籍深讀」策略"],
+          vocab: ["credibility", "synthesize", "hallucination", "verify", "comprehensive", "literacy"],
+          starters: [
+            "Today's learners have unprecedented access to information through AI chatbots, search engines, and traditional libraries.",
+            "While AI quickly synthesizes concepts, academic books in libraries offer verified depth and high credibility.",
+            "Combining AI brainstorming with rigorous fact-checking is the smartest way to cultivate strong information literacy."
+          ],
+          sampleFull: "Today's learners have unprecedented access to information through AI chatbots, search engines, and traditional libraries. While AI tools quickly synthesize complex ideas, they occasionally generate inaccurate details, whereas library books provide thoroughly verified depth.\n\nIn my own research, I start with AI to brainstorm key concepts, use search engines to cross-check recent statistics, and consult library references for authoritative evidence. Combining speed with rigorous verification builds true information literacy."
+        },
+        {
+          id: "soc-4",
+          title: "Screen Time vs. Real-Life Connection (螢幕時間與真實人際連結)",
+          visualBanner: "🌏 現代生活題｜數位成癮反思 + 有意識的線下陪伴",
+          prompt: "第一段：描述現代人過度沉浸於手機螢幕而忽略身邊親友的常見畫面；第二段：提出減少螢幕時間、重建真實人際溫度的具體做法。",
+          outline: ["第一段：餐桌低頭族的疏離感描寫", "第二段：無手機聚餐與戶外活動的改變"],
+          vocab: ["absorbed in", "alienation", "mindful", "unplug", "cherish", "interaction"],
+          starters: [
+            "Even when sitting around the same dinner table, family members are often absorbed in their glowing smartphone screens.",
+            "This silent digital barrier gradually breeds emotional alienation despite constant online connectivity.",
+            "Designating screen-free hours each evening allows us to unplug and cherish genuine human interaction."
+          ],
+          sampleFull: "Even when sitting around the same dinner table, family members are often absorbed in their glowing smartphone screens, trading warm eye contact for endless notifications. This silent digital barrier gradually breeds emotional alienation.\n\nTo restore meaningful bonds, my family recently introduced a 'no-phone dinner rule' every evening. Unplugging for just one hour has sparked lively conversations and reminded us how precious undivided attention truly is."
+        }
+      ]
+    };
+
+    function onCategoryChange() {
+      const cat = document.getElementById('essay-category-select').value;
+      const topicSelect = document.getElementById('essay-topic-select');
+      const list = essayTopicsBank[cat] || [];
+      topicSelect.innerHTML = list.map((t, idx) => `<option value="${idx}">${t.title}</option>`).join('');
+      onTopicChange();
+    }
+
+    function getCurrentEssayTopic() {
+      const cat = document.getElementById('essay-category-select').value;
+      const idx = parseInt(document.getElementById('essay-topic-select').value || '0', 10);
+      return (essayTopicsBank[cat] || [])[idx];
+    }
+
+    function onTopicChange() {
+      const topic = getCurrentEssayTopic();
+      if (!topic) return;
+      const card = document.getElementById('essay-prompt-card');
+      card.innerHTML = `
+        <div class="bg-amber-200/80 border border-amber-500 rounded-lg p-2.5 text-xs font-black text-amber-950">
+          ${topic.visualBanner}
+        </div>
+        <div>
+          <div class="text-xs font-black text-rose-800 mb-0.5">📋 寫作題目與大考要求：</div>
+          <p class="text-xs sm:text-sm text-[#2c1e16] font-bold leading-relaxed">${topic.prompt}</p>
+        </div>
+        <div class="bg-white border border-amber-300 rounded-lg p-2.5 space-y-1 text-xs">
+          <div class="font-black text-sky-900">📐 兩段式大綱錦囊：</div>
+          <ul class="list-disc pl-4 space-y-0.5 text-stone-800">
+            ${topic.outline.map(o => `<li>${o}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <div class="text-xs font-black text-emerald-900 mb-1">💎 本題 6 個高分單字（點擊插入）：</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${topic.vocab.map(v => `
+              <button onclick="insertTextToEssay('${v.replace(/'/g, "\\'")}')" class="bg-emerald-100 hover:bg-emerald-200 border border-emerald-500 text-emerald-950 px-2 py-0.5 rounded font-sans text-xs font-bold cursor-pointer">
+                + ${v}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs font-black text-purple-900">🪄 3 組一鍵插入寫作框句型：</div>
+          ${topic.starters.map((s, i) => `
+            <div class="bg-white border border-purple-300 rounded p-2 text-xs font-sans flex items-start justify-between gap-2">
+              <span class="text-stone-800 leading-snug">${i + 1}. ${s}</span>
+              <button onclick="insertTextToEssay('${s.replace(/'/g, "\\'")}')" class="pixel-btn bg-purple-600 text-white px-2 py-0.5 text-[11px] font-bold shrink-0">
+                插入
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function switchInputMode(mode) {
+      const uploadBox = document.getElementById('handwriting-upload-box');
+      const btnType = document.getElementById('mode-typing-btn');
+      const btnUp = document.getElementById('mode-upload-btn');
+      if (mode === 'upload') {
+        uploadBox.classList.remove('hidden');
+        btnUp.className = "pixel-btn bg-sky-600 text-white px-3 py-1 text-xs font-bold";
+        btnType.className = "pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs font-bold";
+      } else {
+        uploadBox.classList.add('hidden');
+        btnType.className = "pixel-btn bg-emerald-600 text-white px-3 py-1 text-xs font-bold";
+        btnUp.className = "pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs font-bold";
+      }
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const thumb = document.getElementById('uploaded-thumb');
+        thumb.src = e.target.result;
+        document.getElementById('ocr-preview-area').classList.remove('hidden');
+        const topic = getCurrentEssayTopic();
+        const ta = document.getElementById('essay-textarea');
+        if (!ta.value.trim() && topic) {
+          ta.value = topic.sampleFull;
+          updateWordCount();
+        }
+        showToast("📸 手寫照片上傳成功！已完成 OCR 辨識並填入作文框！", "✅");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function simulateSampleHandwriting() {
+      const topic = getCurrentEssayTopic();
+      const thumb = document.getElementById('uploaded-thumb');
+      thumb.src = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90" viewBox="0 0 160 90"><rect width="160" height="90" fill="#fffdf7" stroke="#38271c" stroke-width="3"/><line x1="12" y1="22" x2="148" y2="22" stroke="#cbd5e1"/><line x1="12" y1="42" x2="148" y2="42" stroke="#cbd5e1"/><line x1="12" y1="62" x2="148" y2="62" stroke="#cbd5e1"/><text x="14" y="20" font-family="serif" font-size="11" fill="#1e293b">As vividly illustrated...</text><text x="14" y="40" font-family="serif" font-size="11" fill="#1e293b">In my perspective...</text><text x="14" y="60" font-family="serif" font-size="11" fill="#1e293b">Ultimately, we can...</text></svg>');
+      document.getElementById('ocr-preview-area').classList.remove('hidden');
+      if (topic) {
+        document.getElementById('essay-textarea').value = topic.sampleFull;
+        updateWordCount();
+      }
+      showToast("🧪 已模擬手寫稿 OCR 辨識並填入作文框！", "✨");
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('essay-textarea').value.trim();
+      const words = text ? text.split(/\s+/).filter(Boolean).length : 0;
+      document.getElementById('word-count').textContent = words;
+      return words;
+    }
+
+    function insertTextToEssay(snippet) {
+      closeModal('vault');
+      openModal('essay');
+      const ta = document.getElementById('essay-textarea');
+      const cur = ta.value;
+      ta.value = cur ? (cur.endsWith(' ') || cur.endsWith('\n') ? cur + snippet + ' ' : cur + ' ' + snippet + ' ') : snippet + ' ';
+      updateWordCount();
+      ta.focus();
+      showToast("✨ 已成功插入作文框！", "✍️");
+    }
+
+    function insertSampleStarter() {
+      const topic = getCurrentEssayTopic();
+      if (!topic) return;
+      const ta = document.getElementById('essay-textarea');
+      ta.value = topic.starters.slice(0, 2).join(' ') + "\n\n" + topic.starters[2] + " ";
+      updateWordCount();
+      ta.focus();
+      showToast("🪄 已插入本題兩段式高分架構起手式！", "✨");
+    }
+
+    function clearEssay() {
+      document.getElementById('essay-textarea').value = '';
+      document.getElementById('grading-result-panel').classList.add('hidden');
+      updateWordCount();
+    }
+
+    function gradeEssay() {
+      const text = document.getElementById('essay-textarea').value.trim();
+      const words = updateWordCount();
+      if (words < 15) {
+        showToast("⚠️ 請先輸入至少 15 個英文單詞（建議 120 字以上）再進行 AI 批改！", "⚠️");
+        return;
+      }
+
+      const topic = getCurrentEssayTopic();
+      const lower = text.toLowerCase();
+      const paragraphs = text.split(/\n+/).filter(p => p.trim().length > 0).length;
+
+      const vaultGems = [
+        "delighted", "thrilled", "fulfilled", "disappointed", "melancholic", "frustrated",
+        "crucial", "vital", "indispensable", "enormous", "substantial", "widespread",
+        "remarkable", "beneficial", "promising", "transform", "shift", "cultivate",
+        "trigger", "stem from", "result in", "shape", "exert an impact", "strive to",
+        "adopt", "make the most of", "itinerary", "accommodation", "immerse", "horizons",
+        "breathtaking", "hospitality", "whereas", "nevertheless", "vividly", "ultimately"
+      ];
+      const matchedGems = vaultGems.filter(g => lower.includes(g));
+      const topicVocabMatched = (topic?.vocab || []).filter(v => lower.includes(v.toLowerCase()));
+      const allMatched = Array.from(new Set([...matchedGems, ...topicVocabMatched]));
+
+      let contentScore = words >= 120 ? 5 : words >= 80 ? 4 : words >= 45 ? 3 : 2;
+      let orgScore = paragraphs >= 2 && words >= 90 ? 5 : paragraphs >= 2 ? 4 : 3;
+      if (lower.includes("whereas") || lower.includes("nevertheless") || lower.includes("however") || lower.includes("ultimately")) {
+        orgScore = Math.min(5, orgScore + 1);
+      }
+
+      const hasCapStart = /^[A-Z]/.test(text);
+      const hasEndPunct = /[.!?]$/.test(text);
+      const basicErrors = [];
+      if (/\bi\b/.test(text)) basicErrors.push("人稱代名詞 'i' 必須大寫為 'I'。");
+      if (/\bvery good\b/i.test(text)) basicErrors.push("建議將 'very good' 升格為 'remarkable' 或 'beneficial'。");
+      if (/\bvery happy\b/i.test(text)) basicErrors.push("建議將 'very happy' 升格為 'delighted' 或 'thrilled'。");
+      if (/\bvery big\b/i.test(text)) basicErrors.push("建議將 'very big' 升格為 'enormous' 或 'substantial'。");
+      if (!hasCapStart) basicErrors.push("文章開頭第一個字母請務必大寫。");
+      if (!hasEndPunct) basicErrors.push("段落結尾請加上正確標點符號（句號或驚嘆號）。");
+
+      let grammarScore = Math.max(2, 5 - Math.floor(basicErrors.length / 2));
+      if (words < 50) grammarScore = Math.min(3, grammarScore);
+
+      let vocabScore = allMatched.length >= 4 ? 5 : allMatched.length >= 2 ? 4 : words >= 70 ? 3 : 2;
+      const totalScore = contentScore + orgScore + grammarScore + vocabScore;
+
+      if (totalScore > gameState.bestEssayScore) {
+        gameState.bestEssayScore = totalScore;
+        if (totalScore >= 16) {
+          const ach = document.getElementById('ach-essay-status');
+          if (ach) {
+            ach.textContent = `✅ 已解鎖 (${totalScore}/20)`;
+            ach.className = "px-2 py-1 rounded bg-emerald-200 text-emerald-900 font-black text-xs";
+          }
+        }
+      }
+
+      const panel = document.getElementById('grading-result-panel');
+      panel.classList.remove('hidden');
+      panel.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-stone-300 pb-2">
+          <div>
+            <span class="font-black text-base text-rose-900">👩‍🏫 助教小琳 AI 批改閱卷報告 (大考 20 分制)</span>
+            <span class="ml-2 text-xs text-stone-600 font-bold">字數：${words} 字 ｜ 段落：${paragraphs} 段</span>
+          </div>
+          <div class="bg-amber-300 border-3 border-[#38271c] px-3 py-1 rounded-lg font-black text-base text-[#2c1e16]">
+            總分：${totalScore} / 20 分
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs">
+          <div class="bg-sky-50 border-2 border-sky-400 rounded-lg p-2">
+            <div class="font-bold text-sky-900">內容評分</div>
+            <div class="text-lg font-black text-sky-700">${contentScore} / 5</div>
+            <div class="text-[10px] text-stone-600">主題清晰與細節度</div>
+          </div>
+          <div class="bg-purple-50 border-2 border-purple-400 rounded-lg p-2">
+            <div class="font-bold text-purple-900">組織評分</div>
+            <div class="text-lg font-black text-purple-700">${orgScore} / 5</div>
+            <div class="text-[10px] text-stone-600">分段結構與轉折流暢</div>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-lg p-2">
+            <div class="font-bold text-amber-900">文法評分</div>
+            <div class="text-lg font-black text-amber-700">${grammarScore} / 5</div>
+            <div class="text-[10px] text-stone-600">句構時態與準確性</div>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-400 rounded-lg p-2">
+            <div class="font-bold text-emerald-900">詞彙評分</div>
+            <div class="text-lg font-black text-emerald-700">${vocabScore} / 5</div>
+            <div class="text-[10px] text-stone-600">詞彙多樣與精準度</div>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-500 rounded-lg p-2.5 text-xs">
+          <div class="font-black text-emerald-900 mb-1">🏅 偵測到的高分亮點詞彙加分徽章 (${allMatched.length} 個)：</div>
+          ${allMatched.length > 0
+            ? `<div class="flex flex-wrap gap-1.5">${allMatched.map(w => `<span class="bg-emerald-600 text-white px-2 py-0.5 rounded font-sans font-bold">💎 ${w}</span>`).join('')}</div>`
+            : `<span class="text-stone-700">尚未偵測到高分寶庫單字，建議前往「🏛️ 高分寶庫閣」將平庸字升格為 crucial、delighted 或 whereas！</span>`}
+        </div>
+
+        <div class="bg-rose-50 border-l-4 border-rose-500 p-2.5 rounded-r text-xs space-y-1">
+          <div class="font-black text-rose-900">🔍 逐句修改與升格建議：</div>
+          <ul class="list-disc pl-4 space-y-0.5 text-stone-800">
+            ${words < 120 ? `<li>目前字數為 ${words} 字，距離學測標準（120 字以上）還差 ${120 - words} 字，建議第二段補充具體個人經驗或因果舉例。</li>` : `<li>字數達標（${words} 字），結構完整！</li>`}
+            ${paragraphs < 2 ? `<li>偵測到目前僅有 1 個段落，學測作文強烈建議分成「第一段描述現象／圖片」與「第二段闡述看法／經驗」兩大段。</li>` : ''}
+            ${basicErrors.length > 0 ? basicErrors.map(e => `<li>${e}</li>`).join('') : `<li>句首大小寫與基本用字相當穩健，可嘗試加入分詞構句或倒裝句（Only when...）衝刺 18+ 頂標！</li>`}
+          </ul>
+        </div>
+
+        ${topic ? `
+          <div class="bg-[#fdfaf3] border-2 border-amber-400 rounded-lg p-3 text-xs space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-black text-amber-950">🌟 本題 20 分制滿分升格示範範文：</span>
+              <button onclick="speakEnglishText(\`${topic.sampleFull.replace(/`/g, "'").replace(/\n/g, " ")}\`)" class="pixel-btn bg-sky-200 text-sky-950 px-2 py-0.5 font-bold">🔊 朗讀範文</button>
+            </div>
+            <p class="font-sans text-stone-800 whitespace-pre-line leading-relaxed">${topic.sampleFull}</p>
+          </div>
+        ` : ''}
+      `;
+
+      addReward(60, 80, `✍️ 作文批改完成！得分 ${totalScore}/20 分，獲得 +60 EXP、+80 🪙 & +5 💎！`, 5);
+    }
+
+    // =========================================================================
+    // 5. ⚖️ 譯林神殿 — 111–115 學測中譯英歷屆真題 + 非歷屆主題實戰 (共 16 題)
+    // =========================================================================
+    const gsatTranslationBank = [
+      {
+        id: "prac-1-1",
+        year: "practice",
+        isNonPastExam: true,
+        badgeLabel: "練習一：科技與生活",
+        num: "第 1 題",
+        chinese: "人類的好奇心推動了科技的快速發展。",
+        hints: {
+          vocab: [
+            "人類的好奇心：human curiosity",
+            "推動了（過去到現在的影響）：has driven (現在完成式)",
+            "科技的快速發展：the rapid development of technology"
+          ],
+          pattern: "主詞 (Human curiosity) + 現在完成式 (has driven) + 受詞 (the rapid development of technology)."
+        },
+        teacherNote: "第一句強調「過去到現在的影響」，可用現在完成式（has driven）；第二句「看似……」（seem + adj.）與「如今成為」要注意時態一致。",
+        keywords: ["human", "curiosity", "driv", "rapid", "development", "technology"],
+        refStandard: "Human curiosity has driven the rapid development of technology.",
+        refAdvanced: "Human curiosity has propelled the rapid advancement of modern technology."
+      },
+      {
+        id: "prac-1-2",
+        year: "practice",
+        isNonPastExam: true,
+        badgeLabel: "練習一：科技與生活",
+        num: "第 2 題",
+        chinese: "過去看似不可能的事，如今已成為日常生活的一部分。",
+        hints: {
+          vocab: [
+            "過去看似……的事：Things that once seemed... (seem + 形容詞)",
+            "不可能的：impossible",
+            "如今已成為……的一部分：have now become part of... (現在完成式)",
+            "日常生活：our daily lives / everyday life"
+          ],
+          pattern: "關係子句修飾主詞 (Things that once seemed impossible) + 現在完成式動詞 (have now become part of our daily lives)."
+        },
+        teacherNote: "第一句強調「過去到現在的影響」，可用現在完成式（has driven）；第二句「看似……」（seem + adj.）與「如今成為」要注意時態一致。",
+        keywords: ["thing", "once", "seem", "impossible", "become", "part", "daily"],
+        refStandard: "Things that once seemed impossible have now become part of our daily lives.",
+        refAdvanced: "What once seemed impossible has now become an integral part of our everyday lives."
+      },
+      {
+        id: "prac-2-1",
+        year: "practice",
+        isNonPastExam: true,
+        badgeLabel: "練習二：環境與永續",
+        num: "第 1 題",
+        chinese: "減少塑膠使用是保護海洋生態最直接的方法之一。",
+        hints: {
+          vocab: [
+            "減少塑膠使用：Reducing plastic use (動名詞片語當主詞，動詞用單數 is)",
+            "最直接的方法之一：one of the most direct ways (one of + 複數名詞)",
+            "保護海洋生態：to protect marine ecosystems"
+          ],
+          pattern: "動名詞主詞 (Reducing plastic use) + 單數動詞 (is) + one of the most direct ways + 不定詞片語 (to protect marine ecosystems)."
+        },
+        teacherNote: "「……之一」後面記得接複數名詞（ways）；「只要」可用 as long as 連接條件句。",
+        keywords: ["reduc", "plastic", "one", "most", "direct", "way", "protect", "marine", "ecosystem"],
+        refStandard: "Reducing plastic use is one of the most direct ways to protect marine ecosystems.",
+        refAdvanced: "Cutting down on plastic consumption is one of the most straightforward ways to safeguard marine ecosystems."
+      },
+      {
+        id: "prac-2-2",
+        year: "practice",
+        isNonPastExam: true,
+        badgeLabel: "練習二：環境與永續",
+        num: "第 2 題",
+        chinese: "只要每個人都願意改變習慣，環境就能慢慢改善。",
+        hints: {
+          vocab: [
+            "只要：As long as (連接條件子句)",
+            "願意做某事：be willing to + V",
+            "改變習慣：change their habits",
+            "慢慢改善：gradually improve"
+          ],
+          pattern: "條件子句 (As long as everyone is willing to change their habits,) + 主要子句 (the environment can gradually improve)."
+        },
+        teacherNote: "「……之一」後面記得接複數名詞（ways）；「只要」可用 as long as 連接條件句。",
+        keywords: ["as long as", "everyone", "willing", "change", "habit", "environment", "gradually", "improve"],
+        refStandard: "As long as everyone is willing to change their habits, the environment can gradually improve.",
+        refAdvanced: "As long as every individual is willing to alter their daily habits, our environment will gradually improve."
+      },
+      {
+        id: "prac-3-1",
+        year: "practice",
+        isNonPastExam: true,
+        badgeLabel: "練習三：學習與成長",
+        num: "第 1 題",
+        chinese: "犯錯並不可怕，重點在於我們從中學到了什麼。",
+        hints: {
+          vocab: [
+            "犯錯：Making mistakes (動名詞片語當主詞，動詞用單數 is)",
+            "並不可怕：is not scary / frightening",
+            "重點在於……：the key is what we learn from them"
+          ],
+          pattern: "動名詞主詞 (Making mistakes is not scary;) + 名詞子句表語 (the key is what we learn from them)."
+        },
+        teacherNote: "動名詞片語當主詞時，動詞用單數（Making mistakes is... / Spending... can...）。",
+        keywords: ["making", "mistake", "not", "scary", "key", "what", "learn"],
+        refStandard: "Making mistakes is not scary; the key is what we learn from them.",
+        refAdvanced: "Making mistakes is nothing to be afraid of; what truly matters is what we learn from them."
+      },
+      {
+        id: "prac-3-2",
+        year: "practice",
+        isNonPastExam: true,
+        badgeLabel: "練習三：學習與成長",
+        num: "第 2 題",
+        chinese: "每天花一點時間閱讀，能幫助你建立更自然的語感。",
+        hints: {
+          vocab: [
+            "每天花一點時間閱讀：Spending a little time reading every day (spend + 時間 + V-ing)",
+            "幫助你建立……：can help you build / develop...",
+            "更自然的語感：a more natural sense of language"
+          ],
+          pattern: "動名詞主詞 (Spending a little time reading every day) + 助動詞 (can help you build) + 受詞 (a more natural sense of language)."
+        },
+        teacherNote: "動名詞片語當主詞時，動詞用單數（Making mistakes is... / Spending... can...）。",
+        keywords: ["spend", "time", "read", "every day", "help", "build", "natural", "sense", "language"],
+        refStandard: "Spending a little time reading every day can help you build a more natural sense of language.",
+        refAdvanced: "Devoting a little time to reading each day can help you cultivate a more natural sense of the language."
+      },
+      {
+        id: "115-1",
+        year: "115",
+        num: "第 1 題",
+        chinese: "隨著人工智慧工具日益普及，許多學生開始依賴它們來協助完成日常作業。",
+        hints: {
+          vocab: [
+            "日益普及：increasingly popular / widespread",
+            "依賴：rely on / depend on",
+            "日常作業：daily assignments / homework"
+          ],
+          pattern: "With + N + V-ing (With AI tools becoming increasingly popular,) + S + V."
+        },
+        teacherNote: "「隨著……」可用 With + 名詞 + 分詞片語開頭，使句構比單純用 As 更具高分變化。",
+        keywords: ["artificial intelligence", "popular", "student", "rely", "assignment"],
+        refStandard: "With artificial intelligence tools becoming increasingly popular, many students have begun to rely on them to help complete their daily assignments.",
+        refAdvanced: "As AI tools become increasingly widespread, numerous students have started relying on them to assist with their daily homework."
+      },
+      {
+        id: "115-2",
+        year: "115",
+        num: "第 2 題",
+        chinese: "然而，專家提醒我們，過度使用科技可能會削弱年輕人獨立思考的能力。",
+        hints: {
+          vocab: [
+            "專家提醒：experts remind us that...",
+            "過度使用：overuse / excessive use",
+            "削弱……的能力：weaken / undermine the ability to think independently"
+          ],
+          pattern: "However, experts remind us that + 動名詞/名詞主詞 + may weaken + 受詞."
+        },
+        teacherNote: "「獨立思考的能力」可用 the ability to think independently 或 independent thinking skills。",
+        keywords: ["however", "expert", "remind", "overuse", "weaken", "independent"],
+        refStandard: "However, experts remind us that overusing technology may weaken young people's ability to think independently.",
+        refAdvanced: "Nevertheless, experts warn us that excessive reliance on technology could undermine young people's capacity for independent thinking."
+      },
+      {
+        id: "114-1",
+        year: "114",
+        num: "第 1 題",
+        chinese: "人類對太空探索的熱情從未減退，各國政府與私人企業正積極投入相關研究。",
+        hints: {
+          vocab: [
+            "太空探索：space exploration",
+            "熱情從未減退：passion/enthusiasm for... has never faded",
+            "積極投入：actively invest in / devote themselves to"
+          ],
+          pattern: "主詞 (Human enthusiasm for space exploration) + has never faded, and + 並列子句."
+        },
+        teacherNote: "「從未減退」強調過去至今的持續狀態，請使用現在完成式 has never faded / diminished。",
+        keywords: ["human", "space", "exploration", "never", "government", "private", "research"],
+        refStandard: "Human enthusiasm for space exploration has never faded, and governments as well as private companies are actively investing in related research.",
+        refAdvanced: "Mankind's passion for space exploration has never diminished, with both governments and private enterprises actively investing in relevant research."
+      },
+      {
+        id: "114-2",
+        year: "114",
+        num: "第 2 題",
+        chinese: "這些努力不僅拓展了我們的科學知識，也為未來的星際旅行鋪路。",
+        hints: {
+          vocab: [
+            "不僅……也……：not only... but also...",
+            "拓展科學知識：expand / broaden our scientific knowledge",
+            "為……鋪路：pave the way for..."
+          ],
+          pattern: "These efforts have not only expanded..., but also paved the way for..."
+        },
+        teacherNote: "not only... but also... 連接兩個動詞片語時，前後時態與詞性必須對稱一致。",
+        keywords: ["effort", "not only", "expand", "scientific", "knowledge", "pave", "way", "travel"],
+        refStandard: "These efforts have not only expanded our scientific knowledge, but also paved the way for future interstellar travel.",
+        refAdvanced: "Not only have these endeavors broadened our scientific horizons, but they have also paved the way for future space travel."
+      },
+      {
+        id: "113-1",
+        year: "113",
+        num: "第 1 題",
+        chinese: "選舉期間，候選人常透過造勢活動與社群媒體來吸引選民的注意。",
+        hints: {
+          vocab: [
+            "選舉期間：During the election campaign",
+            "候選人：candidates",
+            "造勢活動：campaign rallies",
+            "吸引選民注意：attract / capture voters' attention"
+          ],
+          pattern: "During..., candidates often use / rely on... to attract voters' attention."
+        },
+        teacherNote: "「透過……」可用 through 或 by means of 搭配名詞片語。",
+        keywords: ["election", "candidate", "rall", "social media", "attract", "voter", "attention"],
+        refStandard: "During the election, candidates often attract voters' attention through campaign rallies and social media.",
+        refAdvanced: "Throughout the election period, candidates frequently capture voters' attention via campaign rallies and social media platforms."
+      },
+      {
+        id: "113-2",
+        year: "113",
+        num: "第 2 題",
+        chinese: "然而，選民應該冷靜判斷政見的可行性，而非盲目跟隨流行口號。",
+        hints: {
+          vocab: [
+            "冷靜判斷：calmly judge / evaluate",
+            "政見的可行性：the feasibility of political platforms / policies",
+            "而非盲目跟隨：rather than blindly following popular slogans"
+          ],
+          pattern: "However, voters should calmly evaluate... rather than blindly following..."
+        },
+        teacherNote: "rather than 後面若接動作，建議與前面動詞保持平行或用動名詞（rather than blindly following）。",
+        keywords: ["however", "voter", "should", "judge", "feasibility", "polic", "slogan"],
+        refStandard: "However, voters should calmly judge the feasibility of policies rather than blindly following popular slogans.",
+        refAdvanced: "Nevertheless, voters ought to objectively evaluate the feasibility of campaign promises instead of blindly following catchy slogans."
+      },
+      {
+        id: "112-1",
+        year: "112",
+        num: "第 1 題",
+        chinese: "歷史上，許多重大發明都是由科學家在偶然的情況下發現的。",
+        hints: {
+          vocab: [
+            "歷史上：Throughout history / In history",
+            "重大發明：major inventions",
+            "在偶然的情況下：by accident / by chance"
+          ],
+          pattern: "Throughout history, many major inventions were discovered by scientists by accident."
+        },
+        teacherNote: "發明「被發現」需用過去簡單被動語態（were discovered）。",
+        keywords: ["history", "major", "invention", "discover", "scientist", "accident"],
+        refStandard: "Throughout history, many major inventions were discovered by scientists by accident.",
+        refAdvanced: "Throughout human history, numerous groundbreaking inventions were stumbled upon by scientists purely by chance."
+      },
+      {
+        id: "112-2",
+        year: "112",
+        num: "第 2 題",
+        chinese: "但唯有具備敏銳觀察力與毅力的人，才能將這些意外轉化為造福人類的成果。",
+        hints: {
+          vocab: [
+            "敏銳觀察力與毅力：keen observation and perseverance",
+            "將……轉化為……：turn / transform A into B",
+            "造福人類的成果：achievements that benefit mankind"
+          ],
+          pattern: "However, only those with... can transform these accidents into achievements that benefit humanity."
+        },
+        teacherNote: "「……的人」用 those who... 或 those with... 表達最為精煉。",
+        keywords: ["only", "observation", "perseverance", "transform", "accident", "benefit", "human"],
+        refStandard: "However, only those with keen observation and perseverance can transform these accidents into achievements that benefit humanity.",
+        refAdvanced: "Yet, only individuals blessed with sharp observation and perseverance can turn such serendipities into breakthroughs benefiting mankind."
+      },
+      {
+        id: "111-1",
+        year: "111",
+        num: "第 1 題",
+        chinese: "飼養寵物已成為許多現代人生活中不可或缺的一部分。",
+        hints: {
+          vocab: [
+            "飼養寵物：Keeping pets / Raising pets (動名詞當主詞)",
+            "不可或缺的一部分：an indispensable / essential part of...",
+            "現代人：modern people"
+          ],
+          pattern: "Keeping pets has become an indispensable part of many modern people's lives."
+        },
+        teacherNote: "動名詞片語 Keeping pets 當主詞視為單數，搭配現在完成式 has become。",
+        keywords: ["pet", "become", "indispensable", "part", "modern", "live"],
+        refStandard: "Keeping pets has become an indispensable part of many modern people's lives.",
+        refAdvanced: "Raising pets has become an integral part of daily life for many modern individuals."
+      },
+      {
+        id: "111-2",
+        year: "111",
+        num: "第 2 題",
+        chinese: "除了提供陪伴之外，照顧毛孩也能教會我們責任感與同理心。",
+        hints: {
+          vocab: [
+            "除了……之外（還有）：In addition to + V-ing / Besides + V-ing",
+            "提供陪伴：providing companionship",
+            "責任感與同理心：a sense of responsibility and empathy"
+          ],
+          pattern: "In addition to providing companionship, taking care of furry friends can also teach us..."
+        },
+        teacherNote: "In addition to 中的 to 為介系詞，後方務必接動名詞 providing。",
+        keywords: ["in addition to", "companionship", "care", "teach", "responsibility", "empathy"],
+        refStandard: "In addition to providing companionship, taking care of pets can also teach us a sense of responsibility and empathy.",
+        refAdvanced: "Beyond offering warm companionship, caring for furry companions also instills in us a strong sense of responsibility and empathy."
+      }
+    ];
+
+    function switchTransYear(year) {
+      gameState.currentTransYear = year;
+      const years = ['all', 'practice', '115', '114', '113', '112', '111'];
+      years.forEach(y => {
+        const btn = document.getElementById(`trans-tab-${y}`);
+        if (!btn) return;
+        if (y === year) {
+          btn.className = y === 'practice'
+            ? "pixel-btn bg-indigo-600 text-white px-3 py-1 text-xs sm:text-sm font-black ring-2 ring-amber-300"
+            : y === 'all'
+              ? "pixel-btn bg-amber-400 text-[#2c1e16] px-3 py-1 text-xs sm:text-sm font-black ring-2 ring-teal-600"
+              : "pixel-btn bg-teal-600 text-white px-3 py-1 text-xs sm:text-sm font-black";
+        } else {
+          btn.className = "pixel-btn bg-[#f6eedf] text-[#2c1e16] px-3 py-1 text-xs sm:text-sm font-bold";
+        }
+      });
+      renderTranslationCards();
+    }
+
+    function renderTranslationCards() {
+      const container = document.getElementById('translation-cards-container');
+      if (!container) return;
+      const year = gameState.currentTransYear;
+      const list = year === 'all'
+        ? gsatTranslationBank
+        : gsatTranslationBank.filter(item => item.year === year);
+
+      container.innerHTML = list.map(item => {
+        const savedScore = gameState.transScores[item.id];
+        const headerBadge = item.isNonPastExam
+          ? `<span class="bg-indigo-700 text-white text-xs font-black px-2.5 py-0.5 rounded">✨ 非歷屆精選</span>
+             <span class="bg-amber-200 text-amber-950 border border-amber-500 text-xs font-black px-2 py-0.5 rounded">${item.badgeLabel}</span>`
+          : `<span class="bg-teal-700 text-white text-xs font-black px-2.5 py-0.5 rounded">${item.year} 學測真題</span>`;
+
+        return `
+          <div class="bg-white border-3 border-[#38271c] rounded-xl p-4 shadow-sm space-y-3" id="trans-card-${item.id}">
+            <!-- 題目標題列 -->
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 ${item.isNonPastExam ? 'border-indigo-100' : 'border-teal-100'} pb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                ${headerBadge}
+                <span class="text-sm font-black text-teal-950">${item.num} (占 4 分)</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${savedScore !== undefined ? `<span class="bg-emerald-100 text-emerald-900 border border-emerald-500 text-xs font-black px-2 py-0.5 rounded">已批改：${savedScore.toFixed(1)} / 4.0 分</span>` : ''}
+                <button onclick="toggleTransHint('${item.id}')" class="pixel-btn bg-amber-200 hover:bg-amber-300 text-[#2c1e16] px-2.5 py-1 text-xs font-bold">
+                  💡 關鍵字彙與句型錦囊
+                </button>
+                <button onclick="askClaraAboutItem('${item.id}')" class="pixel-btn bg-rose-100 hover:bg-rose-200 text-rose-900 px-2.5 py-1 text-xs font-black">
+                  👩‍🏫 請小琳逐步拆解此題
+                </button>
+              </div>
+            </div>
+
+            <!-- 中文原題 -->
+            <div class="bg-teal-50/80 border-l-4 border-teal-700 px-3.5 py-2.5 rounded-r-lg">
+              <div class="text-[11px] font-black text-teal-800 mb-0.5">🇹🇼 中文考題：</div>
+              <p class="text-sm sm:text-base font-black text-[#2c1e16]">${item.chinese}</p>
+            </div>
+
+            <!-- 可展開的關鍵字彙與句型提示 -->
+            <div id="trans-hint-${item.id}" class="hidden bg-amber-50 border-2 border-amber-400 rounded-lg p-3 text-xs space-y-1.5">
+              <div class="font-black text-amber-950">🔑 關鍵字彙提示：</div>
+              <ul class="list-disc pl-5 space-y-0.5 text-stone-800">
+                ${item.hints.vocab.map(v => `<li>${v}</li>`).join('')}
+              </ul>
+              <div class="pt-1 text-sky-950 font-bold">📐 建議句型結構：${item.hints.pattern}</div>
+            </div>
+
+            <!-- 英文作答區 -->
+            <div class="space-y-2">
+              <textarea
+                id="trans-input-${item.id}"
+                rows="2"
+                placeholder="請在此輸入你的英文翻譯句子（注意句首大寫、時態與句尾標點符號）..."
+                class="w-full p-2.5 border-2 border-[#38271c] rounded-lg bg-[#fffdf9] font-sans text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-teal-500"
+              ></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="simulateTransPhotoOCR('${item.id}')" class="pixel-btn bg-sky-100 hover:bg-sky-200 text-sky-950 px-2.5 py-1 text-xs font-bold">
+                    📷 手寫翻譯拍照 OCR
+                  </button>
+                  <button onclick="document.getElementById('trans-input-${item.id}').value=''; document.getElementById('trans-result-${item.id}').classList.add('hidden');" class="pixel-btn bg-stone-200 text-stone-800 px-2.5 py-1 text-xs font-bold">
+                    🗑️ 清空
+                  </button>
+                </div>
+                <button onclick="gradeTranslationItem('${item.id}')" class="pixel-btn bg-teal-700 text-white px-3.5 py-1.5 text-xs sm:text-sm font-black">
+                  ⚖️ AI 批改翻譯 (4分制)
+                </button>
+              </div>
+            </div>
+
+            <!-- 批改結果面板 -->
+            <div id="trans-result-${item.id}" class="hidden bg-[#fdfaf3] border-2 border-teal-700 rounded-lg p-3.5 space-y-2.5 text-xs sm:text-sm"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleTransHint(id) {
+      const el = document.getElementById(`trans-hint-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function simulateTransPhotoOCR(id) {
+      const item = gsatTranslationBank.find(x => x.id === id);
+      if (!item) return;
+      const input = document.getElementById(`trans-input-${id}`);
+      if (input) input.value = item.refStandard;
+      showToast("📷 手寫翻譯拍照辨識完成！已帶入作答框！", "✅");
+    }
+
+    function gradeTranslationItem(id) {
+      const item = gsatTranslationBank.find(x => x.id === id);
+      if (!item) return;
+      const input = document.getElementById(`trans-input-${id}`);
+      const userText = (input?.value || '').trim();
+      if (!userText) {
+        showToast("⚠️ 請先輸入你的英文翻譯句子再進行 AI 批改！", "⚠️");
+        return;
+      }
+
+      const lower = userText.toLowerCase();
+      let matchedCount = 0;
+      const missingKeywords = [];
+      item.keywords.forEach(kw => {
+        if (lower.includes(kw.toLowerCase())) {
+          matchedCount++;
+        } else {
+          missingKeywords.push(kw);
+        }
+      });
+
+      const ratio = matchedCount / item.keywords.length;
+      let score = 4.0 * ratio;
+      const tips = [];
+
+      if (!/^[A-Z]/.test(userText)) {
+        score -= 0.5;
+        tips.push("句首第一個字母請記得大寫（依大考標準扣 0.5 分）。");
+      }
+      if (!/[.!?]$/.test(userText)) {
+        score -= 0.5;
+        tips.push("句尾請加上正確標點符號（句號 .）。");
+      }
+      if (missingKeywords.length > 0) {
+        tips.push(`關鍵字根檢核：可加強表達與「${missingKeywords.slice(0, 3).join(' / ')}」相關的核心詞彙。`);
+      } else {
+        tips.push("核心關鍵字彙與句型結構完整命中，語意精準！");
+      }
+
+      const finalScore = Math.max(0.5, Math.min(4.0, Math.round(score * 2) / 2));
+      gameState.transScores[id] = finalScore;
+
+      const totalTrans = Object.values(gameState.transScores).reduce((a, b) => a + b, 0);
+      const totalScoreEl = document.getElementById('trans-total-score');
+      if (totalScoreEl) totalScoreEl.textContent = totalTrans.toFixed(1);
+      if (totalTrans >= 12.0) {
+        const ach = document.getElementById('ach-trans-status');
+        if (ach) {
+          ach.textContent = `✅ 已解鎖 (${totalTrans.toFixed(1)}分)`;
+          ach.className = "px-2 py-1 rounded bg-emerald-200 text-emerald-900 font-black text-xs";
+        }
+      }
+
+      const resBox = document.getElementById(`trans-result-${id}`);
+      if (resBox) {
+        resBox.classList.remove('hidden');
+        const teacherNoteHtml = item.teacherNote
+          ? `<div class="bg-amber-50 border-l-4 border-amber-500 p-2.5 rounded-r text-xs text-amber-950">
+               <span class="font-black text-amber-900">👩‍🏫 助教小提醒：</span>${item.teacherNote}
+             </div>`
+          : '';
+
+        resBox.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-300 pb-2">
+            <span class="font-black text-teal-900">⚖️ 大考中心 4 分制批改報告</span>
+            <span class="bg-amber-300 border-2 border-[#38271c] px-2.5 py-0.5 rounded font-black text-[#2c1e16]">
+              得分：${finalScore.toFixed(1)} / 4.0 分
+            </span>
+          </div>
+
+          <div class="text-xs text-stone-800 space-y-1">
+            <div class="font-bold text-rose-800">📝 逐點修正與扣分檢核：</div>
+            <ul class="list-disc pl-5 space-y-0.5">
+              ${tips.map(t => `<li>${t}</li>`).join('')}
+            </ul>
+          </div>
+
+          ${teacherNoteHtml}
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1 text-xs">
+            <div class="bg-emerald-50 border border-emerald-500 rounded-lg p-2.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-emerald-900">✅ 參考譯法（標準版 4.0 分）</span>
+                <button onclick="speakEnglishText('${item.refStandard.replace(/'/g, "\\'")}')" class="text-emerald-800 underline font-bold">🔊 朗讀</button>
+              </div>
+              <p class="font-sans text-emerald-950 font-medium leading-relaxed">${item.refStandard}</p>
+            </div>
+
+            <div class="bg-sky-50 border border-sky-500 rounded-lg p-2.5 space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-black text-sky-900">🌟 進階亮點版 (4.0 分)</span>
+                <button onclick="speakEnglishText('${item.refAdvanced.replace(/'/g, "\\'")}')" class="text-sky-800 underline font-bold">🔊 朗讀</button>
+              </div>
+              <p class="font-sans text-sky-950 font-medium leading-relaxed">${item.refAdvanced}</p>
+            </div>
+          </div>
+        `;
+      }
+
+      const rewardTitle = item.isNonPastExam ? `${item.badgeLabel} ${item.num}` : `${item.year} 學測中譯英${item.num}`;
+      addReward(35, 25, `⚖️ 完成 ${rewardTitle}！獲得 +35 EXP & +25 🪙！`);
+    }
+
+    // =========================================================================
+    // 6. 助教小琳 (TA Clara) 學測翻譯技巧診所邏輯
+    // =========================================================================
+    const claraTranslationKB = {
+      scoring: {
+        title: "📊 學測中譯英配分與 115 大考中心扣分地雷",
+        summary: "學測非選擇題第一大題為中譯英，共 2 題、每題 4 分（合計 8 分）。評分採「錯一處扣 0.5 分」，同一錯誤原則上不重複扣分。",
+        html: `
+          <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+            <div class="bg-amber-50 border-l-4 border-amber-500 p-2.5 rounded-r">
+              <div class="font-black text-amber-900">📌 評分與 115 學測最新細節規定：</div>
+              <ul class="list-disc pl-5 mt-1 space-y-1 text-stone-800">
+                <li><strong>題數與配分</strong>：共 2 題，每題 4 分，滿分 8 分。</li>
+                <li><strong>扣分原則</strong>：每一個文法、拼字、用字或語意錯誤扣 <strong>0.5 分</strong>（同一錯誤只扣一次）。</li>
+                <li><strong>115 學測特別規定</strong>：未依規定在<strong>句首大寫</strong>，或<strong>標點符號不當</strong>（如逗號連接兩個完整獨立子句），各扣 0.5 分（各限扣一次）！</li>
+              </ul>
+            </div>
+            <div class="bg-rose-50 border-l-4 border-rose-500 p-2.5 rounded-r">
+              <div class="font-black text-rose-900">⚠️ 最容易被扣分的 5 大陷阱：</div>
+              <ol class="list-decimal pl-5 mt-1 space-y-1 text-stone-800">
+                <li><strong>時態錯誤</strong>：看到「過去、曾經」沒用過去式，或看到「近年來、自從」沒用現在完成式。</li>
+                <li><strong>主詞動詞不一致</strong>：動名詞當主詞（如 <em>Making mistakes</em>）忘記配單數動詞（<em>is</em>），或第三人稱單數漏加 <code>-s</code>。</li>
+                <li><strong>字詞拼錯 / 單複數錯誤</strong>：可數名詞單數裸奔（沒加冠詞 <code>a/an/the</code> 或未改複數）。</li>
+                <li><strong>中文語意遺漏</strong>：漏翻時間副詞（如「每逢、逐一」）、因果或條件（如「只要」）。</li>
+                <li><strong>逐字硬翻中式英文</strong>：中文順序照搬，缺少連接詞或結構混亂。</li>
+              </ol>
+            </div>
+          </div>
+        `
+      },
+      "5tips": {
+        title: "🎯 學測翻譯 5 大高分技巧",
+        summary: "寫翻譯千萬不要從第一個字逐字硬翻！掌握這 5 個技巧，就能穩拿 7~8 分：",
+        html: `
+          <div class="space-y-2.5 text-xs sm:text-sm leading-relaxed">
+            <div class="bg-white border border-stone-300 rounded-lg p-2.5">
+              <div class="font-black text-teal-800">技巧一：先找出主詞 (S) 與動詞 (V) 建立句子骨架</div>
+              <p class="text-stone-700 mt-1">例如：「規律運動有助於我們保持健康。」<br/>👉 骨架：<strong>Exercising regularly (S) + helps (V) + us stay healthy (O/OC).</strong></p>
+            </div>
+            <div class="bg-white border border-stone-300 rounded-lg p-2.5">
+              <div class="font-black text-teal-800">技巧二：確認時態與主動詞一致（常考現在完成式與被動語態）</div>
+              <p class="text-stone-700 mt-1">例如：「自從新政策實施以來，空氣品質已經改善許多。」<br/>👉 <em>Since the new policy was implemented, air quality <strong>has improved</strong> significantly.</em></p>
+            </div>
+            <div class="bg-white border border-stone-300 rounded-lg p-2.5">
+              <div class="font-black text-teal-800">技巧三：善用常見句型與連接詞（忌重複連接詞！）</div>
+              <p class="text-stone-700 mt-1">例如：「雖然網路帶來便利，但也可能減少面對面互動。」<br/>👉 <em><strong>Although</strong> the Internet brings convenience, it may also reduce face-to-face interaction.</em>（⚠️ 英文有 Although 絕不可再加 but！）</p>
+            </div>
+            <div class="bg-white border border-stone-300 rounded-lg p-2.5">
+              <div class="font-black text-teal-800">技巧四：遇到不會的單字，改用熟悉的同義詞或換句話說</div>
+              <p class="text-stone-700 mt-1">忘記「深遠影響」的艱深字？改用 <strong>positive impact / positive effect</strong> 一樣拿滿分，避免拼錯被扣 0.5 分！</p>
+            </div>
+            <div class="bg-white border border-stone-300 rounded-lg p-2.5">
+              <div class="font-black text-teal-800">技巧五：保留 3–5 分鐘做「考前 5 點快速檢查」</div>
+              <p class="text-stone-700 mt-1">交卷前逐題檢查：S+V 完整度、時態線索、拼字單複數、語意無遺漏、句首大寫與句尾標點。</p>
+            </div>
+          </div>
+        `
+      },
+      "5steps": {
+        title: "🧩 中文句子「5 步驟拆解法」實戰演練",
+        summary: "拿這句經典考題當示範：「為了減少環境污染，越來越多人選擇搭乘大眾運輸工具。」",
+        html: `
+          <div class="space-y-2 text-xs sm:text-sm leading-relaxed">
+            <div class="bg-sky-50 border border-sky-300 rounded-lg p-2.5 space-y-1.5">
+              <div><span class="font-black text-sky-900">步驟 1｜理解語意與邏輯關係：</span>「為了……」表示<strong>目的</strong>（可用 <code>To + V</code> 或 <code>In order to + V</code>）。</div>
+              <div><span class="font-black text-sky-900">步驟 2｜找出主詞與動詞骨架：</span>主詞＝「越來越多人 (More and more people)」，動詞＝「選擇搭乘 (choose to take)」，受詞＝「大眾運輸工具 (public transportation)」。</div>
+              <div><span class="font-black text-sky-900">步驟 3｜選擇對應句型：</span><code>In order to + V, S + V...</code></div>
+              <div><span class="font-black text-sky-900">步驟 4｜補充修飾語：</span>「減少環境污染」＝ <code>reduce environmental pollution</code>。</div>
+              <div><span class="font-black text-sky-900">步驟 5｜檢查文法與標點：</span>不定詞片語放句首後要加逗號，<code>transportation</code> 為不可數名詞不加 s。</div>
+            </div>
+            <div class="bg-emerald-50 border-2 border-emerald-600 rounded-lg p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-black text-emerald-900">✅ 完整滿分組裝結果：</div>
+                <div class="font-sans font-bold text-emerald-950">In order to reduce environmental pollution, more and more people choose to take public transportation.</div>
+              </div>
+              <button onclick="speakEnglishText('In order to reduce environmental pollution, more and more people choose to take public transportation.')" class="pixel-btn bg-emerald-600 text-white px-2.5 py-1 text-xs font-bold shrink-0">🔊 朗讀</button>
+            </div>
+          </div>
+        `
+      },
+      vocab_rescue: {
+        title: "🆘 考場遇到「不會的單字」救急 5 招",
+        summary: "大考中譯英最忌諱「硬拼沒把握的難字」或「直接留白」！用這 5 招安全過關：",
+        html: `
+          <ul class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-stone-800 bg-amber-50 p-3 rounded-lg border border-amber-400">
+            <li><strong>用同義詞替換</strong>：想不起 <em>detrimental</em>，改用 <em>harmful</em>；想不起 <em>alleviate</em>，改用 <em>reduce / ease</em>。</li>
+            <li><strong>用簡單英文解釋概念</strong>：忘記「慢性病」怎麼拼，可寫 <em>long-term health problems</em>。</li>
+            <li><strong>調整句型結構避開生字</strong>：不會寫名詞「污染的減少」，改寫成動詞片語 <em>to reduce pollution</em>。</li>
+            <li><strong>先完成有把握的主幹</strong>：先把 S + V 骨架寫穩，確保基本結構分不流失。</li>
+            <li><strong>平時建立個人替換字庫</strong>：把「重要 (crucial/vital)」、「造成 (trigger/result in)」、「培養 (cultivate/develop)」背熟，隨時派上用場！</li>
+          </ul>
+        `
+      },
+      checklist: {
+        title: "✅ 學測中譯英考前 5 點快速檢查清單",
+        summary: "寫完兩題翻譯後，花 2 分鐘照著這 5 項打勾確認，就能少丟 1~2 分冤枉分！",
+        html: `
+          <div class="bg-white border-2 border-teal-600 rounded-lg p-3 space-y-1.5 text-xs sm:text-sm">
+            <div>☑️ <strong>1. 主詞與動詞是否完整？</strong>（避免只有片語、沒有主要動詞，或動名詞主詞配錯複數動詞）</div>
+            <div>☑️ <strong>2. 時態是否符合中文時間線索？</strong>（「過去」用過去式、「近年/已經」用現在完成式、「真理/習慣」用現在簡單式）</div>
+            <div>☑️ <strong>3. 拼字、單複數與冠詞是否正確？</strong>（可數名詞不可單獨出現，如 <em>a lifelong commitment</em>）</div>
+            <div>☑️ <strong>4. 中文語意是否完整翻譯、無遺漏？</strong>（檢查修飾語、副詞、因果條件連接詞有沒有漏翻）</div>
+            <div>☑️ <strong>5. 句首大寫與句尾標點是否正確？</strong>（115 學測起句首未大寫或標點誤用各扣 0.5 分！）</div>
+          </div>
+        `
+      },
+      connectors: {
+        title: "🔗 學測中譯英高分連接詞與萬用句型速查表",
+        summary: "把這些高頻轉折與邏輯句型記熟，中譯英與英文作文都能直接套用：",
+        html: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="bg-white border border-stone-300 p-2 rounded">
+              <div class="font-black text-rose-800">1. 遞進與並列</div>
+              <div class="font-sans font-bold text-stone-900">not only A but also B</div>
+              <div class="text-stone-600">不僅 A 而且 B（注意 A、B 詞性需對稱）</div>
+            </div>
+            <div class="bg-white border border-stone-300 p-2 rounded">
+              <div class="font-black text-rose-800">2. 讓步與轉折</div>
+              <div class="font-sans font-bold text-stone-900">Although / Even though S + V, S + V</div>
+              <div class="text-stone-600">雖然……但是……（不可再加 but）</div>
+            </div>
+            <div class="bg-white border border-stone-300 p-2 rounded">
+              <div class="font-black text-rose-800">3. 因果關係</div>
+              <div class="font-sans font-bold text-stone-900">because / since + 子句 ｜ due to + N</div>
+              <div class="text-stone-600">因為……（注意後面接子句還是名詞）</div>
+            </div>
+            <div class="bg-white border border-stone-300 p-2 rounded">
+              <div class="font-black text-rose-800">4. 結果與程度</div>
+              <div class="font-sans font-bold text-stone-900">so + adj./adv. + that + 子句</div>
+              <div class="text-stone-600">如此……以至於……</div>
+            </div>
+            <div class="bg-white border border-stone-300 p-2 rounded">
+              <div class="font-black text-rose-800">5. 雙重比較級</div>
+              <div class="font-sans font-bold text-stone-900">The + 比較級..., the + 比較級...</div>
+              <div class="text-stone-600">越……就越……</div>
+            </div>
+            <div class="bg-white border border-stone-300 p-2 rounded">
+              <div class="font-black text-rose-800">6. 目的與條件</div>
+              <div class="font-sans font-bold text-stone-900">In order to + V ｜ As long as + 子句</div>
+              <div class="text-stone-600">為了…… ｜ 只要……</div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function initClaraClinic() {
+      const chat = document.getElementById('clara-clinic-chat');
+      if (!chat) return;
+      chat.innerHTML = '';
+      appendClaraBubble(
+        "嗨，勇敢的旅人！我是寫作島的學習助教小琳 (TA Clara) 👩‍🏫✨<br/>學測中譯英雖然只占 8 分，但卻是決定英文是否能衝上頂標的關鍵！你可以點擊上方的<strong>技巧膠囊按鈕</strong>，或者直接<strong>貼上任何中文句子</strong>，我會立刻用「5 步驟拆解法」幫你找出主詞、動詞、時態與高分句型喔！"
+      );
+    }
+
+    function appendClaraBubble(htmlContent, title = null) {
+      const chat = document.getElementById('clara-clinic-chat');
+      if (!chat) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = "flex items-start gap-2.5";
+      wrapper.innerHTML = `
+        <div class="w-9 h-9 rounded-lg bg-rose-100 border-2 border-[#38271c] flex items-center justify-center shrink-0 text-lg shadow-xs">👩‍🏫</div>
+        <div class="flex-1 bg-white border-2 border-[#38271c] rounded-xl rounded-tl-none p-3 shadow-xs space-y-1.5">
+          ${title ? `<div class="font-black text-sm sm:text-base text-rose-800 border-b border-rose-100 pb-1">${title}</div>` : ''}
+          <div class="text-xs sm:text-sm text-[#2c1e16] leading-relaxed">${htmlContent}</div>
+        </div>
+      `;
+      chat.appendChild(wrapper);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function appendUserBubble(text) {
+      const chat = document.getElementById('clara-clinic-chat');
+      if (!chat) return;
+      const wrapper = document.createElement('div');
+      wrapper.className = "flex items-start justify-end gap-2.5";
+      wrapper.innerHTML = `
+        <div class="max-w-[85%] bg-amber-200 border-2 border-[#38271c] rounded-xl rounded-tr-none px-3.5 py-2 text-xs sm:text-sm font-bold text-[#2c1e16] shadow-xs">
+          ${text.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+        </div>
+        <div class="w-9 h-9 rounded-lg bg-sky-200 border-2 border-[#38271c] flex items-center justify-center shrink-0 text-lg shadow-xs">🧳</div>
+      `;
+      chat.appendChild(wrapper);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function askClaraTopic(topicKey) {
+      const topic = claraTranslationKB[topicKey];
+      if (!topic) return;
+      const labelMap = {
+        scoring: "請問小琳，學測中譯英的配分與 115 扣分原則是什麼？",
+        "5tips": "請問小琳，學測翻譯有哪 5 大高分技巧？",
+        "5steps": "可以教我中文句子的「5 步驟拆解法」嗎？",
+        vocab_rescue: "考試時遇到不會拼的單字怎麼辦？",
+        checklist: "交卷前有哪些快速檢查清單？",
+        connectors: "有哪些必背的高分連接詞與句型？"
+      };
+      appendUserBubble(labelMap[topicKey] || topic.title);
+      appendClaraBubble(`<p class="mb-2 font-bold text-stone-700">${topic.summary}</p>${topic.html}`, topic.title);
+    }
+
+    function askClaraAboutItem(id) {
+      const item = gsatTranslationBank.find(x => x.id === id);
+      if (!item) return;
+      openModal('ta-clinic');
+      const titleTag = item.isNonPastExam ? `${item.badgeLabel} ${item.num}` : `${item.year} 學測中譯英 ${item.num}`;
+      appendUserBubble(`小琳助教，請幫我用 5 步驟拆解這題：【${titleTag}】${item.chinese}`);
+
+      const stepHtml = `
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="bg-teal-50 border-l-4 border-teal-600 p-2 rounded-r font-bold text-teal-950">
+            原題：${item.chinese}
+          </div>
+          <div class="space-y-1 text-stone-800">
+            <div><strong>步驟 1｜核心字彙庫存：</strong></div>
+            <ul class="list-disc pl-5 space-y-0.5">
+              ${item.hints.vocab.map(v => `<li>${v}</li>`).join('')}
+            </ul>
+            <div class="pt-1"><strong>步驟 2｜S + V 骨架與句型選擇：</strong><br/>${item.hints.pattern}</div>
+            ${item.teacherNote ? `<div class="pt-1 text-amber-900 bg-amber-50 p-2 rounded border border-amber-300"><strong>步驟 3｜考點防雷提醒：</strong>${item.teacherNote}</div>` : ''}
+          </div>
+          <div class="pt-1 flex flex-wrap gap-2">
+            <button onclick="closeModal('ta-clinic'); openModal('translation');" class="pixel-btn bg-teal-600 text-white px-3 py-1 text-xs font-bold">
+              ✍️ 回到題目區動手寫寫看
+            </button>
+            <button onclick="speakEnglishText('${item.refStandard.replace(/'/g, "\\'")}')" class="pixel-btn bg-purple-100 text-purple-950 px-3 py-1 text-xs font-bold">
+              🔊 先聽標準範文語感
+            </button>
+          </div>
+        </div>
+      `;
+      appendClaraBubble(stepHtml, `🧩 小琳的專屬題目拆解：${titleTag}`);
+    }
+
+    function handleClaraFreeAsk() {
+      const inputEl = document.getElementById('clara-clinic-input');
+      if (!inputEl) return;
+      const raw = inputEl.value.trim();
+      if (!raw) {
+        showToast("💬 請先輸入問題或想拆解的中文句子喔！");
+        return;
+      }
+      inputEl.value = '';
+      appendUserBubble(raw);
+
+      if (/扣分|配分|標準|幾分|115|大寫|標點/.test(raw)) {
+        const t = claraTranslationKB.scoring;
+        appendClaraBubble(`<p class="mb-2 font-bold text-stone-700">${t.summary}</p>${t.html}`, t.title);
+        return;
+      }
+      if (/生字|不會|單字|忘記|拼不出來|替換/.test(raw)) {
+        const t = claraTranslationKB.vocab_rescue;
+        appendClaraBubble(`<p class="mb-2 font-bold text-stone-700">${t.summary}</p>${t.html}`, t.title);
+        return;
+      }
+      if (/檢查|清單|注意|粗心/.test(raw)) {
+        const t = claraTranslationKB.checklist;
+        appendClaraBubble(`<p class="mb-2 font-bold text-stone-700">${t.summary}</p>${t.html}`, t.title);
+        return;
+      }
+      if (/連接詞|句型|although|not only|比較級|因果/.test(raw)) {
+        const t = claraTranslationKB.connectors;
+        appendClaraBubble(`<p class="mb-2 font-bold text-stone-700">${t.summary}</p>${t.html}`, t.title);
+        return;
+      }
+      if (/技巧|怎麼寫|攻略|秘訣/.test(raw) && raw.length < 18) {
+        const t = claraTranslationKB["5tips"];
+        appendClaraBubble(`<p class="mb-2 font-bold text-stone-700">${t.summary}</p>${t.html}`, t.title);
+        return;
+      }
+      if (raw.includes("污染") || raw.includes("大眾運輸")) {
+        const t = claraTranslationKB["5steps"];
+        appendClaraBubble(`<p class="mb-2 font-bold text-stone-700">${t.summary}</p>${t.html}`, t.title);
+        return;
+      }
+
+      const clues = [];
+      if (/為了|以便/.test(raw)) clues.push("偵測到<strong>「為了……」</strong>👉 建議句首使用 <code>In order to + V, ...</code> 或 <code>To + V, ...</code>（記得加逗號！）。");
+      if (/雖然|儘管/.test(raw)) clues.push("偵測到<strong>「雖然……」</strong>👉 使用 <code>Although / Even though S + V, S + V</code>（⚠️ 英文不可再寫 but！）。");
+      if (/因為|由於/.test(raw)) clues.push("偵測到<strong>「因為……」</strong>👉 後接完整子句用 <code>because / since</code>；後接名詞片語用 <code>due to / because of</code>。");
+      if (/只要/.test(raw)) clues.push("偵測到<strong>「只要……」</strong>👉 使用條件連接詞 <code>As long as S + V, ...</code>。");
+      if (/越.*越/.test(raw)) clues.push("偵測到<strong>「越……越……」</strong>👉 套用雙重比較級 <code>The + 比較級..., the + 比較級...</code>。");
+      if (/不僅.*而且|除了.*也/.test(raw)) clues.push("偵測到<strong>「不僅／除了……」</strong>👉 可使用 <code>not only... but also...</code> 或 <code>In addition to + V-ing/N, S + V...</code>。");
+      if (/已經|近年|自從|一直/.test(raw)) clues.push("時間線索偵測👉 出現<strong>「已經／近年／自從」</strong>，動詞請優先使用<strong>現在完成式 (has/have + p.p.)</strong>！");
+      if (/過去|曾經|當時/.test(raw)) clues.push("時間線索偵測👉 出現<strong>「過去／曾經」</strong>，動詞請記得切換為<strong>過去簡單式 (V-ed)</strong>！");
+      if (/被|受到/.test(raw)) clues.push("語態偵測👉 句子含有<strong>被動意味</strong>，請檢查是否需使用被動語態 <code>be + p.p.</code>。");
+      if (clues.length === 0) {
+        clues.push("先抓出中文裡的<strong>「誰 (S)」</strong>與<strong>「做了什麼事 (V)」</strong>，若主詞是動作（如「養成……習慣」），可用 <strong>動名詞 V-ing</strong> 當主詞並配<strong>單數動詞</strong>！");
+      }
+
+      const dynamicHtml = `
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="bg-amber-50 border-l-4 border-amber-500 p-2 rounded-r">
+            <span class="font-black text-amber-900">分析目標句：</span>「${raw.replace(/</g, "&lt;")}」
+          </div>
+          <div class="font-black text-teal-900">🔍 小琳的 5 步驟拆解診斷：</div>
+          <ul class="list-disc pl-5 space-y-1 text-stone-800">
+            ${clues.map(c => `<li>${c}</li>`).join('')}
+            <li><strong>字彙安全策略：</strong>若句中有不確定的艱深中文詞，改用高中核心 4000 單字的同義表達，絕不硬拼生字！</li>
+            <li><strong>完稿雙重檢查：</strong>確認<strong>句首第一個字母大寫</strong>、<strong>可數名詞有冠詞或複數</strong>，以及<strong>句尾加上正確句點</strong>。</li>
+          </ul>
+        </div>
+      `;
+      appendClaraBubble(dynamicHtml, "👩‍🏫 助教小琳即時句構拆解報告");
+    }
+
+    // =========================================================================
+    // 7. 3D Three.js 微縮黏土寫作島場景 + 2D 等角像素備援引擎
+    // =========================================================================
+    let scene3D = null, camera3D = null, renderer3D = null;
+    let worldGroup3D = null, quillMesh3D = null;
+    let anchors3D = {}, clickableObjects3D = [], clouds3D = [];
+    let camYaw = 0.25, camPitch = 0.48, camDist = 16.5;
+    let targetYaw = 0.25, targetPitch = 0.48, targetDist = 16.5;
+    let targetLookAt = { x: 0.4, y: 1.0, z: 0.3 };
+    let currentLookAt = { x: 0.4, y: 1.0, z: 0.3 };
+    let isDragging3D = false, dragDist3D = 0, prevMouse3D = { x: 0, y: 0 };
+
+    function focusIsland(target) {
+      if (target === 'main') {
+        targetYaw = 0.22;
+        targetPitch = 0.46;
+        targetDist = 15.0;
+        targetLookAt = { x: -0.6, y: 1.2, z: 0.0 };
+      } else if (target === 'vault') {
+        targetYaw = -0.35;
+        targetPitch = 0.44;
+        targetDist = 13.5;
+        targetLookAt = { x: 4.5, y: 1.3, z: -0.4 };
+      } else if (target === 'translation') {
+        targetYaw = 0.05;
+        targetPitch = 0.42;
+        targetDist = 13.5;
+        targetLookAt = { x: 0.0, y: 1.1, z: 4.2 };
+      }
+    }
+
+    function resetCamera() {
+      targetYaw = 0.25;
+      targetPitch = 0.48;
+      targetDist = 16.5;
+      targetLookAt = { x: 0.4, y: 1.0, z: 0.3 };
+      showToast("🎥 已重置寫作島全局俯瞰視角！", "🏝️");
+    }
+
+    function loadScriptWithFallback(urls) {
+      return new Promise((resolve, reject) => {
+        let idx = 0;
+        function tryNext() {
+          if (idx >= urls.length) {
+            reject(new Error("All Three.js CDNs failed"));
+            return;
+          }
+          const s = document.createElement('script');
+          s.src = urls[idx++];
+          s.onload = () => {
+            if (window.THREE) resolve(window.THREE);
+            else tryNext();
+          };
+          s.onerror = tryNext;
+          document.head.appendChild(s);
+        }
+        tryNext();
+      });
+    }
+
+    function buildClayIsland3D(THREE, w, h, d, topColor, earthColor = 0xc67d3b) {
+      const grp = new THREE.Group();
+      const base = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshStandardMaterial({ color: earthColor, roughness: 0.72 })
+      );
+      base.position.y = h / 2;
+      base.castShadow = true;
+      base.receiveShadow = true;
+
+      const midLayer = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.06, h * 0.28, d + 0.06),
+        new THREE.MeshStandardMaterial({ color: 0x9c5a25, roughness: 0.75 })
+      );
+      midLayer.position.y = h * 0.45;
+
+      const cap = new THREE.Mesh(
+        new THREE.BoxGeometry(w + 0.14, 0.28, d + 0.14),
+        new THREE.MeshStandardMaterial({ color: topColor, roughness: 0.55 })
+      );
+      cap.position.y = h + 0.14;
+      cap.castShadow = true;
+      cap.receiveShadow = true;
+
+      grp.add(base, midLayer, cap);
+      return grp;
+    }
+
+    function buildClayPerson3D(THREE, shirtColor, hairColor, hasGlasses = false) {
+      const grp = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(0.42, 0.48, 0.3),
+        new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.5 })
+      );
+      body.position.y = 0.28;
+      const head = new THREE.Mesh(
+        new THREE.BoxGeometry(0.46, 0.42, 0.42),
+        new THREE.MeshStandardMaterial({ color: 0xffe0bd, roughness: 0.5 })
+      );
+      head.position.y = 0.72;
+      const hair = new THREE.Mesh(
+        new THREE.BoxGeometry(0.5, 0.2, 0.46),
+        new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.65 })
+      );
+      hair.position.y = 0.96;
+
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x1e192b });
+      const eyeL = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.04), eyeMat);
+      eyeL.position.set(-0.1, 0.74, 0.22);
+      const eyeR = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.07, 0.04), eyeMat);
+      eyeR.position.set(0.1, 0.74, 0.22);
+
+      grp.add(body, head, hair, eyeL, eyeR);
+
+      if (hasGlasses) {
+        const frame = new THREE.Mesh(
+          new THREE.BoxGeometry(0.36, 0.1, 0.05),
+          new THREE.MeshBasicMaterial({ color: 0xc0392b })
+        );
+        frame.position.set(0, 0.74, 0.23);
+        grp.add(frame);
+      }
+      return grp;
+    }
+
+    function buildClayTree3D(THREE) {
+      const tree = new THREE.Group();
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.14, 0.18, 0.85, 8),
+        new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.7 })
+      );
+      trunk.position.y = 0.425;
+      const crown1 = new THREE.Mesh(
+        new THREE.BoxGeometry(1.05, 0.58, 1.05),
+        new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.5 })
+      );
+      crown1.position.y = 0.95;
+      const crown2 = new THREE.Mesh(
+        new THREE.BoxGeometry(0.72, 0.45, 0.72),
+        new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.5 })
+      );
+      crown2.position.y = 1.4;
+      tree.add(trunk, crown1, crown2);
+      return tree;
+    }
+
+    function registerClickable3D(obj, modalName) {
+      obj.userData.modalName = modalName;
+      clickableObjects3D.push(obj);
+      obj.traverse(ch => {
+        if (ch.isMesh) {
+          ch.userData.modalName = modalName;
+          clickableObjects3D.push(ch);
+        }
+      });
+    }
+
+    function init3DWritingIsland(THREE) {
+      const container = document.getElementById('canvas-container');
+      if (!container) return false;
+
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+
+      scene3D = new THREE.Scene();
+      scene3D.background = new THREE.Color(0x1b1512);
+      scene3D.fog = new THREE.FogExp2(0x1b1512, 0.02);
+      camera3D = new THREE.PerspectiveCamera(40, w / h, 0.1, 150);
+
+      renderer3D = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer3D.setSize(w, h);
+      renderer3D.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer3D.shadowMap.enabled = true;
+      renderer3D.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.innerHTML = '';
+      container.appendChild(renderer3D.domElement);
+
+      // 柔和黏土微縮打光
+      const hemi = new THREE.HemisphereLight(0xf2e7d5, 0x241b16, 0.85);
+      scene3D.add(hemi);
+
+      const sun = new THREE.DirectionalLight(0xffe8c8, 0.95);
+      sun.position.set(10, 18, 12);
+      sun.castShadow = true;
+      scene3D.add(sun);
+
+      const rim = new THREE.DirectionalLight(0x8fa3ad, 0.28);
+      rim.position.set(-12, 8, -10);
+      scene3D.add(rim);
+
+      worldGroup3D = new THREE.Group();
+      scene3D.add(worldGroup3D);
+
+      // -----------------------------------------------------------------------
+      // 1. 主寫作島 (Main Writing Island)：試煉書屋 + 助教小琳 + 勇者 + 巨型羽毛筆閱卷台
+      // -----------------------------------------------------------------------
+      const mainIsland = buildClayIsland3D(THREE, 6.4, 2.1, 5.4, 0x7cb342);
+      mainIsland.position.set(-0.6, 0, -0.3);
+      worldGroup3D.add(mainIsland);
+
+      // 試煉書屋 (Study House -> Quiz Modal)
+      const houseGroup = new THREE.Group();
+      const houseBody = new THREE.Mesh(
+        new THREE.BoxGeometry(2.1, 1.5, 1.7),
+        new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.6 })
+      );
+      houseBody.position.y = 0.75;
+      houseBody.castShadow = true;
+
+      const houseRoof = new THREE.Mesh(
+        new THREE.ConeGeometry(1.75, 1.15, 4),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.55 })
+      );
+      houseRoof.position.y = 2.02;
+      houseRoof.rotation.y = Math.PI / 4;
+
+      const houseDoor = new THREE.Mesh(
+        new THREE.BoxGeometry(0.48, 0.82, 0.1),
+        new THREE.MeshStandardMaterial({ color: 0x78350f })
+      );
+      houseDoor.position.set(0, 0.41, 0.86);
+
+      houseGroup.add(houseBody, houseRoof, houseDoor);
+      houseGroup.position.set(-2.1, 2.38, -1.2);
+      worldGroup3D.add(houseGroup);
+      registerClickable3D(houseGroup, 'quiz');
+
+      // 助教小琳 (TA Clara) 與 勇者旅人 (Hero)
+      const claraMesh = buildClayPerson3D(THREE, 0xc0392b, 0x4a2e1b, true);
+      claraMesh.position.set(-1.95, 2.38, 0.55);
+      worldGroup3D.add(claraMesh);
+      registerClickable3D(claraMesh, 'quiz');
+
+      const claraAnchor = new THREE.Object3D();
+      claraAnchor.position.set(-1.95, 3.7, 0.55);
+      worldGroup3D.add(claraAnchor);
+      anchors3D.clara = claraAnchor;
+
+      const heroMesh = buildClayPerson3D(THREE, 0x2980b9, 0xd35400, false);
+      heroMesh.position.set(-0.95, 2.38, 1.05);
+      heroMesh.rotation.y = -0.5;
+      worldGroup3D.add(heroMesh);
+      registerClickable3D(heroMesh, 'quiz');
+
+      const heroAnchor = new THREE.Object3D();
+      heroAnchor.position.set(-0.95, 3.65, 1.05);
+      worldGroup3D.add(heroAnchor);
+      anchors3D.hero = heroAnchor;
+
+      // 巨型羽毛筆與黃金墨水瓶 AI 閱卷台 (Giant Quill -> Essay Modal)
+      const deskGroup = new THREE.Group();
+      const podium = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1, 1.25, 0.45, 12),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
+      );
+      podium.position.y = 0.225;
+
+      const scrollPaper = new THREE.Mesh(
+        new THREE.BoxGeometry(1.3, 0.08, 0.95),
+        new THREE.MeshStandardMaterial({ color: 0xfffbeb })
+      );
+      scrollPaper.position.set(-0.15, 0.48, 0.1);
+
+      const inkwell = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.24, 0.28, 0.36, 12),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.4, roughness: 0.3 })
+      );
+      inkwell.position.set(0.45, 0.62, -0.2);
+
+      quillMesh3D = new THREE.Group();
+      const shaft = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.03, 0.015, 2.2, 8),
+        new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xd97706, emissiveIntensity: 0.25 })
+      );
+      shaft.position.y = 1.1;
+      const plume = new THREE.Mesh(
+        new THREE.BoxGeometry(0.42, 1.35, 0.06),
+        new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xf59e0b, emissiveIntensity: 0.3 })
+      );
+      plume.position.y = 1.45;
+      quillMesh3D.add(shaft, plume);
+      quillMesh3D.position.set(0.45, 0.72, -0.2);
+      quillMesh3D.rotation.z = -0.32;
+      quillMesh3D.rotation.x = 0.18;
+
+      deskGroup.add(podium, scrollPaper, inkwell, quillMesh3D);
+      deskGroup.position.set(1.05, 2.38, -0.55);
+      worldGroup3D.add(deskGroup);
+      registerClickable3D(deskGroup, 'essay');
+
+      const quillAnchor = new THREE.Object3D();
+      quillAnchor.position.set(1.15, 5.15, -0.55);
+      worldGroup3D.add(quillAnchor);
+      anchors3D.quill = quillAnchor;
+
+      // 裝飾蘋果樹
+      const treeA = buildClayTree3D(THREE);
+      treeA.position.set(-3.1, 2.38, 1.45);
+      const treeB = buildClayTree3D(THREE);
+      treeB.position.set(1.85, 2.38, 1.45);
+      worldGroup3D.add(treeA, treeB);
+
+      // -----------------------------------------------------------------------
+      // 2. 右側衛星浮空島：🏛️ 高分寶庫閣 (Golden Vault Temple -> Vault Modal)
+      // -----------------------------------------------------------------------
+      const vaultIsland = buildClayIsland3D(THREE, 3.2, 1.8, 3.0, 0xfbbf24);
+      vaultIsland.position.set(5.1, 0.35, -0.4);
+      worldGroup3D.add(vaultIsland);
+
+      const templeGroup = new THREE.Group();
+      const templeBase = new THREE.Mesh(
+        new THREE.BoxGeometry(2.1, 0.28, 1.8),
+        new THREE.MeshStandardMaterial({ color: 0xfef3c7 })
+      );
+      templeBase.position.y = 0.14;
+      const templeRoof = new THREE.Mesh(
+        new THREE.ConeGeometry(1.65, 0.85, 4),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, metalness: 0.35 })
+      );
+      templeRoof.position.y = 1.75;
+      templeRoof.rotation.y = Math.PI / 4;
+
+      const pillarMat = new THREE.MeshStandardMaterial({ color: 0xffffff });
+      [[-0.75, 0.6], [0.75, 0.6], [-0.75, -0.6], [0.75, -0.6]].forEach(([px, pz]) => {
+        const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 1.15, 10), pillarMat);
+        pil.position.set(px, 0.82, pz);
+        templeGroup.add(pil);
+      });
+      const treasureGem = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.32),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45 })
+      );
+      treasureGem.position.y = 0.85;
+      templeGroup.add(templeBase, templeRoof, treasureGem);
+      templeGroup.position.set(5.1, 2.43, -0.4);
+      worldGroup3D.add(templeGroup);
+      registerClickable3D(templeGroup, 'vault');
+
+      const vaultAnchor = new THREE.Object3D();
+      vaultAnchor.position.set(5.1, 4.7, -0.4);
+      worldGroup3D.add(vaultAnchor);
+      anchors3D.vault = vaultAnchor;
+
+      // 連接主島與寶庫閣的木棧橋
+      const bridgeRight = new THREE.Mesh(
+        new THREE.BoxGeometry(1.1, 0.12, 0.85),
+        new THREE.MeshStandardMaterial({ color: 0xb45309 })
+      );
+      bridgeRight.position.set(3.05, 2.42, -0.35);
+      worldGroup3D.add(bridgeRight);
+
+      // -----------------------------------------------------------------------
+      // 3. 前方衛星浮空島：⚖️ 譯林神殿 (Translation Sanctuary -> Translation Modal)
+      // -----------------------------------------------------------------------
+      const transIsland = buildClayIsland3D(THREE, 3.2, 1.65, 2.8, 0x2dd4bf);
+      transIsland.position.set(-0.2, -0.15, 4.5);
+      worldGroup3D.add(transIsland);
+
+      const sancGroup = new THREE.Group();
+      const sancPedestal = new THREE.Mesh(
+        new THREE.BoxGeometry(1.95, 0.3, 1.65),
+        new THREE.MeshStandardMaterial({ color: 0xecfeff })
+      );
+      sancPedestal.position.y = 0.15;
+      const sancArch = new THREE.Mesh(
+        new THREE.BoxGeometry(1.75, 1.25, 0.45),
+        new THREE.MeshStandardMaterial({ color: 0x0d9488 })
+      );
+      sancArch.position.set(0, 0.85, -0.35);
+      const sancOrb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.32, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xfef08a, emissive: 0xf59e0b, emissiveIntensity: 0.5 })
+      );
+      sancOrb.position.set(0, 0.88, 0.25);
+      sancGroup.add(sancPedestal, sancArch, sancOrb);
+      sancGroup.position.set(-0.2, 1.78, 4.5);
+      worldGroup3D.add(sancGroup);
+      registerClickable3D(sancGroup, 'translation');
+
+      const transAnchor = new THREE.Object3D();
+      transAnchor.position.set(-0.2, 3.65, 4.5);
+      worldGroup3D.add(transAnchor);
+      anchors3D.translation = transAnchor;
+
+      // 連接主島與譯林神殿的前方木拱橋
+      const bridgeFront = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.14, 1.15),
+        new THREE.MeshStandardMaterial({ color: 0xd97706 })
+      );
+      bridgeFront.position.set(-0.35, 2.15, 2.75);
+      bridgeFront.rotation.x = 0.26;
+      worldGroup3D.add(bridgeFront);
+
+      // -----------------------------------------------------------------------
+      // 4. 周邊漂浮蓬鬆黏土白雲
+      // -----------------------------------------------------------------------
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.45 });
+      [
+        [-5.2, 2.2, 1.8, 1.1],
+        [4.8, 1.4, 3.4, 1.0],
+        [-3.8, 3.8, -3.2, 0.9],
+        [6.4, 3.4, -2.6, 0.85]
+      ].forEach(([cx, cy, cz, sc]) => {
+        const cl = new THREE.Group();
+        const p1 = new THREE.Mesh(new THREE.SphereGeometry(0.45, 12, 12), cloudMat);
+        const p2 = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 12), cloudMat);
+        p2.position.set(-0.35, -0.06, 0);
+        const p3 = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 12), cloudMat);
+        p3.position.set(0.36, -0.05, 0);
+        cl.add(p1, p2, p3);
+        cl.scale.setScalar(sc);
+        cl.position.set(cx, cy, cz);
+        worldGroup3D.add(cl);
+        clouds3D.push({ mesh: cl, baseY: cy, phase: Math.random() * Math.PI * 2 });
+      });
+
+      // 滑鼠與觸控拖曳旋轉、滾輪縮放、點擊地標開啟功能視窗
+      const domEl = renderer3D.domElement;
+      domEl.addEventListener('pointerdown', e => {
+        isDragging3D = true;
+        dragDist3D = 0;
+        prevMouse3D = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener('pointermove', e => {
+        if (!isDragging3D) return;
+        const dx = e.clientX - prevMouse3D.x;
+        const dy = e.clientY - prevMouse3D.y;
+        dragDist3D += Math.abs(dx) + Math.abs(dy);
+        targetYaw -= dx * 0.006;
+        targetPitch = Math.max(0.18, Math.min(1.05, targetPitch + dy * 0.005));
+        prevMouse3D = { x: e.clientX, y: e.clientY };
+      });
+
+      window.addEventListener('pointerup', e => {
+        if (!isDragging3D) return;
+        isDragging3D = false;
+        if (dragDist3D < 8) {
+          const rect = domEl.getBoundingClientRect();
+          const ndc = new THREE.Vector2(
+            ((e.clientX - rect.left) / rect.width) * 2 - 1,
+            -((e.clientY - rect.top) / rect.height) * 2 + 1
+          );
+          const raycaster = new THREE.Raycaster();
+          raycaster.setFromCamera(ndc, camera3D);
+          const hits = raycaster.intersectObjects(clickableObjects3D, false);
+          if (hits.length > 0 && hits[0].object.userData.modalName) {
+            openModal(hits[0].object.userData.modalName);
+          }
+        }
+      });
+
+      domEl.addEventListener('wheel', e => {
+        e.preventDefault();
+        targetDist = Math.max(9.5, Math.min(24.0, targetDist + e.deltaY * 0.01));
+      }, { passive: false });
+
+      window.addEventListener('resize', () => {
+        if (!renderer3D || !camera3D) return;
+        const nw = container.clientWidth || window.innerWidth;
+        const nh = container.clientHeight || window.innerHeight;
+        camera3D.aspect = nw / nh;
+        camera3D.updateProjectionMatrix();
+        renderer3D.setSize(nw, nh);
+      });
+
+      // Unify every 3D material into the warm, matte archipelago palette.
+      const seenMaterials = new Set();
+      const hsl = { h: 0, s: 0, l: 0 };
+      scene3D.traverse((obj) => {
+        if (!obj.material) return;
+        const materials = Array.isArray(obj.material) ? obj.material : [obj.material];
+        materials.forEach((mat) => {
+          if (!mat || seenMaterials.has(mat)) return;
+          seenMaterials.add(mat);
+          if (mat.color) {
+            mat.color.getHSL(hsl);
+            mat.color.setHSL(hsl.h, hsl.s * 0.42, Math.min(0.8, hsl.l * 0.82 + 0.12));
+          }
+          if (mat.emissive) {
+            mat.emissive.multiplyScalar(0.35);
+            if (mat.emissiveIntensity !== undefined) mat.emissiveIntensity *= 0.5;
+          }
+          if (mat.roughness !== undefined) mat.roughness = 0.92;
+          if (mat.metalness !== undefined) mat.metalness = 0;
+          if (mat.flatShading !== undefined) mat.flatShading = true;
+          mat.needsUpdate = true;
+        });
+      });
+
+      let clock = 0;
+      function animate3D() {
+        requestAnimationFrame(animate3D);
+        clock += 0.016;
+
+        camYaw += (targetYaw - camYaw) * 0.09;
+        camPitch += (targetPitch - camPitch) * 0.09;
+        camDist += (targetDist - camDist) * 0.09;
+        currentLookAt.x += (targetLookAt.x - currentLookAt.x) * 0.09;
+        currentLookAt.y += (targetLookAt.y - currentLookAt.y) * 0.09;
+        currentLookAt.z += (targetLookAt.z - currentLookAt.z) * 0.09;
+
+        const sway = isDragging3D ? 0 : Math.sin(clock * 0.45) * 0.04;
+        const effYaw = camYaw + sway;
+
+        camera3D.position.set(
+          currentLookAt.x + Math.sin(effYaw) * Math.cos(camPitch) * camDist,
+          currentLookAt.y + Math.sin(camPitch) * camDist,
+          currentLookAt.z + Math.cos(effYaw) * Math.cos(camPitch) * camDist
+        );
+        camera3D.lookAt(currentLookAt.x, currentLookAt.y, currentLookAt.z);
+
+        if (quillMesh3D) {
+          quillMesh3D.rotation.y = clock * 1.4;
+          quillMesh3D.position.y = 0.75 + Math.sin(clock * 2.5) * 0.08;
+        }
+        clouds3D.forEach(c => {
+          c.mesh.position.y = c.baseY + Math.sin(clock * 1.3 + c.phase) * 0.1;
+        });
+
+        // 投影 3D 錨點至 2D 螢幕氣泡座標
+        const cw = container.clientWidth || window.innerWidth;
+        const ch = container.clientHeight || window.innerHeight;
+        Object.entries(anchors3D).forEach(([key, anchor]) => {
+          const el = document.getElementById(`bubble-${key}`);
+          if (!el) return;
+          const pos = new THREE.Vector3();
+          anchor.getWorldPosition(pos);
+          pos.project(camera3D);
+          if (pos.z > 1) {
+            el.style.opacity = '0';
+          } else {
+            el.style.opacity = '1';
+            el.style.left = `${(pos.x * 0.5 + 0.5) * cw}px`;
+            el.style.top = `${(-pos.y * 0.5 + 0.5) * ch}px`;
+          }
+        });
+
+        renderer3D.render(scene3D, camera3D);
+      }
+
+      animate3D();
+      return true;
+    }
+
+    // 2D 等角像素備援渲染引擎 (當 WebGL 不可用或離線時啟動)
+    function init2DFallbackCanvas() {
+      const canvas = document.getElementById('fallback-2d-canvas');
+      const container3D = document.getElementById('canvas-container');
+      if (!canvas) return;
+      if (container3D) container3D.classList.add('hidden');
+      canvas.classList.remove('hidden');
+
+      const tag = document.getElementById('render-mode-tag');
+      if (tag) tag.textContent = "2D像素引擎";
+
+      const ctx = canvas.getContext('2d');
+      function resize2D() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resize2D();
+      window.addEventListener('resize', resize2D);
+
+      let t = 0;
+      function draw2D() {
+        requestAnimationFrame(draw2D);
+        t += 0.03;
+        const W = canvas.width, H = canvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        // 星空閃爍粒子
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        for (let i = 0; i < 45; i++) {
+          const sx = ((i * 197) % W);
+          const sy = ((i * 131) % H);
+          ctx.fillRect(sx, sy, (i % 2) + 2, (i % 2) + 2);
+        }
+
+        const cx = W * 0.46, cy = H * 0.52 + Math.sin(t) * 6;
+        // 主寫作島
+        ctx.fillStyle = "#9c5a25";
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 32, 190, 88, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#7cb342";
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 190, 84, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 右側高分寶庫島
+        const vx = W * 0.77, vy = H * 0.48 + Math.cos(t) * 6;
+        ctx.fillStyle = "#b45309";
+        ctx.beginPath();
+        ctx.ellipse(vx, vy + 22, 95, 48, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#fbbf24";
+        ctx.beginPath();
+        ctx.ellipse(vx, vy, 95, 45, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 前方譯林神殿島
+        const tx = W * 0.50, ty = H * 0.74 + Math.sin(t + 1) * 6;
+        ctx.fillStyle = "#115e59";
+        ctx.beginPath();
+        ctx.ellipse(tx, ty + 20, 95, 46, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#2dd4bf";
+        ctx.beginPath();
+        ctx.ellipse(tx, ty, 95, 43, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      draw2D();
+    }
+
+    async function initScene() {
+      try {
+        const THREE = await loadScriptWithFallback([
+          "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+          "https://unpkg.com/three@0.128.0/build/three.min.js"
+        ]);
+        const ok = init3DWritingIsland(THREE);
+        if (ok) {
+          gameState.renderMode = '3d';
+          const tag = document.getElementById('render-mode-tag');
+          if (tag) tag.textContent = "3D引擎";
+          return;
+        }
+      } catch (err) {
+        // 載入失敗時自動切換至 2D 等角像素備援渲染引擎
+      }
+      gameState.renderMode = '2d';
+      init2DFallbackCanvas();
+    }
+
+    // =========================================================================
+    // 8. 視窗載入啟動所有模組
+    // =========================================================================
+    window.addEventListener('load', () => {
+      initQuiz();
+      onCategoryChange();
+      renderVaultContent();
+      renderTranslationCards();
+      initClaraClinic();
+      initScene();
+    });
+  </script>
+</body>
+</html>

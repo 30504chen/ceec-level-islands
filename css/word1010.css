@@ -1,0 +1,451 @@
+/* ==========================================================================
+   Word 1010! - retro handheld LCD skin
+   ========================================================================== */
+.t10-shell {
+  --t10-ink: #2f3b1f;
+  --t10-shell: #d9cbb0;
+  --t10-screen: #b6c98a;
+  --t10-screen-dark: #94aa6b;
+  --t10-accent: #b5443a;
+  position: relative;
+  min-height: 100%;
+  padding: clamp(10px, 2.4vw, 18px);
+  border: 3px solid #4a4036;
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.35), transparent 38%),
+    repeating-linear-gradient(0deg, rgba(74, 64, 54, 0.05) 0 1px, transparent 1px 4px),
+    var(--t10-shell);
+  color: var(--t10-ink);
+  font-family: 'Noto Sans TC', system-ui, sans-serif;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+.t10-hud {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.t10-pill,
+.t10-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 2px solid #4a4036;
+  border-radius: 7px;
+  background: #f3ead6;
+  box-shadow: 0 2px 0 #4a4036;
+  color: var(--t10-ink);
+  font-family: 'VT323', monospace;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.t10-pill span { font-family: 'Noto Sans TC', sans-serif; font-size: 0.66rem; font-weight: 700; }
+.t10-pill strong { font-size: 1.1rem; }
+.t10-chip { cursor: pointer; }
+.t10-chip:active { transform: translateY(2px); box-shadow: none; }
+.t10-chip b { font-size: 1.05rem; }
+
+.t10-board {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  max-width: min(470px, calc(100vh - 380px));
+  max-width: min(470px, calc(100dvh - 380px));
+  min-width: 240px;
+  margin: 0 auto;
+  padding: clamp(5px, 1.4vw, 9px);
+  aspect-ratio: 1 / 1;
+  border: 4px solid #4a4036;
+  border-radius: 12px;
+  background: var(--t10-screen);
+  box-shadow: inset 0 0 0 4px rgba(47, 59, 31, 0.16), inset 0 0 26px rgba(47, 59, 31, 0.22);
+}
+
+.t10-cell {
+  min-width: 0;
+  min-height: 0;
+  border-radius: 2px;
+  background: rgba(47, 59, 31, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(47, 59, 31, 0.1);
+  transition: background 0.12s ease;
+}
+
+.t10-cell.is-filled { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.22); }
+.t10-cell.is-preview { outline: 2px solid #2f3b1f; outline-offset: -2px; background: rgba(47, 59, 31, 0.35); }
+.t10-cell.is-invalid { outline: 2px solid #b5443a; outline-offset: -2px; background: rgba(181, 68, 58, 0.28); }
+
+.t10-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: min(470px, calc(100vh - 380px));
+  max-width: min(470px, calc(100dvh - 380px));
+  margin: 12px auto 0;
+}
+
+.t10-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: clamp(76px, 17vw, 104px);
+  padding: 7px;
+  border: 2px dashed rgba(74, 64, 54, 0.55);
+  border-radius: 10px;
+  background: rgba(243, 234, 214, 0.6);
+  color: var(--t10-ink);
+  font-family: inherit;
+  touch-action: none;
+}
+
+.t10-slot.is-empty { background: rgba(74, 64, 54, 0.06); }
+.t10-slot.is-locked { cursor: pointer; border-style: solid; }
+.t10-slot.is-ready {
+  cursor: grab;
+  border-style: solid;
+  border-color: #4a4036;
+  background: #f3ead6;
+  box-shadow: 0 3px 0 #4a4036;
+}
+.t10-slot.is-ready:active { cursor: grabbing; }
+
+.t10-slot .t10-shape {
+  width: max-content;
+  gap: 2px;
+}
+
+.t10-shape {
+  display: grid;
+  gap: 2px;
+}
+
+.t10-shape i {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 2px;
+  background: transparent;
+}
+
+/* 槽位裡的積木用固定小格子，避免 1×5 這種長條把整個槽位撐高 */
+.t10-slot .t10-shape i {
+  width: clamp(10px, 2.6vw, 15px);
+  height: clamp(10px, 2.6vw, 15px);
+  aspect-ratio: auto;
+}
+
+.t10-shape i.is-on { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
+
+.t10-lock { font-size: clamp(0.9rem, 3vw, 1.15rem); line-height: 1; }
+.t10-letters {
+  font-family: 'VT323', monospace;
+  font-size: clamp(0.62rem, 2vw, 0.78rem);
+  letter-spacing: 0.06em;
+}
+.t10-word {
+  max-width: 100%;
+  overflow: hidden;
+  font-family: 'VT323', monospace;
+  font-size: clamp(0.62rem, 2vw, 0.8rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.t10-word.is-free { color: #6f7d55; }
+
+.t10-tip {
+  max-width: 470px;
+  margin: 10px auto 0;
+  color: #5c6650;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ------------------------------- ghost -------------------------------- */
+.t10-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  width: max-content;
+  pointer-events: none;
+  opacity: 0.88;
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.3));
+}
+
+.t10-ghost .t10-shape { gap: 0; }
+.t10-ghost .t10-shape i { width: var(--cell); height: var(--cell); }
+
+/* ------------------------------- modal -------------------------------- */
+.t10-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(24, 30, 18, 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.t10-modal[hidden] { display: none; }
+
+.t10-sheet {
+  width: min(420px, 100%);
+  max-height: 86vh;
+  overflow: auto;
+  padding: 16px;
+  border: 3px solid #4a4036;
+  border-radius: 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(74, 64, 54, 0.04) 0 1px, transparent 1px 4px),
+    #f3ead6;
+  box-shadow: 0 6px 0 #4a4036;
+  animation: t10-in 0.22s ease-out;
+}
+
+@keyframes t10-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 720px) {
+  .t10-modal { align-items: center; }
+}
+
+.t10-kicker {
+  margin: 0 0 2px;
+  color: var(--t10-accent);
+  font-family: 'VT323', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+}
+
+.t10-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.t10-modal-close {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid #4a4036;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--t10-ink);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.t10-modal-close:active { transform: translateY(1px); }
+
+.t10-sheet h3 {
+  margin: 0 0 6px;
+  font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+  font-size: 1.15rem;
+}
+
+.t10-meta {
+  margin: 0 0 8px;
+  color: #5c6650;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.t10-prompt {
+  margin: 0 0 4px;
+  padding: 9px 11px;
+  border-left: 4px solid #2e8b80;
+  border-radius: 0 8px 8px 0;
+  background: rgba(46, 139, 128, 0.1);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.t10-prompt strong { font-size: 1.05em; }
+
+.t10-answer {
+  margin: 6px 0 4px;
+  padding: 10px 12px;
+  border: 2px dashed #4a4036;
+  border-radius: 10px;
+  background: rgba(247, 217, 139, 0.35);
+  text-align: center;
+}
+
+.t10-answer.is-correct {
+  border-color: #2e8b80;
+  background: rgba(46, 139, 128, 0.12);
+}
+
+.t10-answer-label {
+  margin: 0;
+  color: #5c6650;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+}
+
+.t10-answer.is-correct .t10-answer-label { color: #2e8b80; }
+
+.t10-answer-word {
+  margin: 2px 0;
+  font-family: 'VT323', monospace;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+}
+
+.t10-answer-meaning {
+  margin: 0;
+  color: #5c6650;
+  font-size: 0.75rem;
+}
+
+.t10-input {
+  width: 100%;
+  margin: 4px 0 6px;
+  padding: 9px 11px;
+  border: 2px solid #4a4036;
+  border-radius: 8px;
+  background: #fffdf4;
+  color: var(--t10-ink);
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.t10-input:focus {
+  outline: 3px solid rgba(181, 68, 58, 0.35);
+  outline-offset: 1px;
+}
+
+.t10-feedback {
+  min-height: 1.2em;
+  margin: 2px 0 8px;
+  color: var(--t10-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.t10-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.t10-primary,
+.t10-secondary {
+  min-height: 38px;
+  padding: 7px 15px;
+  border: 2px solid #4a4036;
+  border-radius: 8px;
+  font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.t10-primary {
+  background: var(--t10-accent);
+  box-shadow: 0 3px 0 #4a4036;
+  color: #fff;
+}
+
+.t10-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #4a4036; }
+
+.t10-secondary {
+  background: transparent;
+  color: var(--t10-ink);
+}
+
+.t10-notebook {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 2px dashed #4a4036;
+  border-radius: 8px;
+  background: #f7d98b;
+  color: var(--t10-ink);
+  font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.t10-notebook:active { transform: translateY(2px); }
+
+.t10-wb-done {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  margin: 0;
+  padding: 7px 12px;
+  border: 2px dashed #7d8a6b;
+  border-radius: 8px;
+  background: #e4ecd6;
+  color: #4f5a3d;
+  font-family: 'DotGothic16', 'Noto Sans TC', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.t10-shop-hint {
+  margin: 6px 0 0;
+  color: #5c6650;
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+
+.t10-shop-link {
+  margin-left: 6px;
+  padding: 3px 9px;
+  border: 2px solid #4a4036;
+  border-radius: 999px;
+  background: #fffdf4;
+  color: var(--t10-ink);
+  font-family: inherit;
+  font-size: 0.66rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.t10-used-list {
+  max-height: 46vh;
+  margin: 0 0 10px;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.t10-used-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 2px;
+  border-bottom: 1px dashed rgba(74, 64, 54, 0.3);
+  font-size: 0.8rem;
+}
+
+.t10-used-list li span { color: #5c6650; text-align: right; }
+
+@media (max-width: 520px) {
+  .t10-shell { padding: 8px; border-radius: 14px; }
+  .t10-board { border-width: 3px; }
+  .t10-slots { gap: 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t10-sheet { animation: none; }
+}

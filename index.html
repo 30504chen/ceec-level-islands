@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06111f">
+  <meta name="description" content="大考中心 Level 1–6 英文單字學習網站：3D 群島總覽、2.5D 關卡、6 秒快測（20 題）與完整版單字庫。">
+  <title>大考英文字島｜Level 1–6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2306111f'/%3E%3Cpath d='M10 42c8-10 14-4 22-12s14-2 22-10' fill='none' stroke='%237ef0c8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='46' r='4' fill='%23ffd479'/%3E%3Ccircle cx='50' cy='16' r='4' fill='%23ffd479'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/overview.css">
+  <link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/library.css?v=2">
+  <link rel="stylesheet" href="css/layers.css?v=2">
+  <link rel="stylesheet" href="css/korean-theme.css">
+  <link rel="stylesheet" href="css/pixel-warm.css?v=7">
+  <link rel="stylesheet" href="css/vocab-lab.css?v=15">
+</head>
+<body class="kr-theme">
+  <a class="skip-link" href="#overview-screen">跳至主要內容</a>
+
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-orbit" aria-hidden="true">
+      <span class="boot-ring"></span>
+      <span class="boot-ring boot-ring-2"></span>
+      <span class="boot-core"></span>
+    </div>
+    <p class="boot-kicker">CEEC VOCABULARY ARCHIPELAGO</p>
+    <h1>大考英文字島</h1>
+    <p class="boot-lede">Level 1–6 · 3D 總覽 × 2.5D 學習舞台</p>
+    <div class="boot-track" role="progressbar" aria-label="載入進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20">
+      <span id="boot-bar"></span>
+    </div>
+    <p id="boot-status" class="boot-status">正在組裝群島…</p>
+  </div>
+
+    <!-- 第一層：3D 地球儀 -->
+  <section id="globe-screen" class="globe-screen" aria-label="第一層：3D 學習地球儀">
+    <canvas id="globe-canvas" aria-label="可旋轉與縮放的 3D 地球儀"></canvas>
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="回到 3D 地球儀">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M6 31c7-8 11-2 18-9s10-1 18-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="35" r="3" fill="currentColor"/><circle cx="38" cy="11" r="3" fill="currentColor"/><path d="M18 38h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+        </span>
+        <span class="brand-text"><strong>大考英文字島</strong><small>LAYER 01 · 3D GLOBE</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button id="btn-globe-help" class="ghost-btn" type="button">操作說明</button>
+        <button id="btn-globe-vocab" class="solid-btn" type="button">
+          <span>詞庫管理</span><span id="globe-vocab-count" class="btn-badge">120</span>
+        </button>
+      </div>
+    </header>
+    <div class="hero">
+      <p class="eyebrow"><span class="live-dot"></span> LAYER 01 · GLOBAL ENTRY</p>
+      <h1>旋轉地球，<br><em>啟程英文群島。</em></h1>
+      <p class="hero-sub">拖曳旋轉地球儀、滾輪縮放，點擊地球或下方按鈕進入第二層三大主題島嶼。</p>
+      <div class="layer-cta-row">
+        <button id="btn-enter-hub" class="solid-btn" type="button">點擊地球儀進入群島 →</button>
+      </div>
+    </div>
+    <div class="world-hint" aria-hidden="true">
+      <span class="mouse-icon"><i></i></span>
+      <span>拖曳旋轉地球 · 滾輪縮放 · 點擊進入第二層</span>
+    </div>
+  </section>
+
+  <!-- 第二層：3D 選擇單字島、文法句型島、寫作島 -->
+  <section id="hub-screen" class="hub-screen is-hidden" aria-hidden="true" aria-label="第二層：選擇單字島、文法句型島、寫作島">
+    <canvas id="hub-canvas" aria-label="三大主題島嶼 3D 場景"></canvas>
+    <div id="hub-labels" class="world-labels"></div>
+    <header class="topbar">
+      <button id="btn-back-globe" class="back-btn" type="button">← 返回 3D 地球儀</button>
+      <div class="topbar-actions">
+        <button id="btn-hub-vocab" class="solid-btn" type="button">
+          <span>詞庫管理</span><span id="hub-vocab-count" class="btn-badge">120</span>
+        </button>
+      </div>
+    </header>
+    <div class="hero">
+      <p class="eyebrow"><span class="live-dot"></span> LAYER 02 · THEME ARCHIPELAGO</p>
+      <h1>選擇你的<br><em>學習島嶼。</em></h1>
+      <p class="hero-sub">點選島嶼進入學習：單字島（Level 1–6 3D 群島）、文法島（12 時態）與主題島（旅遊情境）；寫作島尚未開放。</p>
+    </div>
+    <nav id="hub-dock" class="level-dock" aria-label="三大主題島嶼入口"></nav>
+    <div class="world-hint" aria-hidden="true">
+      <span class="mouse-icon"><i></i></span>
+      <span>拖曳旋轉 · 滾輪縮放 · 點擊「單字島」進入第三層</span>
+    </div>
+  </section>
+
+  <!-- 文法島：現在式、過去式、未來式三座細緻 3D 島嶼 -->
+  <section id="grammar-screen" class="grammar-screen is-hidden" aria-hidden="true" aria-label="文法島：現在式、過去式、未來式">
+    <canvas id="grammar-canvas" aria-label="文法島 3D 場景"></canvas>
+    <div id="grammar-labels" class="world-labels"></div>
+    <header class="topbar">
+      <button id="btn-grammar-back-hub" class="back-btn" type="button">← 返回三大島嶼</button>
+      <div class="topbar-actions">
+        <button id="btn-grammar-vocab" class="solid-btn" type="button">
+          <span>詞庫管理</span><span id="grammar-vocab-count" class="btn-badge">120</span>
+        </button>
+      </div>
+    </header>
+    <div class="hero">
+      <p class="eyebrow"><span class="live-dot"></span> GRAMMAR ARCHIPELAGO · TENSE ISLANDS</p>
+      <h1>文法島，<br><em>時間與句型。</em></h1>
+      <p class="hero-sub">點選「現在式島」、「過去式島」或「未來式島」，查看四種時態的句型公式、講解、例句與填空練習。</p>
+    </div>
+    <nav id="grammar-dock" class="level-dock" aria-label="文法時態島嶼入口"></nav>
+    <aside id="tense-drawer" class="tense-drawer" hidden></aside>
+  </section>
+
+  <!-- 主題島：情境與議題表達區 -->
+    <section id="topic-screen" class="grammar-screen is-hidden" aria-hidden="true" aria-label="主題島旅遊情境學習">
+    <canvas id="topic-canvas" aria-label="主題島 3D 場景"></canvas>
+    <div id="topic-labels" class="world-labels"></div>
+    <header class="topbar">
+      <button id="btn-topic-back-hub" class="back-btn" type="button">← 回到島嶼</button>
+      <div class="topbar-actions">
+        <button id="btn-topic-academy" class="solid-btn" type="button">🎮 3D 旅遊學院</button>
+        <button id="btn-topic-vocab" class="solid-btn" type="button">
+          <span>場景單字</span><span id="topic-vocab-count" class="btn-badge">120</span>
+        </button>
+      </div>
+    </header>
+    <div class="hero kr-hero-compact">
+      <p class="eyebrow"><span class="live-dot"></span> TOPIC ARCHIPELAGO · TRAVEL SCENES</p>
+      <h1>主題島<br><em>旅遊情境 Travel Scenes</em></h1>
+      <p class="hero-sub">根據真實旅途情境，收錄 10 座小島場景。點選一座小島，進入該場景查看重點物件、單字、文法與實戰句型。</p>
+    </div>
+    <div id="topic-island-hint" class="topic-island-hint">
+      <span class="hint-dot"></span>
+      <span>點選一座小島，進入對應的情境場景</span>
+    </div>
+    <div id="topic-scene-detail" class="kr-topic-drawer topic-scene-detail" hidden></div>
+  </section>
+
+  <!-- 寫作島：TravelEase 寫作特訓 -->
+  <section id="writing-screen" class="grammar-screen writing-screen is-hidden" aria-hidden="true" aria-label="寫作島：TravelEase 寫作特訓">
+    <header class="writing-bar">
+      <button id="btn-writing-back-hub" class="back-btn" type="button">← 返回三大島嶼</button>
+      <span class="writing-bar-title">✍️ 寫作島 · WRITING ISLAND</span>
+      <span class="writing-bar-tag">TravelEase · 學測大考特訓</span>
+    </header>
+    <iframe id="writing-frame" class="writing-frame" data-src="writing-studio.html?v=2" title="TravelEase 寫作島特訓"></iframe>
+  </section>
+
+  <!-- 主題島 × PACE TRAVEL ACADEMY：3D 旅遊英語關卡覆蓋層 -->
+  <section id="travel-overlay" class="travel-overlay" hidden aria-label="PACE Travel Academy 3D 旅遊英語">
+    <header class="travel-overlay-bar">
+      <span class="travel-overlay-title">✈ PACE TRAVEL ACADEMY · 3D 旅遊英語</span>
+      <button id="btn-travel-close" class="ghost-btn" type="button">✕ 關閉</button>
+    </header>
+    <iframe id="travel-frame" title="PACE Travel Academy 3D 旅遊英語" allow="autoplay"></iframe>
+  </section>
+
+  <!-- 單字島：今日複習（SRS 星圖） -->
+  <section id="review-screen" class="review-screen" hidden aria-label="今日複習">
+    <header class="review-bar">
+      <button id="btn-review-close" class="back-btn" type="button">← 返回單字島</button>
+      <span class="review-bar-title">◈ 今日複習 · DAILY REVIEW</span>
+      <span id="review-due-badge" class="btn-badge">0</span>
+    </header>
+    <div class="review-layout">
+      <aside class="review-starmap-panel" aria-label="複習星圖">
+        <div class="review-starmap-head"><span>CONSTELLATION</span><strong>今日星圖</strong></div>
+        <div id="review-starmap" class="review-starmap"></div>
+        <p class="review-starmap-note">每顆星是一個到期單字；答對會點亮，連線完成後播放極光。</p>
+      </aside>
+      <div id="review-quiz-root" class="review-quiz-root"></div>
+    </div>
+    <div id="review-particles" class="review-particles" aria-hidden="true"></div>
+  </section>
+
+  <!-- 第三層：原本的單字島（Level 1–6 3D 群島） -->
+  <section id="overview-screen" class="overview-screen is-hidden" aria-label="Level 1–6 3D 群島總覽">
+    <div id="world-stage" class="world-stage">
+      <canvas id="world-canvas" aria-label="可旋轉與縮放的六座級別島嶼"></canvas>
+      <div id="world-labels" class="world-labels"></div>
+      <div class="world-aurora" aria-hidden="true"></div>
+      <div class="world-grain" aria-hidden="true"></div>
+    </div>
+
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="回到 3D 總覽">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M6 31c7-8 11-2 18-9s10-1 18-8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="35" r="3" fill="currentColor"/><circle cx="38" cy="11" r="3" fill="currentColor"/><path d="M18 38h12" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/></svg>
+        </span>
+        <span class="brand-text"><strong>大考英文字島</strong><small>CEEC LEVEL 1–6</small></span>
+      </a>
+      <div class="topbar-actions">
+        <button id="btn-review" class="solid-btn" type="button">
+          <span>今日複習</span><span id="review-count" class="btn-badge">0</span>
+        </button>
+        <button id="btn-wordbook" class="ghost-btn" type="button">
+          <span>錯字本</span><span id="wordbook-count" class="btn-badge">0</span>
+        </button>
+        <button id="btn-back-hub" class="ghost-btn" type="button">← 返回三大島嶼</button>
+        <button id="btn-help" class="ghost-btn" type="button">操作說明</button>
+        <button id="btn-vocab" class="solid-btn" type="button">
+          <span>詞庫管理</span><span id="vocab-count" class="btn-badge">120</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero">
+      <p class="eyebrow"><span class="live-dot"></span> 3D LEARNING ARCHIPELAGO</p>
+      <h1>把單字，<br><em>走成一座群島。</em></h1>
+      <p class="hero-sub">拖曳旋轉、滾輪縮放，點選島嶼進入 Level。每座島會記住你的進度、錯題與掌握度。</p>
+      <div class="overview-stats" aria-label="學習總覽">
+        <div class="overview-stat"><strong id="stat-mastered">0</strong><span>已掌握單字</span></div>
+        <div class="overview-stat"><strong id="stat-quizzes">0</strong><span>完成快測</span></div>
+        <div class="overview-stat"><strong id="stat-accuracy">—</strong><span>平均正確率</span></div>
+        <div class="overview-stat"><strong id="stat-daily">0</strong><span>今日複習</span></div>
+      </div>
+    </div>
+
+    <div id="world-fallback" class="world-fallback" hidden>
+      <p class="fallback-kicker">2D FALLBACK MODE</p>
+      <h2>群島以平面模式呈現</h2>
+      <p>此瀏覽器未啟用 WebGL，所有學習功能仍可正常使用。</p>
+      <div id="fallback-levels" class="fallback-levels"></div>
+    </div>
+
+    <nav id="level-dock" class="level-dock" aria-label="級別快速入口"></nav>
+
+    <div class="world-hint" aria-hidden="true">
+      <span class="mouse-icon"><i></i></span>
+      <span>拖曳旋轉 · 滾輪縮放 · 點擊島嶼</span>
+    </div>
+
+    <div id="webgl-note" class="webgl-note" hidden>
+      <strong>平面模式</strong>
+      <span>WebGL 無法啟動，已切換為可點選的級別卡片。</span>
+    </div>
+
+    <div class="overview-footer">
+      <span>PHASE 1 · WORLD &amp; STAGE FOUNDATION</span>
+      <span>資料儲存於此裝置的 localStorage</span>
+    </div>
+  </section>
+
+  <section id="stage-screen" class="stage-screen" aria-hidden="true" aria-label="2.5D 關卡舞台">
+    <div class="stage-bg" aria-hidden="true">
+      <div class="stage-sky"></div>
+      <div class="stage-stars"></div>
+      <div class="stage-aurora"></div>
+      <div class="stage-sun"></div>
+      <div class="stage-cloud stage-cloud-1"></div>
+      <div class="stage-cloud stage-cloud-2"></div>
+      <div class="stage-ridge stage-ridge-far"></div>
+      <div class="stage-ridge stage-ridge-mid"></div>
+      <div class="stage-sea"><span class="sea-grid"></span><span class="sea-glint"></span></div>
+      <div class="stage-platform">
+        <span class="platform-ring"></span>
+        <span class="platform-core"></span>
+        <span class="platform-islet islet-1"></span>
+        <span class="platform-islet islet-2"></span>
+        <span class="platform-islet islet-3"></span>
+      </div>
+      <div id="stage-particles" class="stage-particles"></div>
+    </div>
+
+    <header class="stage-header">
+      <button id="btn-back" class="back-btn" type="button"><span aria-hidden="true">←</span> 3D 總覽</button>
+      <div class="stage-heading">
+        <span id="stage-level-chip" class="stage-chip">LV.1</span>
+        <div class="stage-heading-text">
+          <strong id="stage-title">基礎港灣</strong>
+          <small id="stage-subtitle">Foundation Harbor</small>
+        </div>
+      </div>
+      <div class="stage-header-right">
+        <span class="ai-note" title="Phase 2 將接入瀏覽器端 AI 助教；Phase 1 先提供本地記憶提示。"><i></i> AI 助教 · Phase 2</span>
+        <button id="btn-stage-vocab" class="icon-btn" type="button" title="詞庫與紀錄管理" aria-label="詞庫與紀錄管理">⚙</button>
+      </div>
+    </header>
+
+    <main class="stage-main">
+      <aside class="stage-aside">
+        <div id="level-emblem" class="level-emblem" aria-hidden="true"><span>01</span></div>
+        <p class="aside-kicker">LEVEL PROGRESS</p>
+        <h2 id="aside-name">基礎港灣</h2>
+        <p id="aside-desc" class="aside-desc">從日常高頻字開始，建立閱讀與聽力的第一座基地。</p>
+
+        <div class="progress-orbit">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Level 掌握度">
+            <circle class="orbit-track" cx="60" cy="60" r="50"></circle>
+            <circle id="aside-progress-ring" class="orbit-value" cx="60" cy="60" r="50"></circle>
+          </svg>
+          <div class="orbit-label"><strong id="aside-progress">0%</strong><span>掌握度</span></div>
+        </div>
+
+        <dl class="aside-stats">
+          <div><dt>單字總數</dt><dd id="aside-total">20</dd></div>
+          <div><dt>已掌握</dt><dd id="aside-mastered">0</dd></div>
+          <div><dt>待加強</dt><dd id="aside-weak-inline">0</dd></div>
+          <div><dt>最佳正確率</dt><dd id="aside-best">—</dd></div>
+        </dl>
+
+        <div class="aside-weak-card">
+          <span class="weak-dot"></span>
+          <div><span>需要再練</span><strong id="aside-weak">0 個單字</strong></div>
+          <button id="btn-weak-review" type="button" aria-label="進入弱點複習">複習 →</button>
+        </div>
+
+        <p class="aside-phase-note">Phase 1 骨架：快測、單字庫、進度紀錄與本地記憶提示已可使用。</p>
+      </aside>
+
+      <div class="stage-panel-wrap">
+        <div id="stage-panel" class="stage-panel">
+          <div class="panel-top">
+            <div class="tabs" role="tablist" aria-label="學習模式">
+              <button id="tab-quiz-btn" class="tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-quiz" data-tab="quiz">
+                <span class="tab-index">01</span>
+                <span class="tab-copy">6 秒快測（20 題）<small>中英混合 · 每題 6 秒</small></span>
+                <span class="tab-glow" aria-hidden="true"></span>
+              </button>
+              <button id="tab-library-btn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-library" data-tab="library">
+                <span class="tab-index">02</span>
+                <span class="tab-copy">完整版單字庫<small id="library-tab-count">20 個單字</small></span>
+                <span class="tab-glow" aria-hidden="true"></span>
+              </button>
+              <button id="tab-reading-btn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-reading" data-tab="reading">
+                <span class="tab-index">03</span>
+                <span class="tab-copy">大考短文閱讀<small id="reading-tab-count">4 題 · 約 3 分鐘</small></span>
+                <span class="tab-glow" aria-hidden="true"></span>
+              </button>
+              <button id="tab-morph-btn" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="panel-morph" data-tab="morphology">
+                <span class="tab-index">04</span>
+                <span class="tab-copy">字首字根字尾<small>構詞拆解 · 字根字典</small></span>
+                <span class="tab-glow" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div class="panel-tools">
+              <span class="save-state" id="save-state"><i></i> 已同步</span>
+            </div>
+          </div>
+
+          <div class="tab-panels">
+            <section id="panel-quiz" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-quiz-btn">
+              <div id="quiz-root" class="quiz-root"></div>
+            </section>
+            <section id="panel-library" class="tab-panel" role="tabpanel" aria-labelledby="tab-library-btn" hidden>
+              <div id="library-root" class="library-root"></div>
+            </section>
+            <section id="panel-reading" class="tab-panel" role="tabpanel" aria-labelledby="tab-reading-btn" hidden>
+              <div id="reading-root" class="reading-root"></div>
+            </section>
+            <section id="panel-morph" class="tab-panel" role="tabpanel" aria-labelledby="tab-morph-btn" hidden>
+              <div id="morphology-root" class="morphology-root"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div class="stage-footer">
+      <span>拖曳背景可感受 2.5D 視差</span>
+      <div id="stage-level-dots" class="stage-level-dots" aria-label="快速切換級別"></div>
+      <span id="stage-footer-source">內建詞庫</span>
+    </div>
+  </section>
+
+  <dialog id="wordbook-dialog" class="app-dialog wordbook-dialog">
+    <form method="dialog" class="dialog-head">
+      <div>
+        <p class="dialog-kicker">MISTAKE LOG</p>
+        <h2>錯字本</h2>
+      </div>
+      <button class="icon-btn" type="submit" value="close" aria-label="關閉">✕</button>
+    </form>
+    <div class="dialog-body">
+      <div id="wordbook-summary" class="wordbook-summary"></div>
+      <div id="wordbook-list" class="wordbook-list"></div>
+      <div class="dialog-actions">
+        <button id="wordbook-review" class="solid-btn" type="button">開始錯字複習</button>
+        <button id="wordbook-close" class="ghost-btn" type="button">關閉</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="vocab-dialog" class="app-dialog">
+    <form method="dialog" class="dialog-head">
+      <div>
+        <p class="dialog-kicker">VOCABULARY CONTROL</p>
+        <h2>詞庫與學習紀錄</h2>
+      </div>
+      <button class="icon-btn" type="submit" value="close" aria-label="關閉">✕</button>
+    </form>
+    <div class="dialog-body">
+      <div class="vocab-source-card">
+        <div>
+          <span>目前詞庫</span>
+          <strong id="vocab-source-name">內建詞庫</strong>
+        </div>
+        <div class="vocab-source-meta">
+          <span id="vocab-source-count">120 個單字</span>
+          <span id="vocab-source-updated">—</span>
+        </div>
+      </div>
+
+      <label id="vocab-drop" class="dropzone" for="vocab-file">
+        <input id="vocab-file" type="file" accept=".json,.csv,.tsv,application/json,text/csv,text/tab-separated-values">
+        <span class="dropzone-icon" aria-hidden="true">↥</span>
+        <strong>拖入或選擇 Level 1–6 詞彙檔</strong>
+        <small>支援 JSON / CSV / TSV；可只包含部分 Level，其餘沿用內建資料。</small>
+      </label>
+
+      <div class="or-divider"><span>或從網址載入</span></div>
+      <div class="url-loader">
+        <input id="vocab-url" type="url" inputmode="url" placeholder="https://…/ceec-levels.json" aria-label="詞庫網址">
+        <button id="vocab-url-load" class="solid-btn" type="button">載入</button>
+      </div>
+      <p class="field-hint">網址載入需要 http(s) 伺服器與 CORS 允許；直接開啟本機檔案時請使用檔案選擇。</p>
+
+      <div id="vocab-feedback" class="vocab-feedback" hidden></div>
+
+      <details class="format-help">
+        <summary>詞彙檔格式與欄位</summary>
+        <p>每個單字需包含 <code>id</code>（可省略，會自動產生）、<code>level</code>、<code>word</code>、<code>pos</code>、<code>meaning</code>、<code>example</code>、<code>phonetic</code>。</p>
+        <pre><code>{
+  "levels": {
+    "1": [{
+      "id": "L1-able",
+      "level": 1,
+      "word": "able",
+      "pos": "adj.",
+      "meaning": "能夠的",
+      "example": "She is able to solve the puzzle.",
+      "phonetic": "/ˈeɪ.bəl/"
+    }]
+  }
+}</code></pre>
+        <button id="download-sample" class="text-btn" type="button">下載 JSON 範本</button>
+      </details>
+
+      <div class="dialog-actions">
+        <div class="dialog-actions-left">
+          <button id="reset-vocab" class="ghost-btn danger-ghost" type="button">恢復內建詞庫</button>
+          <button id="reset-progress" class="ghost-btn danger-ghost" type="button">清除學習紀錄</button>
+        </div>
+        <button id="export-progress" class="ghost-btn" type="button">匯出學習紀錄</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="help-dialog" class="app-dialog">
+    <form method="dialog" class="dialog-head">
+      <div>
+        <p class="dialog-kicker">HOW TO EXPLORE</p>
+        <h2>操作說明</h2>
+      </div>
+      <button class="icon-btn" type="submit" value="close" aria-label="關閉">✕</button>
+    </form>
+    <div class="dialog-body">
+      <ol class="help-list">
+        <li><span>01</span><div><strong>探索 3D 群島</strong><p>拖曳旋轉視角、滾輪或雙指縮放。點選島嶼或下方級別卡進入關卡。</p></div></li>
+        <li><span>02</span><div><strong>6 秒快測（20 題）</strong><p>每次 20 題，中選英與英選中混合。每題以時間戳獨立倒數 6 秒，答錯或逾時會進入待加強清單。</p></div></li>
+        <li><span>03</span><div><strong>完整版單字庫</strong><p>翻卡看釋義與例句、聽發音、標記熟悉度。所有紀錄會即時寫入 localStorage。</p></div></li>
+        <li><span>04</span><div><strong>詞庫擴充</strong><p>在「詞庫管理」載入整理好的 Level 1–6 檔案。單字 id 保持穩定，學習紀錄即可延續。</p></div></li>
+      </ol>
+      <div class="help-note">
+        <strong>Phase 1 範圍</strong>
+        <p>本版完成 3D 總覽、2.5D 關卡、雙分頁、快測流程與資料層。AI 助教目前使用本地模板提示，Phase 2 將接入 WebGPU / WASM 輕量模型。</p>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="app-dialog confirm-dialog">
+    <div class="dialog-body">
+      <p class="dialog-kicker" id="confirm-kicker">PLEASE CONFIRM</p>
+      <h2 id="confirm-title">確定要執行嗎？</h2>
+      <p id="confirm-message" class="confirm-message"></p>
+      <div class="dialog-actions confirm-actions">
+        <button id="confirm-cancel" class="ghost-btn" type="button">取消</button>
+        <button id="confirm-ok" class="solid-btn" type="button">確定</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="error-dialog" class="app-dialog error-dialog">
+    <form method="dialog" class="dialog-head">
+      <div>
+        <p class="dialog-kicker">DIAGNOSTICS</p>
+        <h2>錯誤詳情</h2>
+      </div>
+      <button class="icon-btn" type="submit" value="close" aria-label="關閉">✕</button>
+    </form>
+    <div class="dialog-body">
+      <p class="field-hint">已捕捉的錯誤會保留在本次工作階段，方便回報。頁面資料不會上傳。</p>
+      <pre id="error-detail" class="error-detail"></pre>
+      <div class="dialog-actions">
+        <button id="error-copy" class="ghost-btn" type="button">複製錯誤資訊</button>
+        <button id="error-clear" class="ghost-btn danger-ghost" type="button">清除清單</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="error-banner" class="error-banner" hidden role="alert">
+    <span class="error-banner-dot" aria-hidden="true"></span>
+    <div class="error-banner-copy"><strong>系統捕捉到錯誤</strong><p id="error-banner-msg">—</p></div>
+    <button id="error-banner-details" class="error-banner-btn" type="button">詳情</button>
+    <button id="error-banner-close" class="error-banner-close" type="button" aria-label="關閉錯誤提示">✕</button>
+  </div>
+
+  <div id="fatal-screen" class="fatal-screen" hidden role="alertdialog" aria-modal="true" aria-labelledby="fatal-title">
+    <div class="fatal-card">
+      <p class="dialog-kicker">BOOT FAILURE</p>
+      <h2 id="fatal-title">無法啟動學習群島</h2>
+      <p id="fatal-message">初始化時發生未預期錯誤。請重新整理頁面；若問題持續，請複製下方資訊。</p>
+      <pre id="fatal-detail" class="error-detail"></pre>
+      <div class="dialog-actions">
+        <button id="fatal-copy" class="ghost-btn" type="button">複製錯誤資訊</button>
+        <button id="fatal-reload" class="solid-btn" type="button">重新整理</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript-note">此學習網站需要 JavaScript 才能執行。請在瀏覽器設定中啟用 JavaScript。</div>
+  </noscript>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/config.js?v=4"></script>
+  <script src="js/core/errors.js"></script>
+  <script src="js/ui/toast.js"></script>
+  <script src="js/data/sample-vocab.js"></script>
+  <script src="js/data/vocab-7000.js"></script>
+  <script src="js/data/vocab-loader.js?v=2"></script>
+  <script src="js/data/grammar-content.js"></script>
+  <script src="js/data/reading-content.js?v=7"></script>
+  <script src="js/data/biography-50.js?v=3"></script>
+  <script src="js/data/morphology-data.js?v=2"></script>
+  <script src="js/core/store.js?v=3"></script>
+  <script src="js/level/srs.js"></script>
+  <script src="js/level/units.js"></script>
+  <script src="js/ai/assistant.js"></script>
+  <script src="js/world/scene.js?v=4"></script>
+  <script src="js/world/overview.js?v=3"></script>
+  <script src="js/level/quiz.js?v=3"></script>
+  <script src="js/level/library.js?v=2"></script>
+  <script src="js/level/reading.js?v=9"></script>
+  <script src="js/level/morphology.js?v=2"></script>
+  <script src="js/level/stage.js?v=6"></script>
+  <script src="js/level/review.js"></script>
+  <script src="js/level/wordbook.js"></script>
+  <script src="js/world/globe-scene.js"></script>
+  <script src="js/world/hub-scene.js"></script>
+  <script src="js/world/grammar-scene.js?v=2"></script>
+  <script src="js/world/topic-scene.js?v=2"></script>
+  <script src="js/app.js?v=8"></script>
+</body>
+</html>
+

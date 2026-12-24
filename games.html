@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2b45">
+  <meta name="description" content="大考英文字島的單字小遊戲集：單字大富翁、單字 1010!、單字工坊、鬆餅店風雲。">
+  <title>單字遊戲集｜大考英文字島</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&family=VT323&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/wordopoly.css?v=3">
+  <link rel="stylesheet" href="css/word1010.css?v=10">
+  <link rel="stylesheet" href="css/homestead.css?v=6">
+  <link rel="stylesheet" href="css/karen.css?v=3">
+  <link rel="stylesheet" href="css/game-shop.css?v=4">
+  <style>
+    html, body.games-page { min-height: 100%; }
+    body.games-page {
+      margin: 0;
+      background:
+        radial-gradient(circle at 12% -10%, rgba(240, 179, 62, .18), transparent 40%),
+        radial-gradient(circle at 92% 8%, rgba(46, 139, 128, .18), transparent 36%),
+        #16233a;
+      color: #fbf3e2;
+      font-family: 'Noto Sans TC', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .games-topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      max-width: 1180px; margin: 0 auto; padding: 18px clamp(12px, 3vw, 26px) 8px;
+      flex-wrap: wrap;
+    }
+    .games-brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+    .games-brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px;
+      border: 3px solid #fbf3e2; border-radius: 12px; background: #e2664d;
+      box-shadow: 0 3px 0 #fbf3e2; font-size: 1.25rem;
+    }
+    .games-brand strong { display: block; font-family: 'DotGothic16', sans-serif; font-size: 1rem; letter-spacing: .06em; }
+    .games-brand small { display: block; color: #f0b33e; font-family: 'VT323', monospace; font-size: .8rem; letter-spacing: .18em; }
+
+    .games-layout {
+      max-width: 1180px; margin: 0 auto; padding: 8px clamp(12px, 3vw, 26px) 34px;
+    }
+    .games-stage {
+      min-width: 0; border: 3px solid #fbf3e2; border-radius: 22px;
+      background: #f2e5cd; overflow: hidden;
+      box-shadow: 0 10px 0 #0d1728, 0 22px 40px rgba(0, 0, 0, .35);
+    }
+    .games-stage-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+      padding: 14px 16px 10px; border-bottom: 3px dashed rgba(34, 48, 74, .28); color: #22304a;
+      flex-wrap: wrap;
+    }
+    .games-kicker { margin: 0 0 2px; color: #e2664d; font-family: 'VT323', monospace; font-size: .8rem; letter-spacing: .16em; }
+    .games-stage-head h1 { margin: 0; font-family: 'DotGothic16', sans-serif; font-size: clamp(1.1rem, 3vw, 1.45rem); }
+    #game-subtitle { color: #2e8b80; font-size: .72em; }
+    .games-vocab-meta {
+      display: flex; align-items: center; gap: 8px; padding: 5px 9px;
+      border: 2px solid #22304a; border-radius: 999px; background: #fbf3e2;
+      font-size: .72rem; font-weight: 700;
+    }
+    .games-vocab-meta strong { font-family: 'VT323', monospace; font-size: .95rem; }
+    #game-level-name {
+      display: inline-block; margin-left: 7px; padding: 2px 7px;
+      border-radius: 5px; background: #22304a; color: #f0b33e;
+      font-family: 'VT323', monospace; font-size: .78rem; letter-spacing: .05em;
+      vertical-align: middle;
+    }
+    .games-footnote {
+      margin: 14px 2px 0; color: rgba(251, 243, 226, .58);
+      font-size: .7rem; line-height: 1.6;
+    }
+    .games-error { margin: 20px; color: #a8463a; font-weight: 700; }
+
+    @media (max-width: 720px) {
+      .games-stage { border-radius: 16px; }
+      .games-stage-head { padding: 10px 10px 8px; }
+    }
+  </style>
+</head>
+<body class="games-page">
+  <header class="games-topbar">
+    <a class="games-brand" href="index.html" aria-label="回到大考英文字島">
+      <span class="games-brand-mark" aria-hidden="true">🏝️</span>
+      <span><strong>大考英文字島</strong><small>WORD GAMES</small></span>
+    </a>
+    <div class="games-controls">
+      <a class="games-back-btn" href="index.html#/island/vocab">← 返回島嶼</a>
+      <div id="games-switch" class="games-switch" role="group" aria-label="切換遊戲"></div>
+      <label class="games-level-pick">
+        <span>Level</span>
+        <select id="game-level-select" aria-label="選擇單字 Level">
+          <option value="1">Level 1</option>
+          <option value="2">Level 2</option>
+          <option value="3">Level 3</option>
+          <option value="4">Level 4</option>
+          <option value="5">Level 5</option>
+          <option value="6">Level 6</option>
+        </select>
+      </label>
+      <button type="button" id="open-shop" class="games-shop-chip" aria-haspopup="dialog" aria-controls="shop-modal">
+        <span aria-hidden="true">🪙</span><strong data-shop-coins>0</strong>
+        <span class="games-shop-label">金幣商店</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="games-layout">
+    <section class="games-stage" aria-label="單字遊戲">
+      <div class="games-stage-head">
+        <div>
+          <p class="games-kicker" id="game-kicker">GAME 01 · BOARD</p>
+          <h1><span id="game-title">單字大富翁</span> <span id="game-subtitle">Wordopoly GO!</span><span id="game-level-name">Level 1</span></h1>
+        </div>
+      </div>
+      <div id="game-root"></div>
+    </section>
+    <p class="games-footnote">每個 Level 隨機抽 120 字（可在 <code>game-vocab.js</code> 調整）。金幣與遊戲進度存在本機瀏覽器。</p>
+  </main>
+
+  <div id="shop-modal" class="shop-modal" hidden></div>
+
+  <script src="js/core/utils.js"></script>
+  <script src="js/core/config.js"></script>
+  <script src="js/core/store.js"></script>
+  <script src="js/data/vocab-7000.js"></script>
+  <script src="js/games/game-vocab.js"></script>
+  <script src="js/games/game-rewards.js"></script>
+  <script src="js/games/game-shop.js?v=7"></script>
+  <script src="js/games/game-wordbook.js"></script>
+  <script src="js/games/wordopoly.js?v=5"></script>
+  <script src="js/games/word1010.js?v=12"></script>
+  <script src="js/games/homestead.js?v=8"></script>
+  <script src="js/games/karen.js?v=5"></script>
+  <script src="js/games/games-hub.js?v=4"></script>
+  <script>
+    (function () {
+      'use strict';
+      if (window.CEEC.Store) window.CEEC.Store.init();
+      window.CEEC.GamesHub.init();
+    }());
+  </script>
+</body>
+</html>

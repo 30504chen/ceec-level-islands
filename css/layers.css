@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Layer 1 (3D Globe) & Layer 2 (3D Theme Islands Hub)
+   ========================================================================== */
+.globe-screen,
+.hub-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 68% 36%, rgba(46, 196, 166, 0.20), transparent 38%),
+    radial-gradient(circle at 24% 72%, rgba(124, 199, 255, 0.14), transparent 36%),
+    linear-gradient(180deg, #061322 0%, #030913 100%);
+  transition: opacity 0.55s var(--ease-out), transform 0.7s var(--ease-out), visibility 0.55s;
+}
+
+.globe-screen.is-hidden,
+.hub-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.06);
+}
+
+#globe-canvas,
+#hub-canvas,
+#grammar-canvas,
+#topic-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.grammar-screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#globe-canvas.is-dragging,
+#hub-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+#globe-canvas.is-hovering,
+#hub-canvas.is-hovering {
+  cursor: pointer;
+}
+
+.layer-cta-row {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Layer 3 (Original Level 1-6 Archipelago) sits at z-index: 2 when active */
+.overview-screen {
+  z-index: 2;
+}
+
+.stage-screen {
+  z-index: 3;
+}
+
+
+.globe-screen.is-hidden,
+.hub-screen.is-hidden,
+.grammar-screen.is-hidden,
+.overview-screen.is-hidden {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.stage-screen:not(.is-active) {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.topbar {
+  z-index: 30;
+}
+
+.hero {
+  z-index: 15;
+}
+
+.world-labels {
+  z-index: 10;
+}
+
+.level-dock {
+  z-index: 22;
+}
+
+.tense-drawer,
+.kr-topic-drawer {
+  z-index: 28;
+}
+
+
+/* Smooth poly look (no pixel grid/fonts) + balanced contrast (no overexposure) */
+body.kr-theme,
+body.kr-theme * {
+  image-rendering: auto !important;
+}
+
+body.kr-theme .globe-screen,
+body.kr-theme .hub-screen,
+body.kr-theme .grammar-screen,
+body.kr-theme .overview-screen {
+  background-image:
+    radial-gradient(circle at 68% 36%, rgba(217, 136, 108, 0.14), transparent 44%),
+    radial-gradient(circle at 22% 76%, rgba(115, 153, 140, 0.11), transparent 46%),
+    linear-gradient(180deg, #1a1614 0%, #110f0e 100%) !important;
+  background-size: 100% 100% !important;
+}
+
+body.kr-theme .stage-bg {
+  background:
+    radial-gradient(ellipse at 74% 18%, rgba(217, 136, 108, 0.14), transparent 38%),
+    linear-gradient(180deg, #e5d6c1 0%, #d8c5aa 55%, #cbb596 100%) !important;
+}
+
+body.kr-theme .stage-aside,
+body.kr-theme .stage-panel,
+body.kr-theme .quiz-intro-side,
+body.kr-theme .word-face,
+body.kr-theme .review-card {
+  background: #eadbc6 !important;
+  border-color: rgba(72, 55, 42, 0.28) !important;
+  color: #2b2420 !important;
+}
+
+body.kr-theme .stage-chip,
+body.kr-theme .quiz-badge {
+  background: rgba(185, 105, 76, 0.16) !important;
+  border-color: rgba(185, 105, 76, 0.45) !important;
+  color: #8f472d !important;
+}
+
+body.kr-theme .rule-chip,
+body.kr-theme .quiz-hud-score,
+body.kr-theme .library-progress-card,
+body.kr-theme .aside-weak-card {
+  background: rgba(250, 244, 234, 0.65) !important;
+  border-color: rgba(72, 55, 42, 0.22) !important;
+  color: #3a302a !important;
+}
+
+body.kr-theme .quiz-option {
+  background: #f5ede0 !important;
+  border-color: rgba(72, 55, 42, 0.24) !important;
+  color: #2b2420 !important;
+}
+
+body.kr-theme .quiz-option:hover:not(:disabled) {
+  background: #e9d2be !important;
+  border-color: #c7765a !important;
+}
